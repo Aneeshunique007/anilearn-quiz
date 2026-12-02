@@ -21,11 +21,11 @@ interface QuizLayoutProps {
 }
 
 const NAV_ITEMS: Array<{ id: Exclude<QuizTab, 'home'>; label: string }> = [
-  { id: 'hiragana', label: 'Hiragana Quiz' },
-  { id: 'katakana', label: 'Katakana Quiz' },
-  { id: 'kanji', label: 'Kanji Quiz' },
-  { id: 'words', label: 'Words Quiz' },
-  { id: 'nikki', label: 'Nikki Quiz' },
+  { id: 'hiragana', label: 'Hiragana' },
+  { id: 'katakana', label: 'Katakana' },
+  { id: 'kanji', label: 'Kanji' },
+  { id: 'words', label: 'Words' },
+  { id: 'nikki', label: 'Nikki' },
 ];
 
 export const QuizLayout: React.FC<QuizLayoutProps> = ({
@@ -76,18 +76,18 @@ export const QuizLayout: React.FC<QuizLayoutProps> = ({
                 onGoHome();
               }}
               className="flex items-center gap-2 cursor-pointer select-none group shrink-0 text-left"
-              title="AniLearn Quiz Home"
+              title="AniLearn Cards Home"
             >
               <div className="w-9 h-9 rounded-full bg-[#FF5E3A] flex items-center justify-center text-white shadow-md shadow-orange-500/20 group-hover:scale-105 transition-transform">
                 <span className="font-black text-base font-jp tracking-tighter">あ</span>
               </div>
               <span className="text-base sm:text-lg font-extrabold tracking-tight font-heading group-hover:text-[#FF5E3A] transition-colors lg:hidden xl:inline">
-                AniLearn Quiz
+                AniLearn Cards
               </span>
             </button>
 
             <nav
-              aria-label="Quiz Navigation"
+              aria-label="Cards Navigation"
               className={`hidden md:flex items-center p-1 rounded-full border text-xs font-semibold shadow-xs gap-0.5 ${
                 theme === 'dark'
                   ? 'bg-[#17171C]/90 border-slate-800'

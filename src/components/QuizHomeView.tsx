@@ -61,7 +61,7 @@ export const QuizHomeView: React.FC<QuizHomeViewProps> = ({
   }> = [
     {
       id: 'hiragana',
-      title: 'Hiragana Quiz',
+      title: 'Hiragana Cards',
       jp: 'あ',
       subtitle: 'Basic, Dakuten & Yoon',
       learned: learnedSummary.hiragana,
@@ -70,7 +70,7 @@ export const QuizHomeView: React.FC<QuizHomeViewProps> = ({
     },
     {
       id: 'katakana',
-      title: 'Katakana Quiz',
+      title: 'Katakana Cards',
       jp: 'ア',
       subtitle: 'Basic, Dakuten & Yoon',
       learned: learnedSummary.katakana,
@@ -79,7 +79,7 @@ export const QuizHomeView: React.FC<QuizHomeViewProps> = ({
     },
     {
       id: 'kanji',
-      title: 'Kanji Quiz',
+      title: 'Kanji Cards',
       jp: '漢',
       subtitle: 'JLPT N5–N3 & Workbook Days 1–27',
       learned: learnedSummary.kanji,
@@ -88,7 +88,7 @@ export const QuizHomeView: React.FC<QuizHomeViewProps> = ({
     },
     {
       id: 'words',
-      title: 'Words Quiz',
+      title: 'Words Cards',
       jp: '語',
       subtitle: 'JLPT N5–N3 Vocabulary',
       learned: learnedSummary.words,
@@ -97,7 +97,7 @@ export const QuizHomeView: React.FC<QuizHomeViewProps> = ({
     },
     {
       id: 'nikki',
-      title: 'Nikki Quiz',
+      title: 'Nikki Cards',
       jp: '日',
       subtitle: 'Nikki Day-by-Day (10 words/day)',
       learned: learnedSummary.nikki,
@@ -114,7 +114,7 @@ export const QuizHomeView: React.FC<QuizHomeViewProps> = ({
           <div className="space-y-1">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#FF5E3A]">
               <Sparkles className="w-3.5 h-3.5" />
-              AniLearn Quiz · 日本語
+              AniLearn Cards · 日本語
             </span>
             <h1 className="text-2xl sm:text-3xl font-extrabold font-heading tracking-tight">
               Welcome back, {profile.name}

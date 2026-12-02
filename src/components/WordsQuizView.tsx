@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import {
   ArrowLeft,
-  ArrowRight,
   Check,
   RotateCcw,
   Sparkles,
@@ -16,6 +15,7 @@ import { ALL_JLPT_WORDS_DATABASE } from '../data/wordsDatabase';
 import { WordItem } from '../types';
 import audio from '../utils/audio';
 import { profileStore } from '../utils/profileStore';
+import { getSimpleWordSentence } from '../utils/simpleSentences';
 
 interface WordsQuizViewProps {
   theme: 'dark' | 'light';
@@ -53,9 +53,7 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
   const [level, setLevel] = useState<LevelFilter>(
     (savedSession?.filter as LevelFilter) || 'ALL'
   );
-  const [direction, setDirection] = useState<QuizDirection>(
-    (savedSession?.direction as QuizDirection) || 'word-to-meaning'
-  );
+  const direction: QuizDirection = 'word-to-meaning';
   const [showFurigana, setShowFurigana] = useState<boolean>(true);
   const [autoPlayAudio, setAutoPlayAudio] = useState<boolean>(false);
   const [filtersOpen, setFiltersOpen] = useState<boolean>(false);
@@ -68,7 +66,6 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
   );
   const [missedItems, setMissedItems] = useState<WordItem[]>(savedSession?.missedItems || []);
   const [currentIndex, setCurrentIndex] = useState<number>(savedSession?.currentIndex || 0);
-  const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [isAnswered, setIsAnswered] = useState<boolean>(false);
   const [quizFinished, setQuizFinished] = useState<boolean>(
     Boolean(savedSession && savedSession.currentIndex >= savedSession.questions.length)
@@ -97,15 +94,10 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
         ? itemsPool
         : itemsPool.filter((w) => !learnedSet.has(w.word));
 
-      const shuffled = [...targetPool].sort(() => 0.5 - Math.random());
+      const shuffled = [...targetPool];
 
       const items: WordQuestionItem[] = shuffled.map((item) => {
-        const mode: 'word-to-meaning' | 'meaning-to-word' =
-          direction === 'mixed'
-            ? Math.random() < 0.5
-              ? 'word-to-meaning'
-              : 'meaning-to-word'
-            : direction;
+        const mode: 'word-to-meaning' | 'meaning-to-word' = 'word-to-meaning';
 
         const levelPool = byLevel[item.jlpt] || ALL_JLPT_WORDS_DATABASE;
         const samePosAndLevel = levelPool.filter(
@@ -160,7 +152,6 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
       setRepeatCounts({});
       setMissedItems([]);
       setCurrentIndex(0);
-      setSelectedOption(null);
       setIsAnswered(false);
       setQuizFinished(items.length === 0 && itemsPool.length > 0);
     },
@@ -206,7 +197,6 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
   ]);
 
   const currentQuestion = questions[currentIndex];
-  const isCorrect = isAnswered && selectedOption === currentQuestion?.correctAnswer;
   const masteredCount = masteredKeys.length;
   const progressPercent = initialTotal > 0 ? Math.round((masteredCount / initialTotal) * 100) : 0;
 
@@ -237,36 +227,9 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
       confetti({ particleCount: 70, spread: 70, origin: { y: 0.65 } });
     } else {
       setCurrentIndex(idx + 1);
-      setSelectedOption(null);
       setIsAnswered(false);
     }
   }, []);
-
-  const handleSelectOption = useCallback(
-    (option: string) => {
-      if (isAnswered || !currentQuestion) return;
-      setSelectedOption(option);
-      setIsAnswered(true);
-
-      if (option === currentQuestion.correctAnswer) {
-        audio.playCorrect();
-      } else {
-        audio.playWrong();
-        setRepeatCounts((prev) => ({ ...prev, [currentQuestion.word]: 3 }));
-        setMissedItems((prev) => {
-          if (prev.some((m) => m.word === currentQuestion.word)) return prev;
-          return [...prev, currentQuestion.item];
-        });
-        setQuestions((prev) => scheduleRepeat(currentQuestion, prev, currentIndex));
-      }
-    },
-    [isAnswered, currentQuestion, currentIndex, scheduleRepeat]
-  );
-
-  const handleNextAfterWrong = useCallback(() => {
-    audio.playClick();
-    advanceOrFinish(questions.length, currentIndex);
-  }, [questions.length, currentIndex, advanceOrFinish]);
 
   const handleRateHard = useCallback(() => {
     if (!currentQuestion) return;
@@ -313,31 +276,29 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
     if (currentIndex <= 0) return;
     audio.playClick();
     setCurrentIndex((prev) => prev - 1);
-    setSelectedOption(null);
     setIsAnswered(false);
   }, [currentIndex]);
+
+  const handleRevealCard = useCallback(() => {
+    if (isAnswered || !currentQuestion) return;
+    audio.playClick();
+    setIsAnswered(true);
+    audio.speak(currentQuestion.reading || currentQuestion.word);
+  }, [isAnswered, currentQuestion]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (quizFinished || !currentQuestion) return;
-      if (!isAnswered && ['1', '2', '3', '4'].includes(e.key)) {
-        const idx = Number(e.key) - 1;
-        if (currentQuestion.options[idx]) {
-          e.preventDefault();
-          handleSelectOption(currentQuestion.options[idx]);
-        }
+      if (!isAnswered && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        handleRevealCard();
       } else if (isAnswered) {
-        if (!isCorrect && (e.key === 'Enter' || e.key === ' ')) {
+        if (e.key === 'Enter' || e.key === ' ' || e.key.toLowerCase() === 'e') {
           e.preventDefault();
-          handleNextAfterWrong();
-        } else if (isCorrect) {
-          if (e.key === 'Enter' || e.key === ' ' || e.key.toLowerCase() === 'e') {
-            e.preventDefault();
-            handleRateEasy();
-          } else if (e.key.toLowerCase() === 'h') {
-            e.preventDefault();
-            handleRateHard();
-          }
+          handleRateEasy();
+        } else if (e.key.toLowerCase() === 'h') {
+          e.preventDefault();
+          handleRateHard();
         }
       }
     };
@@ -347,9 +308,7 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
     quizFinished,
     currentQuestion,
     isAnswered,
-    isCorrect,
-    handleSelectOption,
-    handleNextAfterWrong,
+    handleRevealCard,
     handleRateEasy,
     handleRateHard,
   ]);
@@ -373,7 +332,7 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0 flex items-center gap-2.5">
             <h1 className="text-lg sm:text-xl font-extrabold font-heading tracking-tight truncate">
-              Words Quiz
+              Words Cards
             </h1>
             <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#FF5E3A]/10 text-[#FF5E3A]">
               <Sparkles className="w-3 h-3" />
@@ -473,36 +432,6 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
               </button>
             ))}
           </div>
-
-          {/* Direction Toggle */}
-          <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium">
-              Mode:
-            </span>
-            {(
-              [
-                { id: 'word-to-meaning', label: 'Word → Meaning' },
-                { id: 'meaning-to-word', label: 'Meaning → Word' },
-                { id: 'mixed', label: 'Mixed' },
-              ] as Array<{ id: QuizDirection; label: string }>
-            ).map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => {
-                  audio.playClick();
-                  setDirection(opt.id);
-                }}
-                className={`px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-semibold border whitespace-nowrap transition cursor-pointer ${
-                  direction === opt.id
-                    ? 'bg-[#FF5E3A] text-white border-[#FF5E3A]'
-                    : pillInactive
-                }`}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
         </div>
       </div>
 
@@ -514,7 +443,7 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
           </div>
           <div className="space-y-2">
             <h2 className="text-2xl sm:text-3xl font-extrabold font-heading">
-              Words Quiz Complete!
+              Words Cards Complete!
             </h2>
             <p className="text-sm text-slate-500 dark:text-slate-400">
               You mastered all {initialTotal} vocabulary words!
@@ -664,137 +593,109 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
             </div>
           </div>
 
-          {/* Options */}
-          <div
-            className={`grid gap-3 max-w-xl mx-auto ${
-              currentQuestion.mode === 'meaning-to-word'
-                ? 'grid-cols-2'
-                : 'grid-cols-1 sm:grid-cols-2'
-            }`}
-          >
-            {currentQuestion.options.map((option, idx) => {
-              const isSelected = selectedOption === option;
-              const isAnswer = option === currentQuestion.correctAnswer;
-
-              let btnStyle =
-                theme === 'dark'
-                  ? 'bg-[#0E0E12] border-slate-800 hover:border-[#FF5E3A]/60 text-white'
-                  : 'bg-[#FAF7F5] border-slate-200 hover:border-[#FF5E3A]/60 text-[#1A1A1F]';
-
-              if (isAnswered) {
-                if (isAnswer) {
-                  btnStyle =
-                    'bg-emerald-500/15 border-emerald-500 text-emerald-600 dark:text-emerald-400';
-                } else if (isSelected) {
-                  btnStyle = 'bg-rose-500/15 border-rose-500 text-rose-600 dark:text-rose-400';
-                } else {
-                  btnStyle =
-                    theme === 'dark'
-                      ? 'bg-[#0E0E12]/50 border-slate-800/50 text-slate-500'
-                      : 'bg-slate-50 border-slate-200/50 text-slate-400';
-                }
-              }
-
-              return (
-                <button
-                  key={option}
-                  type="button"
-                  disabled={isAnswered}
-                  onClick={() => handleSelectOption(option)}
-                  className={`relative py-2.5 sm:py-3 px-4 rounded-2xl border-2 font-bold transition cursor-pointer disabled:cursor-default ${
-                    currentQuestion.mode === 'meaning-to-word'
-                      ? 'text-xl sm:text-2xl font-jp'
-                      : 'text-sm sm:text-base'
-                  } ${btnStyle}`}
-                >
-                  <span className="absolute top-2 left-3 text-[10px] font-bold font-sans opacity-40 hidden sm:inline">
-                    {idx + 1}
-                  </span>
-                  {option}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Feedback / Recall Flow */}
-          {isAnswered && (
-            <div className="pt-3 border-t border-slate-200/70 dark:border-slate-800 space-y-2.5">
-              {isCorrect ? (
-                <>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs sm:text-sm font-bold">
-                      Rate recall to continue:
-                    </span>
-                    {currentIndex > 0 && (
-                      <button
-                        type="button"
-                        onClick={handlePrevious}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-[#FF5E3A] transition cursor-pointer"
-                      >
-                        <ArrowLeft className="w-3.5 h-3.5" />
-                        Previous Question
-                      </button>
-                    )}
-                  </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    <button
-                      type="button"
-                      onClick={handleRateHard}
-                      className="flex items-center gap-3 p-3.5 rounded-2xl border-2 border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 text-left transition cursor-pointer"
-                    >
-                      <span className="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0" />
-                      <div>
-                        <div className="text-sm font-extrabold text-rose-600 dark:text-rose-400">
-                          Hard
-                        </div>
-                        <div className="text-[11px] text-rose-500/80 dark:text-rose-300/80">
-                          Repeats 3 times
-                        </div>
+          {/* Flashcard Reveal / Recall Flow */}
+          {!isAnswered ? (
+            <div className="max-w-lg mx-auto pt-1">
+              <button
+                type="button"
+                onClick={handleRevealCard}
+                className="w-full py-3.5 px-6 rounded-2xl bg-[#FF5E3A] hover:bg-[#E84E29] text-white font-bold text-sm sm:text-base shadow-md shadow-orange-500/20 transition cursor-pointer"
+              >
+                Reveal Answer
+              </button>
+            </div>
+          ) : (
+            <div className="pt-3 border-t border-slate-200/70 dark:border-slate-800 space-y-3">
+              <div
+                className={`w-full rounded-2xl border p-4 text-center space-y-2 ${
+                  theme === 'dark'
+                    ? 'bg-[#0E0E12] border-slate-800'
+                    : 'bg-[#FAF7F5] border-slate-200'
+                }`}
+              >
+                <div className="text-xs font-bold uppercase tracking-wider text-[#FF5E3A]">
+                  Answer
+                </div>
+                <div className="text-2xl sm:text-3xl font-black font-jp">
+                  {currentQuestion.mode === 'word-to-meaning'
+                    ? currentQuestion.meaning
+                    : currentQuestion.word}
+                </div>
+                <div className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-jp">
+                  {currentQuestion.word} · {currentQuestion.reading} ({currentQuestion.romaji})
+                </div>
+                {(() => {
+                  const s = getSimpleWordSentence(currentQuestion.item);
+                  return (
+                    <div className="pt-2 border-t border-slate-200/60 dark:border-slate-800/80 space-y-1">
+                      <div className="text-base sm:text-xl font-jp font-bold text-slate-800 dark:text-slate-100">
+                        {s.ja}
                       </div>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={handleRateEasy}
-                      className="flex items-center gap-3 p-3.5 rounded-2xl border-2 border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-left transition cursor-pointer"
-                    >
-                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0" />
-                      <div>
-                        <div className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">
-                          Easy
+                      {s.romaji && (
+                        <div className="text-xs sm:text-sm font-semibold text-[#FF5E3A]">
+                          {s.romaji}
                         </div>
-                        <div className="text-[11px] text-emerald-600/80 dark:text-emerald-300/80">
-                          {currentRepeatsLeft > 1
-                            ? `${currentRepeatsLeft - 1} repeat${currentRepeatsLeft - 1 > 1 ? 's' : ''} left`
-                            : 'Mark as Learned'}
+                      )}
+                      {s.en && (
+                        <div className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                          {s.en}
                         </div>
-                      </div>
-                    </button>
-                  </div>
-                </>
-              ) : (
-                <>
-                  <div className="flex items-center gap-3 p-3.5 rounded-2xl border border-purple-500/40 bg-purple-500/10">
-                    <RotateCcw className="w-4 h-4 text-purple-500 dark:text-purple-400 shrink-0" />
-                    <div className="text-left">
-                      <div className="text-xs sm:text-sm font-bold text-purple-600 dark:text-purple-300">
-                        Repeat counter reset — 3 more correct repeats needed
-                      </div>
-                      <div className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">
-                        Will reappear after at least 5 questions · &ldquo;{currentQuestion.word}&rdquo; ({currentQuestion.reading}) means &ldquo;{currentQuestion.meaning}&rdquo;
-                      </div>
+                      )}
                     </div>
-                  </div>
+                  );
+                })()}
+              </div>
+
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs sm:text-sm font-bold">
+                  Rate recall to continue:
+                </span>
+                {currentIndex > 0 && (
                   <button
                     type="button"
-                    onClick={handleNextAfterWrong}
-                    className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full bg-[#FF5E3A] hover:bg-[#E84E29] text-white text-sm font-bold shadow-md shadow-orange-500/20 transition cursor-pointer"
+                    onClick={handlePrevious}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-[#FF5E3A] transition cursor-pointer"
                   >
-                    Next Question
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    Previous Card
                   </button>
-                </>
-              )}
+                )}
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={handleRateHard}
+                  className="flex items-center gap-3 p-3.5 rounded-2xl border-2 border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 text-left transition cursor-pointer"
+                >
+                  <span className="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0" />
+                  <div>
+                    <div className="text-sm font-extrabold text-rose-600 dark:text-rose-400">
+                      Hard
+                    </div>
+                    <div className="text-[11px] text-rose-500/80 dark:text-rose-300/80">
+                      Repeats 3 times
+                    </div>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleRateEasy}
+                  className="flex items-center gap-3 p-3.5 rounded-2xl border-2 border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-left transition cursor-pointer"
+                >
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0" />
+                  <div>
+                    <div className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">
+                      Easy
+                    </div>
+                    <div className="text-[11px] text-emerald-600/80 dark:text-emerald-300/80">
+                      {currentRepeatsLeft > 1
+                        ? `${currentRepeatsLeft - 1} repeat${currentRepeatsLeft - 1 > 1 ? 's' : ''} left`
+                        : 'Mark as Learned'}
+                    </div>
+                  </div>
+                </button>
+              </div>
             </div>
           )}
         </div>

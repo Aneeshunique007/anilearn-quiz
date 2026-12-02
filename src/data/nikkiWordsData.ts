@@ -17,6 +17,19 @@ export interface NikkiDayGroup {
   words: NikkiWordItem[];
 }
 
+export interface NikkiStoryLine {
+  ja: string;
+  en?: string;
+}
+
+export interface NikkiStory {
+  id: string;
+  day: number;
+  classNumber: number;
+  title: string;
+  lines: NikkiStoryLine[];
+}
+
 export const NIKKI_DAYS: NikkiDayGroup[] = [
   {
     day: 1,
@@ -88,4 +101,528 @@ export const NIKKI_DAYS: NikkiDayGroup[] = [
   },
 ];
 
+export const NIKKI_STORIES: NikkiStory[] = [
+  // Day 1 · Class 494
+  {
+    id: 'st-494-1',
+    day: 1,
+    classNumber: 494,
+    title: '朝のゆきと あき (Morning)',
+    lines: [
+      { ja: '朝、七時に起きます。', en: 'In the morning, they wake up at 7 o’clock.' },
+      { ja: 'ゆきはパンを食べます。', en: 'Yuki eats bread.' },
+      { ja: 'あきはおちゃを飲みます。', en: 'Aki drinks tea.' },
+      { ja: '二人は家を出ます。', en: 'The two leave the house.' },
+      { ja: '友達と公園へ行きます。', en: 'They go to the park with friends.' },
+    ],
+  },
+  {
+    id: 'st-494-2',
+    day: 1,
+    classNumber: 494,
+    title: '昼は、公園へ (Daytime)',
+    lines: [
+      { ja: '昼は、外にいます。', en: 'At noon, they are outside.' },
+      { ja: '公園に花があります。', en: 'There are flowers in the park.' },
+      { ja: 'ゆきは花が好きです。', en: 'Yuki likes flowers.' },
+      { ja: 'あきも花を見ます。', en: 'Aki also looks at the flowers.' },
+      { ja: '外で友達と話します。', en: 'They talk with friends outside.' },
+    ],
+  },
+  {
+    id: 'st-494-3',
+    day: 1,
+    classNumber: 494,
+    title: '夜は、家で (Evening)',
+    lines: [
+      { ja: '昼、ゆきは魚を買います。', en: 'At noon, Yuki buys fish.' },
+      { ja: '夜、家へ帰ります。', en: 'At night, they return home.' },
+      { ja: '家で魚を食べます。', en: 'They eat fish at home.' },
+      { ja: 'ゆきは本を読みます。', en: 'Yuki reads a book.' },
+      { ja: 'あきは音楽を聞きます。', en: 'Aki listens to music.' },
+    ],
+  },
+  // Day 2 · Class 504
+  {
+    id: 'st-504-1',
+    day: 2,
+    classNumber: 504,
+    title: '日曜日の朝 (Sunday Morning)',
+    lines: [
+      { ja: '日曜日の朝、ゆきは七時に起きます。', en: 'On Sunday morning, Yuki wakes up at 7.' },
+      { ja: 'あきはパンを食べます。', en: 'Aki eats bread.' },
+      { ja: '今日は二人で海へ行きます。', en: 'Today the two go to the sea.' },
+      { ja: 'ゆき「車で行きますか。」', en: 'Yuki: "Shall we go by car?"' },
+      { ja: 'あき「電車で行きましょう。」', en: 'Aki: "Let’s go by train."' },
+    ],
+  },
+  {
+    id: 'st-504-2',
+    day: 2,
+    classNumber: 504,
+    title: '駅の前 (In Front of the Station)',
+    lines: [
+      { ja: 'ゆきは八時に駅へ行きます。', en: 'Yuki goes to the station at 8.' },
+      { ja: 'あきはまだいません。', en: 'Aki is not there yet.' },
+      { ja: 'ゆきは駅の前で待ちます。', en: 'Yuki waits in front of the station.' },
+      { ja: 'すこしたってから、あきがきます。', en: 'After a little while, Aki arrives.' },
+      { ja: '二人は「おはよう」と言います。', en: 'The two say "Good morning."' },
+    ],
+  },
+  {
+    id: 'st-504-3',
+    day: 2,
+    classNumber: 504,
+    title: '電車で海へ (To the Sea by Train)',
+    lines: [
+      { ja: '二人は八時半の電車に乗ります。', en: 'They get on the 8:30 train.' },
+      { ja: 'あきはまどのそばにすわります。', en: 'Aki sits by the window.' },
+      { ja: 'ゆきはまどから海を見ます。', en: 'Yuki looks at the sea from the window.' },
+      { ja: 'あきも海を見ます。', en: 'Aki also looks at the sea.' },
+      { ja: '二人はつぎの駅で降ります。', en: 'They get off at the next station.' },
+    ],
+  },
+  {
+    id: 'st-504-4',
+    day: 2,
+    classNumber: 504,
+    title: 'パンの店 (Bakery Shop)',
+    lines: [
+      { ja: '駅の前にパンの店があります。', en: 'There is a bakery in front of the station.' },
+      { ja: '二人は店に入ります。', en: 'They enter the shop.' },
+      { ja: 'ゆきはパンを二つ買います。', en: 'Yuki buys two loaves of bread.' },
+      { ja: 'あきはおちゃを二本買います。', en: 'Aki buys two bottles of tea.' },
+      { ja: '二人は店を出ます。', en: 'They leave the shop.' },
+    ],
+  },
+  {
+    id: 'st-504-5',
+    day: 2,
+    classNumber: 504,
+    title: '海への道 (Path to the Sea)',
+    lines: [
+      { ja: '二人は海への道をあるきます。', en: 'They walk along the path to the sea.' },
+      { ja: '道のそばに白い花があります。', en: 'There are white flowers by the road.' },
+      { ja: '海のそばにベンチがあります。', en: 'There is a bench near the sea.' },
+      { ja: 'ゆきはパンのふくろを開けます。', en: 'Yuki opens the bread bag.' },
+      { ja: '二人は海を見ながらパンを食べます。', en: 'They eat bread while looking at the sea.' },
+    ],
+  },
+  // Day 3 · Class 514
+  {
+    id: 'st-514-1',
+    day: 3,
+    classNumber: 514,
+    title: 'どっちの道？ (Which Road?)',
+    lines: [
+      { ja: '二人は駅の前で地図を見ます。', en: 'They look at the map in front of the station.' },
+      { ja: '公園へ行く道が二つあります。', en: 'There are two roads going to the park.' },
+      { ja: 'ゆき「この道は遠いですか。」', en: 'Yuki: "Is this road far?"' },
+      { ja: 'あき「はい。こっちは近いです。」', en: 'Aki: "Yes. This way is close."' },
+      { ja: '二人は近いほうの道を歩きます。', en: 'They walk on the closer road.' },
+    ],
+  },
+  {
+    id: 'st-514-2',
+    day: 3,
+    classNumber: 514,
+    title: '信号のところ (At the Traffic Light)',
+    lines: [
+      { ja: '二人は南へ歩きます。', en: 'They walk south.' },
+      { ja: '前に信号があります。', en: 'There is a traffic light ahead.' },
+      { ja: 'ゆき「左に曲がりますか。」', en: 'Yuki: "Do we turn left?"' },
+      { ja: 'あき「地図を見て。右ですよ。」', en: 'Aki: "Look at the map. It’s right."' },
+      { ja: '二人は信号で右に曲がります。', en: 'They turn right at the traffic light.' },
+    ],
+  },
+  {
+    id: 'st-514-3',
+    day: 3,
+    classNumber: 514,
+    title: '花のそばの橋 (Bridge by the Flowers)',
+    lines: [
+      { ja: '小さな橋が見えます。', en: 'A small bridge is visible.' },
+      { ja: '橋のそばに白い花があります。', en: 'There are white flowers near the bridge.' },
+      { ja: 'ゆき「あ、公園が見えます。」', en: 'Yuki: "Ah, I see the park."' },
+      { ja: '二人は橋を渡ります。', en: 'They cross the bridge.' },
+      { ja: 'それから、公園に入ります。', en: 'Then they enter the park.' },
+    ],
+  },
+  {
+    id: 'st-514-4',
+    day: 3,
+    classNumber: 514,
+    title: '駅はどこですか (Where is the Station?)',
+    lines: [
+      { ja: '公園で女の人と話します。', en: 'They talk with a woman in the park.' },
+      { ja: '女の人「駅はどこですか。」', en: 'Woman: "Where is the station?"' },
+      { ja: 'あき「あの橋を渡ってください。」', en: 'Aki: "Please cross that bridge."' },
+      { ja: 'ゆき「信号で左に曲がってください。」', en: 'Yuki: "Please turn left at the traffic light."' },
+      { ja: '女の人「ありがとうございます。」', en: 'Woman: "Thank you very much."' },
+    ],
+  },
+  {
+    id: 'st-514-5',
+    day: 3,
+    classNumber: 514,
+    title: 'ゆきが前を歩きます (Walking Back)',
+    lines: [
+      { ja: '帰りはゆきが前を歩きます。', en: 'On the way back, Yuki walks ahead.' },
+      { ja: '二人はまた橋を渡ります。', en: 'They cross the bridge again.' },
+      { ja: 'ゆき「信号で左に曲がります。」', en: 'Yuki: "We turn left at the traffic light."' },
+      { ja: 'あき「そうですね。駅が見えます。」', en: 'Aki: "That’s right. I see the station."' },
+      { ja: '二人は駅へ帰ります。', en: 'They return to the station.' },
+    ],
+  },
+  // Day 4 · Class 524
+  {
+    id: 'st-524-1',
+    day: 4,
+    classNumber: 524,
+    title: '朝の空 (Morning Sky)',
+    lines: [
+      { ja: 'ゆきはまどから空を見ます。', en: 'Yuki looks at the sky from the window.' },
+      { ja: '空は青く、晴れています。', en: 'The sky is blue and sunny.' },
+      { ja: 'あき「今日はいい天気ですね。」', en: 'Aki: "Nice weather today, isn’t it?"' },
+      { ja: 'ゆき「公園へ行きましょう。」', en: 'Yuki: "Let’s go to the park."' },
+      { ja: '二人は駅で会うことにします。', en: 'They decide to meet at the station.' },
+    ],
+  },
+  {
+    id: 'st-524-2',
+    day: 4,
+    classNumber: 524,
+    title: '駅で待ちます (Waiting at the Station)',
+    lines: [
+      { ja: 'あきは駅の前で待ちます。', en: 'Aki waits in front of the station.' },
+      { ja: '朝はまだ寒いです。', en: 'It is still cold in the morning.' },
+      { ja: '山の上に白い雪が見えます。', en: 'White snow is visible on top of the mountain.' },
+      { ja: 'ゆきが駅にきます。', en: 'Yuki arrives at the station.' },
+      { ja: '二人は公園まで歩きます。', en: 'They walk to the park.' },
+    ],
+  },
+  {
+    id: 'st-524-3',
+    day: 4,
+    classNumber: 524,
+    title: '風とくもり空 (Wind and Cloudy Sky)',
+    lines: [
+      { ja: '公園への道で風が出てきます。', en: 'Wind picks up on the road to the park.' },
+      { ja: 'ゆき「風がつよいですね。」', en: 'Yuki: "The wind is strong, isn’t it?"' },
+      { ja: 'だんだん空が曇ります。', en: 'Gradually the sky becomes cloudy.' },
+      { ja: 'あき「雨がふりそうですね。」', en: 'Aki: "It looks like it will rain."' },
+      { ja: '二人は空を見ながら歩きます。', en: 'They walk while looking at the sky.' },
+    ],
+  },
+  {
+    id: 'st-524-4',
+    day: 4,
+    classNumber: 524,
+    title: '雨と一本の傘 (Rain and One Umbrella)',
+    lines: [
+      { ja: '雨がふってきます。', en: 'It starts to rain.' },
+      { ja: 'あきは大きな傘をさします。', en: 'Aki opens a big umbrella.' },
+      { ja: 'ゆきも傘に入ります。', en: 'Yuki also gets under the umbrella.' },
+      { ja: '近くにカフェがあります。', en: 'There is a cafe nearby.' },
+      { ja: '二人はカフェに入ります。', en: 'They go into the cafe.' },
+    ],
+  },
+  {
+    id: 'st-524-5',
+    day: 4,
+    classNumber: 524,
+    title: 'また晴れました (Sunny Again)',
+    lines: [
+      { ja: 'カフェの中は暖かいです。', en: 'It is warm inside the cafe.' },
+      { ja: '二人はおちゃを飲みます。', en: 'They drink tea.' },
+      { ja: '雨がやんで、また晴れます。', en: 'The rain stops and it becomes sunny again.' },
+      { ja: 'ゆき「青い空が見えますよ。」', en: 'Yuki: "Look, you can see the blue sky."' },
+      { ja: '二人はまた公園へ歩きます。', en: 'They walk to the park again.' },
+    ],
+  },
+];
+
 export const ALL_NIKKI_WORDS: NikkiWordItem[] = NIKKI_DAYS.flatMap((d) => d.words);
+
+const NIKKI_KANJI_TO_KANA: Array<[string, string]> = [
+  ['朝ごはん', 'あさごはん'], ['昼ごはん', 'ひるごはん'], ['友達', 'ともだち'], ['天気', 'てんき'],
+  ['今日', 'きょう'], ['電車', 'でんしゃ'], ['信号', 'しんごう'], ['音楽', 'おんがく'],
+  ['地図', 'ちず'], ['公園', 'こうえん'], ['二人', 'ふたり'], ['毎朝', 'まいあさ'],
+  ['七時', 'しちじ'], ['八時', 'はちじ'], ['女の人', 'おんなのひと'], ['好き', 'すき'],
+  ['曜日', 'ようび'], ['白い', 'しろい'], ['青い', 'あおい'], ['青く', 'あおく'],
+  ['大きい', 'おおきい'], ['小さい', 'ちいさい'], ['近い', 'ちかい'], ['遠い', 'とおい'],
+  ['寒い', 'さむい'], ['暖かい', 'あたたかい'], ['晴れて', 'はれて'], ['晴れ', 'はれ'],
+  ['曇り', 'くもり'], ['曇って', 'くもって'], ['食べ', 'たべ'], ['飲み', 'のみ'],
+  ['買い', 'かい'], ['起き', 'おき'], ['出ま', 'でま'], ['話し', 'はなし'],
+  ['帰り', 'かえり'], ['帰る', 'かえる'], ['乗り', 'のり'], ['降り', 'おり'],
+  ['入り', 'はいり'], ['開け', 'あけ'], ['歩き', 'あるき'], ['歩く', 'あるく'],
+  ['曲がり', 'まがり'], ['曲がっ', 'まがっ'], ['渡り', 'わたり'], ['聞き', 'きき'],
+  ['読み', 'よみ'], ['言い', 'いい'], ['見え', 'みえ'], ['見ま', 'みま'],
+  ['見る', 'みる'], ['待ち', 'まち'], ['待つ', 'まつ'], ['会う', 'あう'],
+  ['会い', 'あい'], ['食', 'しょく'], ['朝', 'あさ'], ['飲', 'の'],
+  ['買', 'か'], ['本', 'ほん'], ['花', 'はな'], ['公', 'こう'],
+  ['園', 'えん'], ['見', 'み'], ['魚', 'さかな'], ['夜', 'よる'],
+  ['起', 'お'], ['毎', 'まい'], ['七', 'しち'], ['時', 'じ'],
+  ['出', 'で'], ['家', 'いえ'], ['外', 'そと'], ['友', 'とも'],
+  ['達', 'だち'], ['話', 'はなし'], ['帰', 'かえ'], ['好', 'す'],
+  ['車', 'くるま'], ['電', 'でん'], ['海', 'うみ'], ['行', 'い'],
+  ['駅', 'えき'], ['待', 'ま'], ['前', 'まえ'], ['乗', 'の'],
+  ['二', 'ふた'], ['人', 'ひと'], ['降', 'お'], ['店', 'みせ'],
+  ['入', 'はい'], ['道', 'みち'], ['開', 'あ'], ['地', 'ち'],
+  ['図', 'ず'], ['近', 'ちか'], ['遠', 'とお'], ['歩', 'ある'],
+  ['曲', 'ま'], ['右', 'みぎ'], ['橋', 'はし'], ['渡', 'わた'],
+  ['信', 'しん'], ['号', 'ごう'], ['北', 'きた'], ['南', 'みなみ'],
+  ['天', 'てん'], ['気', 'き'], ['今', 'いま'], ['日', 'ひ'],
+  ['空', 'そら'], ['風', 'かぜ'], ['雪', 'ゆき'], ['山', 'やま'],
+  ['上', 'うえ'], ['白', 'しろ'], ['晴', 'はれ'], ['雨', 'あめ'],
+  ['曇', 'くもり'], ['寒', 'さむ'], ['暖', 'あたた'], ['中', 'なか'],
+  ['傘', 'かさ'], ['大', 'おお'], ['昼', 'ひる'], ['読', 'よ'],
+  ['音', 'おと'], ['楽', 'たの'], ['聞', 'き'], ['曜', 'よう'],
+  ['八', 'はち'], ['言', 'い'], ['半', 'はん'], ['左', 'ひだり'],
+  ['小', 'ちい'], ['女', 'おんな'], ['青', 'あお'], ['会', 'あ'],
+  ['一', 'いち'],
+];
+
+const KANA_ROMAJI: Record<string, string> = {
+  きゃ:'kya',きゅ:'kyu',きょ:'kyo',しゃ:'sha',しゅ:'shu',しょ:'sho',ちゃ:'cha',ちゅ:'chu',ちょ:'cho',
+  にゃ:'nya',にゅ:'nyu',にょ:'nyo',ひゃ:'hya',ひゅ:'hyu',ひょ:'hyo',みゃ:'mya',みゅ:'myu',みょ:'myo',
+  りゃ:'rya',りゅ:'ryu',りょ:'ryo',ぎゃ:'gya',ぎゅ:'gyu',ぎょ:'gyo',じゃ:'ja',じゅ:'ju',じょ:'jo',
+  びゃ:'bya',びゅ:'byu',びょ:'byo',ぴゃ:'pya',ぴゅ:'pyu',ぴょ:'pyo',
+  キャ:'kya',キュ:'kyu',キョ:'kyo',シャ:'sha',シュ:'shu',ショ:'sho',チャ:'cha',チュ:'chu',チョ:'cho',
+  あ:'a',い:'i',う:'u',え:'e',お:'o',か:'ka',き:'ki',く:'ku',け:'ke',こ:'ko',
+  さ:'sa',し:'shi',す:'su',せ:'se',そ:'so',た:'ta',ち:'chi',つ:'tsu',て:'te',と:'to',
+  な:'na',に:'ni',ぬ:'nu',ね:'ne',の:'no',は:'ha',ひ:'hi',ふ:'fu',へ:'he',ほ:'ho',
+  ま:'ma',み:'mi',む:'mu',め:'me',も:'mo',や:'ya',ゆ:'yu',よ:'yo',
+  ら:'ra',り:'ri',る:'ru',れ:'re',ろ:'ro',わ:'wa',を:'o',ん:'n',
+  が:'ga',ぎ:'gi',ぐ:'gu',げ:'ge',ご:'go',ざ:'za',じ:'ji',ず:'zu',ぜ:'ze',ぞ:'zo',
+  だ:'da',ぢ:'ji',づ:'zu',で:'de',ど:'do',ば:'ba',び:'bi',ぶ:'bu',べ:'be',ぼ:'bo',
+  ぱ:'pa',ぴ:'pi',ぷ:'pu',ぺ:'pe',ぽ:'po',
+  ア:'a',イ:'i',ウ:'u',エ:'e',オ:'o',カ:'ka',キ:'ki',ク:'ku',ケ:'ke',コ:'ko',
+  サ:'sa',シ:'shi',ス:'su',セ:'se',ソ:'so',タ:'ta',チ:'chi',ツ:'tsu',テ:'te',ト:'to',
+  ナ:'na',ニ:'ni',ヌ:'nu',ネ:'ne',ノ:'no',ハ:'ha',ヒ:'hi',フ:'fu',ヘ:'he',ホ:'ho',
+  マ:'ma',ミ:'mi',ム:'mu',メ:'me',モ:'mo',ヤ:'ya',ユ:'yu',ヨ:'yo',
+  ラ:'ra',リ:'ri',ル:'ru',レ:'re',ロ:'ro',ワ:'wa',ヲ:'o',ン:'n',
+  ガ:'ga',ギ:'gi',グ:'gu',ゲ:'ge',ゴ:'go',ザ:'za',ジ:'ji',ズ:'zu',ゼ:'ze',ゾ:'zo',
+  バ:'ba',ビ:'bi',ブ:'bu',ベ:'be',ボ:'bo',パ:'pa',ピ:'pi',プ:'pu',ペ:'pe',ポ:'po',
+  フェ:'fe',ティ:'ti',ディ:'di',ファ:'fa',フィ:'fi',フォ:'fo',
+  '、':', ','。':'. ','「':': "','」':'"',
+};
+
+const NIKKI_ROMAJI_MAP: Record<string, string> = {
+  '朝ごはんに、パンを食べます。': 'Asagohan ni, pan o tabemasu.',
+  'あきはおちゃを飲みます。': 'Aki wa ocha o nomimasu.',
+  'ゆきは本を買います。': 'Yuki wa hon o kaimasu.',
+  '公園で花を見ます。': 'Kouen de hana o mimasu.',
+  '夜、魚を食べます。': 'Yoru, sakana o tabemasu.',
+  '毎朝、七時に起きます。': 'Maiasa, shichiji ni okimasu.',
+  'ゆきは家を出ます。': 'Yuki wa ie o demasu.',
+  '外で友達と話します。': 'Soto de tomodachi to hanashimasu.',
+  '夜、家へ帰ります。': 'Yoru, ie e kaerimasu.',
+  'ゆきは魚が好きです。': 'Yuki wa sakana ga suki desu.',
+  'あきは車で家に帰ります。': 'Aki wa kuruma de ie ni kaerimasu.',
+  'ゆきは電車で海へ行きます。': 'Yuki wa densha de umi e ikimasu.',
+  'ゆきは駅へ行きます。': 'Yuki wa eki e ikimasu.',
+  'あきは駅の前で待ちます。': 'Aki wa eki no mae de machimasu.',
+  '二人は電車に乗ります。': 'Futari wa densha ni norimasu.',
+  '二人は海のそばの駅で降ります。': 'Futari wa umi no soba no eki de orimasu.',
+  '駅の前にパンの店があります。': 'Eki no mae ni pan no mise ga arimasu.',
+  'ゆきは店に入ります。': 'Yuki wa mise ni hairimasu.',
+  'この道は海までつづきます。': 'Kono michi wa umi made tsuzukimasu.',
+  'あきはまどを開けます。': 'Aki wa mado o akemasu.',
+  'あきは地図を見ます。': 'Aki wa chizu o mimasu.',
+  '公園は駅から近いです。': 'Kouen wa eki kara chikai desu.',
+  '海は駅から遠いです。': 'Umi wa eki kara tooi desu.',
+  '二人は公園まで歩きます。': 'Futari wa kouen made arukimasu.',
+  'この道で右に曲がります。': 'Kono michi de migi ni magarimasu.',
+  '公園の前に橋があります。': 'Kouen no mae ni hashi ga arimasu.',
+  '二人は橋を渡ります。': 'Futari wa hashi o watarimasu.',
+  '信号で右に曲がります。': 'Shingou de migi ni magarimasu.',
+  '北へ歩きます。': 'Kita e arukimasu.',
+  '二人は南へ歩きます。': 'Futari wa minami e arukimasu.',
+  '今日はいい天気ですね。': 'Kyou wa ii tenki desu ne.',
+  'ゆきはまどから空を見ます。': 'Yuki wa mado kara sora o mimasu.',
+  '風がつよいですね。': 'Kaze ga tsuyoi desu ne.',
+  '山の上に白い雪が見えます。': 'Yama no ue ni shiroi yuki ga miemasu.',
+  '雨がやんで、また晴れます。': 'Ame ga yande, mata haremasu.',
+  'だんだん空が曇ります。': 'Dandan sora ga kumorimasu.',
+  '朝はまだ寒いです。': 'Asa wa mada samui desu.',
+  'カフェの中は暖かいです。': 'Kafe no naka wa atatakai desu.',
+  'あきは大きな傘をさします。': 'Aki wa ookina kasa o sashimasu.',
+  '雨がふってきます。': 'Ame ga futte kimasu.',
+  '朝、七時に起きます。': 'Asa, shichiji ni okimasu.',
+  'ゆきはパンを食べます。': 'Yuki wa pan o tabemasu.',
+  '二人は家を出ます。': 'Futari wa ie o demasu.',
+  '友達と公園へ行きます。': 'Tomodachi to kouen e ikimasu.',
+  '昼は、外にいます。': 'Hiru wa, soto ni imasu.',
+  '公園に花があります。': 'Kouen ni hana ga arimasu.',
+  'ゆきは花が好きです。': 'Yuki wa hana ga suki desu.',
+  'あきも花を見ます。': 'Aki mo hana o mimasu.',
+  '昼、ゆきは魚を買います。': 'Hiru, Yuki wa sakana o kaimasu.',
+  '家で魚を食べます。': 'Ie de sakana o tabemasu.',
+  'ゆきは本を読みます。': 'Yuki wa hon o yomimasu.',
+  'あきは音楽を聞きます。': 'Aki wa ongaku o kikimasu.',
+  '日曜日の朝、ゆきは七時に起きます。': 'Nichiyoubi no asa, Yuki wa shichiji ni okimasu.',
+  'あきはパンを食べます。': 'Aki wa pan o tabemasu.',
+  '今日は二人で海へ行きます。': 'Kyou wa futari de umi e ikimasu.',
+  'ゆき「車で行きますか。」': 'Yuki: "Kuruma de ikimasu ka."',
+  'あき「電車で行きましょう。」': 'Aki: "Densha de ikimashou."',
+  'ゆきは八時に駅へ行きます。': 'Yuki wa hachiji ni eki e ikimasu.',
+  'あきはまだいません。': 'Aki wa mada imasen.',
+  'ゆきは駅の前で待ちます。': 'Yuki wa eki no mae de machimasu.',
+  'すこしたってから、あきがきます。': 'Sukoshi tatte kara, Aki ga kimasu.',
+  '二人は「おはよう」と言います。': 'Futari wa "Ohayou" to iimasu.',
+  '二人は八時半の電車に乗ります。': 'Futari wa hachijihan no densha ni norimasu.',
+  'あきはまどのそばにすわります。': 'Aki wa mado no soba ni suwarimasu.',
+  'ゆきはまどから海を見ます。': 'Yuki wa mado kara umi o mimasu.',
+  'あきも海を見ます。': 'Aki mo umi o mimasu.',
+  '二人はつぎの駅で降ります。': 'Futari wa tsugi no eki de orimasu.',
+  '二人は店に入ります。': 'Futari wa mise ni hairimasu.',
+  'ゆきはパンを二つ買います。': 'Yuki wa pan o futatsu kaimasu.',
+  'あきはおちゃを二本買います。': 'Aki wa ocha o nihon kaimasu.',
+  '二人は店を出ます。': 'Futari wa mise o demasu.',
+  '二人は海への道をあるきます。': 'Futari wa umi e no michi o arukimasu.',
+  '道のそばに白い花があります。': 'Michi no soba ni shiroi hana ga arimasu.',
+  '海のそばにベンチがあります。': 'Umi no soba ni benchi ga arimasu.',
+  'ゆきはパンのふくろを開けます。': 'Yuki wa pan no fukuro o akemasu.',
+  '二人は海を見ながらパンを食べます。': 'Futari wa umi o minagara pan o tabemasu.',
+  '二人は駅の前で地図を見ます。': 'Futari wa eki no mae de chizu o mimasu.',
+  '公園へ行く道が二つあります。': 'Kouen e iku michi ga futatsu arimasu.',
+  'ゆき「この道は遠いですか。」': 'Yuki: "Kono michi wa tooi desu ka."',
+  'あき「はい。こっちは近いです。」': 'Aki: "Hai. Kocchi wa chikai desu."',
+  '二人は近いほうの道を歩きます。': 'Futari wa chikai hou no michi o arukimasu.',
+  '前に信号があります。': 'Mae ni shingou ga arimasu.',
+  'ゆき「左に曲がりますか。」': 'Yuki: "Hidari ni magarimasu ka."',
+  'あき「地図を見て。右ですよ。」': 'Aki: "Chizu o mite. Migi desu yo."',
+  '二人は信号で右に曲がります。': 'Futari wa shingou de migi ni magarimasu.',
+  '小さな橋が見えます。': 'Chiisana hashi ga miemasu.',
+  '橋のそばに白い花があります。': 'Hashi no soba ni shiroi hana ga arimasu.',
+  'ゆき「あ、公園が見えます。」': 'Yuki: "A, kouen ga miemasu."',
+  'それから、公園に入ります。': 'Sorekara, kouen ni hairimasu.',
+  '公園で女の人と話します。': 'Kouen de onna no hito to hanashimasu.',
+  '女の人「駅はどこですか。」': 'Onna no hito: "Eki wa doko desu ka."',
+  'あき「あの橋を渡ってください。」': 'Aki: "Ano hashi o watatte kudasai."',
+  'ゆき「信号で左に曲がってください。」': 'Yuki: "Shingou de hidari ni magatte kudasai."',
+  '女の人「ありがとうございます。」': 'Onna no hito: "Arigatou gozaimasu."',
+  '帰りはゆきが前を歩きます。': 'Kaeri wa Yuki ga mae o arukimasu.',
+  '二人はまた橋を渡ります。': 'Futari wa mata hashi o watarimasu.',
+  'ゆき「信号で左に曲がります。」': 'Yuki: "Shingou de hidari ni magarimasu."',
+  'あき「そうですね。駅が見えます。」': 'Aki: "Sou desu ne. Eki ga miemasu."',
+  '二人は駅へ帰ります。': 'Futari wa eki e kaerimasu.',
+  '空は青く、晴れています。': 'Sora wa aoku, harete imasu.',
+  'あき「今日はいい天気ですね。」': 'Aki: "Kyou wa ii tenki desu ne."',
+  'ゆき「公園へ行きましょう。」': 'Yuki: "Kouen e ikimashou."',
+  '二人は駅で会うことにします。': 'Futari wa eki de au koto ni shimasu.',
+  'ゆきが駅にきます。': 'Yuki ga eki ni kimasu.',
+  '公園への道で風が出てきます。': 'Kouen e no michi de kaze ga dete kimasu.',
+  'ゆき「風がつよいですね。」': 'Yuki: "Kaze ga tsuyoi desu ne."',
+  'あき「雨がふりそうですね。」': 'Aki: "Ame ga furisou desu ne."',
+  '二人は空を見ながら歩きます。': 'Futari wa sora o minagara arukimasu.',
+  'ゆきも傘に入ります。': 'Yuki mo kasa ni hairimasu.',
+  '近くにカフェがあります。': 'Chikaku ni kafe ga arimasu.',
+  '二人はカフェに入ります。': 'Futari wa kafe ni hairimasu.',
+  '二人はおちゃを飲みます。': 'Futari wa ocha o nomimasu.',
+  'ゆき「青い空が見えますよ。」': 'Yuki: "Aoi sora ga miemasu yo."',
+  '二人はまた公園へ歩きます。': 'Futari wa mata kouen e arukimasu.',
+};
+
+export function getNikkiRomaji(ja: string): string {
+  if (NIKKI_ROMAJI_MAP[ja]) return NIKKI_ROMAJI_MAP[ja];
+  let kana = ja;
+  for (const [k, v] of NIKKI_KANJI_TO_KANA) {
+    if (kana.includes(k)) {
+      kana = kana.split(k).join(v);
+    }
+  }
+  // Particle pronunciation helpers
+  kana = kana
+    .replace(/は([、。「\s]|$)/g, ' wa$1')
+    .replace(/([^あ-ん])は/g, '$1 wa ')
+    .replace(/を/g, ' o ');
+  // Replace standalone particle は/へ after nouns (e.g. あきは -> あき wa , なかは -> なか wa )
+  kana = kana
+    .replace(/あきは/g, 'あき wa ')
+    .replace(/ゆきは/g, 'ゆき wa ')
+    .replace(/そらは/g, 'そら wa ')
+    .replace(/あさは/g, 'あさ wa ')
+    .replace(/きょうは/g, 'きょう wa ')
+    .replace(/かえりは/g, 'かえり wa ')
+    .replace(/ふたりは/g, 'ふたり wa ')
+    .replace(/なかは/g, 'なか wa ')
+    .replace(/えきへ/g, 'えき e ')
+    .replace(/いえへ/g, 'いえ e ')
+    .replace(/こうえんへ/g, 'こうえん e ')
+    .replace(/みせへ/g, 'みせ e ')
+    .replace(/そとへ/g, 'そと e ');
+
+  let out = '';
+  let i = 0;
+  while (i < kana.length) {
+    const ch = kana[i];
+    if ((ch === 'っ' || ch === 'ッ') && i + 1 < kana.length) {
+      const next = KANA_ROMAJI[kana.slice(i + 1, i + 3)] || KANA_ROMAJI[kana[i + 1]];
+      if (next) {
+        out += next[0];
+        i++;
+        continue;
+      }
+    }
+    if (ch === 'ー' && out.length > 0) {
+      const last = out[out.length - 1];
+      if ('aeiou'.includes(last)) out += last;
+      i++;
+      continue;
+    }
+    const two = kana.slice(i, i + 2);
+    if (KANA_ROMAJI[two]) {
+      out += KANA_ROMAJI[two];
+      i += 2;
+      continue;
+    }
+    if (KANA_ROMAJI[ch]) {
+      out += KANA_ROMAJI[ch];
+      i++;
+      continue;
+    }
+    out += ch;
+    i++;
+  }
+  const clean = out.trim().replace(/\s+/g, ' ').replace(/\s+\./g, '.').replace(/\s+,/g, ',');
+  return clean ? clean.charAt(0).toUpperCase() + clean.slice(1) : '';
+}
+
+/**
+ * Returns all related Nikki sentences for a given word (its main sentence + story lines using its kanji/stem).
+ */
+export function getRelatedSentencesForWord(
+  item: NikkiWordItem
+): Array<{ ja: string; romaji: string; en?: string; source: string }> {
+  const results: Array<{ ja: string; romaji: string; en?: string; source: string }> = [];
+  const seen = new Set<string>();
+
+  const addUnique = (ja: string, en: string | undefined, source: string) => {
+    const clean = ja.trim();
+    if (!clean || seen.has(clean)) return;
+    seen.add(clean);
+    results.push({ ja: clean, romaji: getNikkiRomaji(clean), en, source });
+  };
+
+  if (item.sentence) {
+    addUnique(item.sentence, item.sentenceEn, `Day ${item.day} Example`);
+  }
+
+  // Match root kanji/stem (e.g. 食べる -> 食, 晴れ -> 晴, 近い -> 近, 電車 -> 電車)
+  const stem =
+    item.word.length > 1 && /[ぁ-ん]$/.test(item.word)
+      ? item.word.slice(0, -1)
+      : item.word;
+
+  for (const story of NIKKI_STORIES) {
+    for (const line of story.lines) {
+      if (line.ja.includes(item.word) || (stem.length >= 1 && line.ja.includes(stem))) {
+        addUnique(line.ja, line.en, story.title);
+      }
+    }
+  }
+
+  return results;
+}

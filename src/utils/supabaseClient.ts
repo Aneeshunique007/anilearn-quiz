@@ -191,13 +191,20 @@ class QuizSupabaseService {
     }
 
     const stateMap: Array<{
-      key: 'hiragana' | 'katakana' | 'kanji' | 'words';
+      key: 'hiragana' | 'katakana' | 'kanji' | 'words' | 'nikki';
       cloudState: unknown;
     }> = [
       { key: 'hiragana', cloudState: row.hiragana_state },
       { key: 'katakana', cloudState: row.katakana_state },
       { key: 'kanji', cloudState: row.kanji_state },
       { key: 'words', cloudState: row.words_state },
+      {
+        key: 'nikki',
+        cloudState:
+          row.words_state && typeof row.words_state === 'object'
+            ? (row.words_state as { nikkiState?: unknown }).nikkiState
+            : null,
+      },
     ];
 
     for (const { key, cloudState } of stateMap) {
@@ -241,11 +248,14 @@ class QuizSupabaseService {
     const profiles = profileStore.getProfiles();
     const active = profiles.find((p) => p.id === localProfileId);
 
-    const buildStatePayload = (key: 'hiragana' | 'katakana' | 'kanji' | 'words') => {
+    const buildStatePayload = (key: 'hiragana' | 'katakana' | 'kanji' | 'words' | 'nikki') => {
       const s = profileStore.loadQuizState(localProfileId, key);
       const learnedKeys = profileStore.getLearnedList(localProfileId, key);
       return s ? { ...s, learnedKeys } : learnedKeys.length > 0 ? { learnedKeys } : null;
     };
+
+    const wordsPayload = buildStatePayload('words');
+    const nikkiPayload = buildStatePayload('nikki');
 
     const payload = {
       display_name: user.displayName || active?.name || user.email,
@@ -253,7 +263,9 @@ class QuizSupabaseService {
       hiragana_state: buildStatePayload('hiragana'),
       katakana_state: buildStatePayload('katakana'),
       kanji_state: buildStatePayload('kanji'),
-      words_state: buildStatePayload('words'),
+      words_state: nikkiPayload
+        ? { ...(wordsPayload || {}), nikkiState: nikkiPayload }
+        : wordsPayload,
       updated_at: new Date().toISOString(),
     };
 

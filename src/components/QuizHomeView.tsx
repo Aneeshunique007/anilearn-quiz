@@ -12,12 +12,13 @@ import {
 import { QuizProfile, profileStore } from '../utils/profileStore';
 import { ALL_JLPT_KANJI_DATABASE } from '../data/kanjiDatabase';
 import { ALL_JLPT_WORDS_DATABASE } from '../data/wordsDatabase';
+import { ALL_NIKKI_WORDS } from '../data/nikkiWordsData';
 import audio from '../utils/audio';
 
 interface QuizHomeViewProps {
   profile: QuizProfile;
   theme: 'dark' | 'light';
-  onSelectQuiz: (tab: 'hiragana' | 'katakana' | 'kanji' | 'words') => void;
+  onSelectQuiz: (tab: 'hiragana' | 'katakana' | 'kanji' | 'words' | 'nikki') => void;
   onOpenRetrain: () => void;
   onOpenReview: () => void;
 }
@@ -31,7 +32,7 @@ export const QuizHomeView: React.FC<QuizHomeViewProps> = ({
 }) => {
   const learnedSummary = profileStore.getProfileMasteredSummary(profile.id);
 
-  const reviewCount = (['hiragana', 'katakana', 'kanji', 'words'] as const).reduce((acc, key) => {
+  const reviewCount = (['hiragana', 'katakana', 'kanji', 'words', 'nikki'] as const).reduce((acc, key) => {
     const saved = profileStore.loadQuizState<unknown, unknown>(profile.id, key);
     const repeats = saved?.repeatCounts || {};
     return acc + Object.values(repeats).filter((c) => c > 0).length;
@@ -41,7 +42,8 @@ export const QuizHomeView: React.FC<QuizHomeViewProps> = ({
     learnedSummary.hiragana +
     learnedSummary.katakana +
     learnedSummary.kanji +
-    learnedSummary.words;
+    learnedSummary.words +
+    learnedSummary.nikki;
 
   const surfaceClass =
     theme === 'dark'
@@ -49,7 +51,7 @@ export const QuizHomeView: React.FC<QuizHomeViewProps> = ({
       : 'bg-white border-slate-200/80 text-[#1A1A1F] shadow-sm';
 
   const quizCards: Array<{
-    id: 'hiragana' | 'katakana' | 'kanji' | 'words';
+    id: 'hiragana' | 'katakana' | 'kanji' | 'words' | 'nikki';
     title: string;
     jp: string;
     subtitle: string;
@@ -92,6 +94,15 @@ export const QuizHomeView: React.FC<QuizHomeViewProps> = ({
       learned: learnedSummary.words,
       total: ALL_JLPT_WORDS_DATABASE.length,
       icon: BookOpen,
+    },
+    {
+      id: 'nikki',
+      title: 'Nikki Quiz',
+      jp: '日',
+      subtitle: 'Nikki Day-by-Day (10 words/day)',
+      learned: learnedSummary.nikki,
+      total: ALL_NIKKI_WORDS.length,
+      icon: Sparkles,
     },
   ];
 

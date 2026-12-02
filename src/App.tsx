@@ -3,6 +3,7 @@ import { QuizLayout, QuizTab } from './components/QuizLayout';
 import { KanaQuizView } from './components/KanaQuizView';
 import { KanjiQuizView } from './components/KanjiQuizView';
 import { WordsQuizView } from './components/WordsQuizView';
+import { NikkiQuizView } from './components/NikkiQuizView';
 import { RetrainHubView } from './components/RetrainHubView';
 import { ReviewPageView } from './components/ReviewPageView';
 import { QuizHomeView } from './components/QuizHomeView';
@@ -180,6 +181,14 @@ export function App() {
           {activeTab === 'words' && (
             <WordsQuizView
               key={`words-${activeProfile.id}-${syncVersion}`}
+              theme={theme}
+              profileId={activeProfile.id}
+              onAddXp={handleAddXp}
+            />
+          )}
+          {activeTab === 'nikki' && (
+            <NikkiQuizView
+              key={`nikki-${activeProfile.id}-${syncVersion}`}
               theme={theme}
               profileId={activeProfile.id}
               onAddXp={handleAddXp}

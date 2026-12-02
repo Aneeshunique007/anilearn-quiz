@@ -19,6 +19,8 @@ export interface SavedQuizSession<TQuestion, TMissed> {
   updatedAt: string;
 }
 
+export type QuizKey = 'hiragana' | 'katakana' | 'kanji' | 'words' | 'nikki';
+
 const PROFILES_KEY = 'anilearn_quiz_profiles';
 const ACTIVE_PROFILE_KEY = 'anilearn_quiz_active_profile_id';
 const PROGRESS_PREFIX = 'anilearn_quiz_progress_';
@@ -97,7 +99,7 @@ export const profileStore = {
     const profiles = this.getProfiles().filter((p) => p.id !== id);
     // Clean up all saved quiz progress for this profile
     try {
-      for (const quizKey of ['hiragana', 'katakana', 'kanji', 'words']) {
+      for (const quizKey of ['hiragana', 'katakana', 'kanji', 'words', 'nikki']) {
         localStorage.removeItem(`${PROGRESS_PREFIX}${id}_${quizKey}`);
         localStorage.removeItem(`${LEARNED_PREFIX}${id}_${quizKey}`);
       }
@@ -129,7 +131,7 @@ export const profileStore = {
 
   loadQuizState<TQuestion, TMissed>(
     profileId: string,
-    quizKey: 'hiragana' | 'katakana' | 'kanji' | 'words'
+    quizKey: QuizKey
   ): SavedQuizSession<TQuestion, TMissed> | null {
     try {
       const raw = localStorage.getItem(`${PROGRESS_PREFIX}${profileId}_${quizKey}`);
@@ -146,7 +148,7 @@ export const profileStore = {
 
   saveQuizState<TQuestion, TMissed>(
     profileId: string,
-    quizKey: 'hiragana' | 'katakana' | 'kanji' | 'words',
+    quizKey: QuizKey,
     state: Omit<SavedQuizSession<TQuestion, TMissed>, 'updatedAt'>
   ): void {
     try {
@@ -164,7 +166,7 @@ export const profileStore = {
 
   clearQuizState(
     profileId: string,
-    quizKey: 'hiragana' | 'katakana' | 'kanji' | 'words'
+    quizKey: QuizKey
   ): void {
     try {
       localStorage.removeItem(`${PROGRESS_PREFIX}${profileId}_${quizKey}`);
@@ -173,7 +175,7 @@ export const profileStore = {
 
   getLearnedList(
     profileId: string,
-    quizKey: 'hiragana' | 'katakana' | 'kanji' | 'words'
+    quizKey: QuizKey
   ): string[] {
     try {
       const raw = localStorage.getItem(`${LEARNED_PREFIX}${profileId}_${quizKey}`);
@@ -187,7 +189,7 @@ export const profileStore = {
 
   markItemLearned(
     profileId: string,
-    quizKey: 'hiragana' | 'katakana' | 'kanji' | 'words',
+    quizKey: QuizKey,
     itemKey: string
   ): string[] {
     const current = this.getLearnedList(profileId, quizKey);
@@ -204,7 +206,7 @@ export const profileStore = {
 
   clearLearnedList(
     profileId: string,
-    quizKey: 'hiragana' | 'katakana' | 'kanji' | 'words'
+    quizKey: QuizKey
   ): void {
     try {
       localStorage.removeItem(`${LEARNED_PREFIX}${profileId}_${quizKey}`);
@@ -215,14 +217,15 @@ export const profileStore = {
     } catch {}
   },
 
-  getProfileMasteredSummary(profileId: string): Record<'hiragana' | 'katakana' | 'kanji' | 'words', number> {
-    const summary: Record<'hiragana' | 'katakana' | 'kanji' | 'words', number> = {
+  getProfileMasteredSummary(profileId: string): Record<QuizKey, number> {
+    const summary: Record<QuizKey, number> = {
       hiragana: 0,
       katakana: 0,
       kanji: 0,
       words: 0,
+      nikki: 0,
     };
-    for (const key of ['hiragana', 'katakana', 'kanji', 'words'] as const) {
+    for (const key of ['hiragana', 'katakana', 'kanji', 'words', 'nikki'] as const) {
       const learned = this.getLearnedList(profileId, key);
       const saved = this.loadQuizState(profileId, key);
       summary[key] = Math.max(learned.length, saved?.masteredKeys?.length || 0);

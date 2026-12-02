@@ -16,10 +16,11 @@ import { HIRAGANA_DATA, KATAKANA_DATA } from '../data/kanaData';
 import { ALL_JLPT_KANJI_DATABASE } from '../data/kanjiDatabase';
 import { KANJI_WORKBOOK_DAYS } from '../data/kanjiWorkbookDays';
 import { ALL_JLPT_WORDS_DATABASE } from '../data/wordsDatabase';
+import { ALL_NIKKI_WORDS } from '../data/nikkiWordsData';
 import { profileStore } from '../utils/profileStore';
 import audio from '../utils/audio';
 
-type CategoryKey = 'hiragana' | 'katakana' | 'kanji' | 'words';
+type CategoryKey = 'hiragana' | 'katakana' | 'kanji' | 'words' | 'nikki';
 
 interface RetrainItem {
   key: string;
@@ -69,6 +70,7 @@ export const RetrainHubView: React.FC<RetrainHubViewProps> = ({
     const learnedKata = profileStore.getLearnedList(profileId, 'katakana');
     const learnedKanji = profileStore.getLearnedList(profileId, 'kanji');
     const learnedWords = profileStore.getLearnedList(profileId, 'words');
+    const learnedNikki = profileStore.getLearnedList(profileId, 'nikki');
 
     const hiraMap = new Map<string, RetrainItem>();
     for (const [cat, list] of Object.entries(HIRAGANA_DATA)) {
@@ -136,6 +138,18 @@ export const RetrainHubView: React.FC<RetrainHubViewProps> = ({
       });
     }
 
+    const nikkiMap = new Map<string, RetrainItem>();
+    for (const w of ALL_NIKKI_WORDS) {
+      nikkiMap.set(w.word, {
+        key: w.word,
+        prompt: w.word,
+        answer: w.meaning,
+        speakText: w.reading || w.word,
+        badge: `Day ${w.day}`,
+        subtext: `${w.reading} (${w.romaji})`,
+      });
+    }
+
     const mapKeys = (keys: string[], map: Map<string, RetrainItem>) =>
       keys.map((k) => map.get(k)).filter((v): v is RetrainItem => Boolean(v));
 
@@ -144,6 +158,7 @@ export const RetrainHubView: React.FC<RetrainHubViewProps> = ({
       katakana: mapKeys(learnedKata, kataMap),
       kanji: mapKeys(learnedKanji, kanjiMap),
       words: mapKeys(learnedWords, wordMap),
+      nikki: mapKeys(learnedNikki, nikkiMap),
     };
   }, [profileId]);
 
@@ -166,6 +181,7 @@ export const RetrainHubView: React.FC<RetrainHubViewProps> = ({
       ),
       kanji: Array.from(new Set(ALL_JLPT_KANJI_DATABASE.map((k) => k.meaning))),
       words: Array.from(new Set(ALL_JLPT_WORDS_DATABASE.map((w) => w.meaning))),
+      nikki: Array.from(new Set(ALL_NIKKI_WORDS.map((w) => w.meaning))),
     };
   }, []);
 
@@ -301,6 +317,7 @@ export const RetrainHubView: React.FC<RetrainHubViewProps> = ({
     { id: 'katakana', label: 'KATAKANA', icon: Sparkles },
     { id: 'kanji', label: 'KANJI', icon: BookA },
     { id: 'words', label: 'WORDS', icon: BookOpen },
+    { id: 'nikki', label: 'NIKKI', icon: Sparkles },
   ];
 
   // Active Retrain Quiz Mode

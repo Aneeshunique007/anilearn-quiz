@@ -3,7 +3,7 @@ import { Sun, Moon, GraduationCap, RotateCcw } from 'lucide-react';
 import audio from '../utils/audio';
 import { QuizProfile } from '../utils/profileStore';
 
-export type QuizTab = 'home' | 'hiragana' | 'katakana' | 'kanji' | 'words';
+export type QuizTab = 'home' | 'hiragana' | 'katakana' | 'kanji' | 'words' | 'nikki';
 
 interface QuizLayoutProps {
   activeTab: QuizTab;
@@ -25,6 +25,7 @@ const NAV_ITEMS: Array<{ id: Exclude<QuizTab, 'home'>; label: string }> = [
   { id: 'katakana', label: 'Katakana Quiz' },
   { id: 'kanji', label: 'Kanji Quiz' },
   { id: 'words', label: 'Words Quiz' },
+  { id: 'nikki', label: 'Nikki Quiz' },
 ];
 
 export const QuizLayout: React.FC<QuizLayoutProps> = ({
@@ -181,10 +182,10 @@ export const QuizLayout: React.FC<QuizLayoutProps> = ({
           </div>
         </div>
 
-        {/* Mobile 4-Tab Bar (fits without horizontal scroll) */}
+        {/* Mobile 5-Tab Bar (fits without horizontal scroll) */}
         <nav
           aria-label="Mobile Quiz Navigation"
-          className={`md:hidden border-t px-2 py-1.5 grid grid-cols-4 gap-1 ${
+          className={`md:hidden border-t px-2 py-1.5 grid grid-cols-5 gap-1 ${
             theme === 'dark'
               ? 'bg-[#0E0E12]/95 border-slate-800'
               : 'bg-[#FAF7F5]/95 border-slate-200/80'

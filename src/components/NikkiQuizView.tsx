@@ -202,7 +202,7 @@ export const NikkiQuizView: React.FC<NikkiQuizViewProps> = ({
 
   const relatedSentences = useMemo(() => {
     if (!currentQuestion) return [];
-    return getRelatedSentencesForWord(currentQuestion.item);
+    return getRelatedSentencesForWord(currentQuestion.item).slice(0, 3);
   }, [currentQuestion]);
 
   const totalSentences = relatedSentences.length;
@@ -393,7 +393,7 @@ export const NikkiQuizView: React.FC<NikkiQuizViewProps> = ({
       if (!isAnswered && (e.key === 'Enter' || e.key === ' ')) {
         e.preventDefault();
         handleRevealCard();
-      } else if (isAnswered && allSentencesPassed) {
+      } else if (isAnswered) {
         if (e.key === 'Enter' || e.key === ' ' || e.key.toLowerCase() === 'e') {
           e.preventDefault();
           handleRateEasy();
@@ -704,7 +704,7 @@ export const NikkiQuizView: React.FC<NikkiQuizViewProps> = ({
                 </div>
               </div>
 
-              {!allSentencesPassed ? (
+              {!allSentencesPassed && (
                   (() => {
                     const activeSentence = relatedSentences[sentenceIdx] || relatedSentences[0];
                     return (
@@ -844,35 +844,36 @@ export const NikkiQuizView: React.FC<NikkiQuizViewProps> = ({
                       </div>
                     );
                   })()
-                ) : (
-                  <>
-                    {totalSentences > 0 && (
-                      <div className="flex items-center justify-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400">
-                        <CheckCircle2 className="w-4 h-4" />
-                        <span>
-                          All {totalSentences} related sentence{totalSentences > 1 ? 's' : ''} spoken
-                        </span>
-                      </div>
-                    )}
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs sm:text-sm font-bold">
-                        Rate recall to continue:
-                      </span>
-                      {currentIndex > 0 && (
-                        <button
-                          type="button"
-                          onClick={handlePrevious}
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-[#FF5E3A] transition cursor-pointer"
-                        >
-                          <ArrowLeft className="w-3.5 h-3.5" />
-                          Previous Card
-                        </button>
-                      )}
-                    </div>
-                    <div className="grid grid-cols-2 gap-3">
-                      <button
-                        type="button"
-                        onClick={handleRateHard}
+                )}
+
+                {totalSentences > 0 && allSentencesPassed && (
+                  <div className="flex items-center justify-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                    <CheckCircle2 className="w-4 h-4" />
+                    <span>
+                      All {totalSentences} related sentence{totalSentences > 1 ? 's' : ''} spoken
+                    </span>
+                  </div>
+                )}
+
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs sm:text-sm font-bold">
+                    Rate recall to continue:
+                  </span>
+                  {currentIndex > 0 && (
+                    <button
+                      type="button"
+                      onClick={handlePrevious}
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-[#FF5E3A] transition cursor-pointer"
+                    >
+                      <ArrowLeft className="w-3.5 h-3.5" />
+                      Previous Card
+                    </button>
+                  )}
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={handleRateHard}
                         className="flex items-center gap-3 p-3.5 rounded-2xl border-2 border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 text-left transition cursor-pointer"
                       >
                         <span className="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0" />
@@ -904,8 +905,6 @@ export const NikkiQuizView: React.FC<NikkiQuizViewProps> = ({
                         </div>
                       </button>
                     </div>
-                  </>
-                )}
             </div>
           )}
         </div>

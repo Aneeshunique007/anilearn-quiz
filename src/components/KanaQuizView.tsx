@@ -13,7 +13,8 @@ import { getKanaDetails, KanaDetailsData } from '../data/kanaWords';
 import { KanaDetailModal } from './KanaDetailModal';
 import audio from '../utils/audio';
 import { profileStore } from '../utils/profileStore';
-import { getSimpleKanaSentence } from '../utils/simpleSentences';
+import { getSimpleKanaSentences } from '../utils/simpleSentences';
+import { SentenceSpeakPractice } from './SentenceSpeakPractice';
 
 interface KanaQuizViewProps {
   script: 'hiragana' | 'katakana';
@@ -602,29 +603,13 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
                   </div>
                 )}
                 {(() => {
-                  const s = getSimpleKanaSentence(
+                  const sentences = getSimpleKanaSentences(
                     currentQuestion.char,
                     currentQuestion.romaji,
                     currentQuestion.example,
                     currentQuestion.scriptLabel
                   );
-                  return (
-                    <div className="pt-2 border-t border-slate-200/60 dark:border-slate-800/80 space-y-1">
-                      <div className="text-base sm:text-xl font-jp font-bold text-slate-800 dark:text-slate-100">
-                        {s.ja}
-                      </div>
-                      {s.romaji && (
-                        <div className="text-xs sm:text-sm font-semibold text-[#FF5E3A]">
-                          {s.romaji}
-                        </div>
-                      )}
-                      {s.en && (
-                        <div className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                          {s.en}
-                        </div>
-                      )}
-                    </div>
-                  );
+                  return <SentenceSpeakPractice sentences={sentences} theme={theme} />;
                 })()}
               </div>
 

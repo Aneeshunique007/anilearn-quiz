@@ -24,10 +24,40 @@ export function katakanaToHiragana(str: string): string {
   });
 }
 
-// Normalize Japanese text for comparison (remove spaces, punctuation, convert katakana to hiragana)
+const SPEECH_KANJI_TO_KANA: Array<[string, string]> = [
+  ['日曜日', 'にちようび'], ['女の人', 'おんなのひと'], ['朝ごはん', 'あさごはん'],
+  ['毎日', 'まいにち'], ['今日', 'きょう'], ['二人', 'ふたり'], ['お茶', 'おちゃ'],
+  ['電車', 'でんしゃ'], ['公園', 'こうえん'], ['友達', 'ともだち'], ['信号', 'しんごう'],
+  ['地図', 'ちず'], ['天気', 'てんき'], ['音楽', 'おんがく'], ['七時', 'しちじ'],
+  ['八時', 'はちじ'], ['時半', 'じはん'], ['二つ', 'ふたつ'], ['二本', 'にほん'],
+  ['食べ', 'たべ'], ['飲み', 'のみ'], ['買い', 'かい'], ['起き', 'おき'],
+  ['話し', 'はなし'], ['帰り', 'かえり'], ['行き', 'いき'], ['待ち', 'まち'],
+  ['乗り', 'のり'], ['降り', 'おり'], ['入り', 'はいり'], ['歩き', 'あるき'],
+  ['渡り', 'わたり'], ['曲がり', 'まがり'], ['開け', 'あけ'], ['晴れ', 'はれ'],
+  ['曇り', 'くもり'], ['見え', 'みえ'], ['言い', 'いい'], ['読み', 'よみ'],
+  ['聞き', 'きき'], ['好き', 'すき'], ['近い', 'ちかい'], ['遠い', 'とおい'],
+  ['寒い', 'さむい'], ['暖か', 'あたたか'], ['白い', 'しろい'], ['青い', 'あお'],
+  ['大き', 'おおき'], ['小さ', 'ちいさ'], ['秋', 'あき'], ['雪', 'ゆき'],
+  ['朝', 'あさ'], ['夜', 'よる'], ['昼', 'ひる'], ['魚', 'さかな'],
+  ['本', 'ほん'], ['花', 'はな'], ['家', 'いえ'], ['車', 'くるま'],
+  ['駅', 'えき'], ['海', 'うみ'], ['道', 'みち'], ['店', 'みせ'],
+  ['橋', 'はし'], ['傘', 'かさ'], ['雨', 'あめ'], ['風', 'かぜ'],
+  ['空', 'そら'], ['山', 'やま'], ['外', 'そと'], ['中', 'なか'],
+  ['前', 'まえ'], ['上', 'うえ'], ['右', 'みぎ'], ['左', 'ひだり'],
+  ['北', 'きた'], ['南', 'みなみ'], ['食', 'た'], ['飲', 'の'],
+  ['買', 'か'], ['見', 'み'], ['出', 'で'], ['来', 'き'], ['行', 'い'],
+];
+
+// Normalize Japanese text for comparison (remove spaces, punctuation, convert katakana & common kanji to hiragana)
 export function normalizeJapaneseText(text: string): string {
   if (!text) return '';
-  return katakanaToHiragana(text)
+  let normalized = text;
+  for (const [kanji, kana] of SPEECH_KANJI_TO_KANA) {
+    if (normalized.includes(kanji)) {
+      normalized = normalized.split(kanji).join(kana);
+    }
+  }
+  return katakanaToHiragana(normalized)
     .replace(/[\s\u3000、。！？!?,.·〜~・\-]/g, '')
     .trim()
     .toLowerCase();
@@ -47,7 +77,7 @@ export function compareJapaneseSpeech(spoken: string, target: string, alternateR
     // Substring match (e.g. if speech engine captured extra particle or slight ending)
     if (normSpoken.includes(t) || t.includes(normSpoken)) {
       const sim = Math.min(normSpoken.length, t.length) / Math.max(normSpoken.length, t.length);
-      if (sim >= 0.6) {
+      if (sim >= 0.5) {
         return { isMatch: true, similarity: sim };
       }
     }
@@ -61,7 +91,7 @@ export function compareJapaneseSpeech(spoken: string, target: string, alternateR
   }
 
   return {
-    isMatch: bestSim >= 0.7,
+    isMatch: bestSim >= 0.55,
     similarity: bestSim
   };
 }

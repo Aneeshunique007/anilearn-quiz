@@ -22,18 +22,18 @@ interface KanaQuizViewProps {
   onAddXp: (xp: number) => void;
 }
 
-type CategoryFilter = 'basic' | 'dakuten';
+type CategoryFilter = 'basic' | 'dakuten' | 'yoon';
 type QuizDirection = 'kana-to-romaji' | 'romaji-to-kana' | 'mixed';
 
 interface CategorizedKana extends KanaChar {
-  cat: 'basic' | 'dakuten';
+  cat: 'basic' | 'dakuten' | 'yoon';
 }
 
 interface QuestionItem {
   char: string;
   romaji: string;
   example?: string;
-  cat: 'basic' | 'dakuten';
+  cat: 'basic' | 'dakuten' | 'yoon';
   scriptLabel: 'Hiragana' | 'Katakana';
   mode: 'kana-to-romaji' | 'romaji-to-kana';
   correctAnswer: string;
@@ -53,7 +53,9 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
   const skipNextGenerateRef = React.useRef<boolean>(Boolean(savedSession));
 
   const [category, setCategory] = useState<CategoryFilter>(
-    savedSession?.filter === 'dakuten' ? 'dakuten' : 'basic'
+    savedSession?.filter === 'dakuten' || savedSession?.filter === 'yoon'
+      ? savedSession.filter
+      : 'basic'
   );
   const direction: QuizDirection = 'kana-to-romaji';
   const [autoPlayAudio, setAutoPlayAudio] = useState<boolean>(false);
@@ -78,16 +80,18 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
 
   const scriptTitle = script === 'hiragana' ? 'Hiragana' : 'Katakana';
 
-  const categorizedPool = useMemo<Record<'basic' | 'dakuten', CategorizedKana[]>>(() => {
+  const categorizedPool = useMemo<Record<'basic' | 'dakuten' | 'yoon', CategorizedKana[]>>(() => {
     const group = script === 'hiragana' ? HIRAGANA_DATA : KATAKANA_DATA;
     return {
       basic: group.basic.map((k) => ({ ...k, cat: 'basic' })),
       dakuten: group.dakuten.map((k) => ({ ...k, cat: 'dakuten' })),
+      yoon: group.yoon.map((k) => ({ ...k, cat: 'yoon' })),
     };
   }, [script]);
 
   const sourcePool = useMemo<CategorizedKana[]>(() => {
     if (category === 'dakuten') return categorizedPool.dakuten;
+    if (category === 'yoon') return categorizedPool.yoon;
     return categorizedPool.basic;
   }, [categorizedPool, category]);
 
@@ -398,7 +402,7 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
         >
           {/* Category Filters */}
           <div className="flex flex-wrap items-center gap-1.5">
-            {(['basic', 'dakuten'] as CategoryFilter[]).map((cat) => (
+            {(['basic', 'dakuten', 'yoon'] as CategoryFilter[]).map((cat) => (
               <button
                 key={cat}
                 type="button"
@@ -414,7 +418,9 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
               >
                 {cat === 'basic'
                   ? `Basic (${categorizedPool.basic.length})`
-                  : `Dakuten (${categorizedPool.dakuten.length})`}
+                  : cat === 'dakuten'
+                  ? `Dakuten (${categorizedPool.dakuten.length})`
+                  : `Yoon (${categorizedPool.yoon.length})`}
               </button>
             ))}
           </div>

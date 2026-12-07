@@ -1,8 +1,6 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import {
   ArrowLeft,
-  ArrowRight,
-  BookOpen,
   Check,
   CheckCircle2,
   Mic,
@@ -13,15 +11,12 @@ import {
   VolumeX,
   Eye,
   EyeOff,
-  SlidersHorizontal,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import {
   ALL_NIKKI_WORDS,
   NIKKI_DAYS,
-  NIKKI_STORIES,
   NikkiWordItem,
-  getNikkiRomaji,
   getRelatedSentencesForWord,
 } from '../data/nikkiWordsData';
 import audio from '../utils/audio';
@@ -34,7 +29,7 @@ interface NikkiQuizViewProps {
   onAddXp: (xp: number) => void;
 }
 
-type DayFilter = 'ALL' | 1 | 2 | 3 | 4;
+type DayFilter = 1 | 2 | 3 | 4;
 type QuizDirection = 'word-to-meaning' | 'meaning-to-word' | 'mixed';
 
 interface NikkiQuestionItem {
@@ -66,12 +61,11 @@ export const NikkiQuizView: React.FC<NikkiQuizViewProps> = ({
   const [dayFilter, setDayFilter] = useState<DayFilter>(() => {
     const f = savedSession?.filter;
     if (f === '1' || f === '2' || f === '3' || f === '4') return Number(f) as DayFilter;
-    return 'ALL';
+    return 1;
   });
   const direction: QuizDirection = 'word-to-meaning';
   const [showFurigana, setShowFurigana] = useState<boolean>(true);
   const [autoPlayAudio, setAutoPlayAudio] = useState<boolean>(false);
-  const [filtersOpen, setFiltersOpen] = useState<boolean>(false);
 
   const [questions, setQuestions] = useState<NikkiQuestionItem[]>(savedSession?.questions || []);
   const [initialTotal, setInitialTotal] = useState<number>(savedSession?.initialTotal || 0);
@@ -88,9 +82,6 @@ export const NikkiQuizView: React.FC<NikkiQuizViewProps> = ({
     Boolean(savedSession && savedSession.currentIndex >= savedSession.questions.length)
   );
 
-  // Practice mode: 'words' (Quiz + N related sentences speaking gate) | 'stories' (Story-by-Story reading)
-  const [practiceTab, setPracticeTab] = useState<'words' | 'stories'>('words');
-
   // Word -> Related Sentences speaking gate state
   const [sentenceIdx, setSentenceIdx] = useState<number>(0);
   const [passedSentences, setPassedSentences] = useState<number[]>([]);
@@ -98,17 +89,7 @@ export const NikkiQuizView: React.FC<NikkiQuizViewProps> = ({
   const [spokenText, setSpokenText] = useState<string>('');
   const [speechFeedback, setSpeechFeedback] = useState<{ ok: boolean; msg: string } | null>(null);
 
-  // Story-by-story reading state
-  const [selectedStoryId, setSelectedStoryId] = useState<string>(NIKKI_STORIES[0]?.id || '');
-  const [storyLineIdx, setStoryLineIdx] = useState<number>(0);
-  const [passedStoryLines, setPassedStoryLines] = useState<Record<string, number[]>>({});
-  const [completedStories, setCompletedStories] = useState<string[]>([]);
-  const [storyListening, setStoryListening] = useState<boolean>(false);
-  const [storySpokenText, setStorySpokenText] = useState<string>('');
-  const [storyFeedback, setStoryFeedback] = useState<{ ok: boolean; msg: string } | null>(null);
-
   const sourcePool = useMemo<NikkiWordItem[]>(() => {
-    if (dayFilter === 'ALL') return ALL_NIKKI_WORDS;
     return ALL_NIKKI_WORDS.filter((w) => w.day === dayFilter);
   }, [dayFilter]);
 
@@ -227,15 +208,6 @@ export const NikkiQuizView: React.FC<NikkiQuizViewProps> = ({
   const totalSentences = relatedSentences.length;
   const allSentencesPassed = totalSentences === 0 || passedSentences.length >= totalSentences;
 
-  const filteredStories = useMemo(() => {
-    if (dayFilter === 'ALL') return NIKKI_STORIES;
-    return NIKKI_STORIES.filter((s) => s.day === dayFilter);
-  }, [dayFilter]);
-
-  const activeStory = useMemo(() => {
-    return filteredStories.find((s) => s.id === selectedStoryId) || filteredStories[0];
-  }, [filteredStories, selectedStoryId]);
-
   const resetSentenceGate = useCallback(() => {
     speechRecognizer.stopListening();
     setIsListening(false);
@@ -329,83 +301,6 @@ export const NikkiQuizView: React.FC<NikkiQuizViewProps> = ({
     [isListening, markSentencePassed]
   );
 
-  const markStoryLinePassed = useCallback(
-    (storyId: string, lineIdx: number, totalLines: number) => {
-      setPassedStoryLines((prev) => {
-        const existing = prev[storyId] || [];
-        const nextLines = existing.includes(lineIdx) ? existing : [...existing, lineIdx];
-        if (nextLines.length >= totalLines && !completedStories.includes(storyId)) {
-          setCompletedStories((c) => [...c, storyId]);
-          onAddXp(15);
-          audio.playFanfare();
-        }
-        return { ...prev, [storyId]: nextLines };
-      });
-      if (lineIdx + 1 < totalLines) {
-        setStoryLineIdx(lineIdx + 1);
-        setStorySpokenText('');
-        setStoryFeedback(null);
-      }
-    },
-    [completedStories, onAddXp]
-  );
-
-  const toggleStoryLineSpeak = useCallback(
-    (targetJa: string, storyId: string, lineIdx: number, totalLines: number) => {
-      if (storyListening) {
-        speechRecognizer.stopListening();
-        setStoryListening(false);
-        return;
-      }
-      if (!speechRecognizer.isSupported()) {
-        setStoryFeedback({
-          ok: false,
-          msg: 'Speech recognition requires Chrome or Safari. Use "Mark Spoken" below.',
-        });
-        return;
-      }
-      setStorySpokenText('');
-      setStoryFeedback(null);
-      setStoryListening(true);
-      let settled = false;
-
-      speechRecognizer.startListening({
-        lang: 'ja-JP',
-        interimResults: true,
-        onResult: (res) => {
-          if (settled) return;
-          setStorySpokenText(res.transcript);
-          const match = compareJapaneseSpeech(res.transcript, targetJa);
-          if (match.isMatch) {
-            settled = true;
-            speechRecognizer.stopListening();
-            setStoryListening(false);
-            audio.playCorrect();
-            setStoryFeedback({ ok: true, msg: 'Line passed!' });
-            markStoryLinePassed(storyId, lineIdx, totalLines);
-          } else if (res.isFinal) {
-            audio.playWrong();
-            setStoryFeedback({
-              ok: false,
-              msg: `Heard "${res.transcript}" — try again.`,
-            });
-          }
-        },
-        onError: (err) => {
-          setStoryListening(false);
-          setStoryFeedback({
-            ok: false,
-            msg: `Mic error (${err}). Use "Mark Spoken" if unavailable.`,
-          });
-        },
-        onEnd: () => {
-          setStoryListening(false);
-        },
-      });
-    },
-    [storyListening, markStoryLinePassed]
-  );
-
   useEffect(() => {
     if (autoPlayAudio && currentQuestion && !quizFinished && !isAnswered) {
       audio.speak(currentQuestion.reading || currentQuestion.word);
@@ -494,7 +389,7 @@ export const NikkiQuizView: React.FC<NikkiQuizViewProps> = ({
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (practiceTab !== 'words' || quizFinished || !currentQuestion) return;
+      if (quizFinished || !currentQuestion) return;
       if (!isAnswered && (e.key === 'Enter' || e.key === ' ')) {
         e.preventDefault();
         handleRevealCard();
@@ -511,7 +406,6 @@ export const NikkiQuizView: React.FC<NikkiQuizViewProps> = ({
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [
-    practiceTab,
     quizFinished,
     currentQuestion,
     isAnswered,
@@ -588,22 +482,6 @@ export const NikkiQuizView: React.FC<NikkiQuizViewProps> = ({
               type="button"
               onClick={() => {
                 audio.playClick();
-                setFiltersOpen((prev) => !prev);
-              }}
-              className={`sm:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                filtersOpen
-                  ? 'bg-[#FF5E3A]/15 text-[#FF5E3A] border-[#FF5E3A]/40'
-                  : pillInactive
-              }`}
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span>Filters</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                audio.playClick();
                 generateQuestions();
               }}
               className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#FF5E3A]/10 text-[#FF5E3A] hover:bg-[#FF5E3A] hover:text-white transition cursor-pointer"
@@ -615,61 +493,10 @@ export const NikkiQuizView: React.FC<NikkiQuizViewProps> = ({
           </div>
         </div>
 
-        {/* Always-visible Practice Mode & Day Selector */}
+        {/* Always-visible Day Selector */}
         <div className="mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
-          <div className="inline-flex items-center p-0.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-[#0E0E12]">
-            <button
-              type="button"
-              onClick={() => {
-                audio.playClick();
-                speechRecognizer.stopListening();
-                setStoryListening(false);
-                setPracticeTab('words');
-              }}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition cursor-pointer ${
-                practiceTab === 'words'
-                  ? 'bg-[#FF5E3A] text-white shadow-sm'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-[#FF5E3A]'
-              }`}
-            >
-              <Mic className="w-3.5 h-3.5" />
-              Word + Speak ({sourcePool.length})
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                audio.playClick();
-                speechRecognizer.stopListening();
-                setIsListening(false);
-                setPracticeTab('stories');
-              }}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-bold transition cursor-pointer ${
-                practiceTab === 'stories'
-                  ? 'bg-[#FF5E3A] text-white shadow-sm'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-[#FF5E3A]'
-              }`}
-            >
-              <BookOpen className="w-3.5 h-3.5" />
-              Story Reading ({filteredStories.length})
-            </button>
-          </div>
-
           {/* Day Filter (Always visible) */}
           <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => {
-                audio.playClick();
-                setDayFilter('ALL');
-              }}
-              className={`px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border transition cursor-pointer ${
-                dayFilter === 'ALL'
-                  ? 'bg-[#FF5E3A] text-white border-[#FF5E3A]'
-                  : pillInactive
-              }`}
-            >
-              All Days ({ALL_NIKKI_WORDS.length})
-            </button>
             {NIKKI_DAYS.map((d) => (
               <button
                 key={d.day}
@@ -693,264 +520,8 @@ export const NikkiQuizView: React.FC<NikkiQuizViewProps> = ({
 
       </div>
 
-      {/* Story-by-Story Reading Practice */}
-      {practiceTab === 'stories' ? (
-        activeStory ? (
-          (() => {
-            const storyLinesDone = passedStoryLines[activeStory.id] || [];
-            const activeLine = activeStory.lines[storyLineIdx] || activeStory.lines[0];
-            const activeStoryIndex = filteredStories.findIndex((s) => s.id === activeStory.id);
-            const storyPct = Math.round(
-              (storyLinesDone.length / Math.max(1, activeStory.lines.length)) * 100
-            );
-            return (
-              <div className={`rounded-2xl sm:rounded-3xl border p-4 sm:p-5 space-y-4 ${surfaceClass}`}>
-                {/* Story Selector Pills */}
-                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
-                  {filteredStories.map((story, idx) => {
-                    const doneCount = (passedStoryLines[story.id] || []).length;
-                    const isDone = doneCount >= story.lines.length;
-                    const isActive = story.id === activeStory.id;
-                    return (
-                      <button
-                        key={story.id}
-                        type="button"
-                        onClick={() => {
-                          audio.playClick();
-                          speechRecognizer.stopListening();
-                          setStoryListening(false);
-                          setSelectedStoryId(story.id);
-                          setStoryLineIdx(0);
-                          setStorySpokenText('');
-                          setStoryFeedback(null);
-                        }}
-                        className={`shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                          isActive
-                            ? 'bg-[#FF5E3A] text-white border-[#FF5E3A]'
-                            : isDone
-                            ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
-                            : pillInactive
-                        }`}
-                      >
-                        {isDone && <CheckCircle2 className="w-3.5 h-3.5" />}
-                        <span>
-                          #{idx + 1} Day {story.day}: {story.title}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Story Header + Progress */}
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <div>
-                      <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#FF5E3A]/10 text-[#FF5E3A]">
-                        Day {activeStory.day} · Class {activeStory.classNumber}
-                      </span>
-                      <h2 className="text-base sm:text-lg font-extrabold font-heading mt-1">
-                        {activeStory.title}
-                      </h2>
-                    </div>
-                    <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
-                      {storyLinesDone.length}/{activeStory.lines.length} lines spoken ({storyPct}%)
-                    </span>
-                  </div>
-                  <div className="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                    <div
-                      className="h-full bg-[#FF5E3A] rounded-full transition-all duration-300"
-                      style={{ width: `${storyPct}%` }}
-                    />
-                  </div>
-                </div>
-
-                {/* All Lines in Story (click any line to practice) */}
-                <div className="space-y-2">
-                  {activeStory.lines.map((line, idx) => {
-                    const isCurrent = idx === storyLineIdx;
-                    const isLinePassed = storyLinesDone.includes(idx);
-                    return (
-                      <div
-                        key={idx}
-                        onClick={() => {
-                          speechRecognizer.stopListening();
-                          setStoryListening(false);
-                          setStoryLineIdx(idx);
-                          setStorySpokenText('');
-                          setStoryFeedback(null);
-                        }}
-                        className={`flex items-center justify-between gap-3 p-3 rounded-2xl border transition cursor-pointer ${
-                          isCurrent
-                            ? 'border-[#FF5E3A] bg-[#FF5E3A]/8'
-                            : isLinePassed
-                            ? 'border-emerald-500/30 bg-emerald-500/5'
-                            : theme === 'dark'
-                            ? 'border-slate-800 bg-[#0E0E12] hover:border-slate-700'
-                            : 'border-slate-200 bg-[#FAF7F5] hover:border-slate-300'
-                        }`}
-                      >
-                        <div className="flex items-start gap-2.5 min-w-0">
-                          <span
-                            className={`w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${
-                              isLinePassed
-                                ? 'bg-emerald-500 text-white'
-                                : isCurrent
-                                ? 'bg-[#FF5E3A] text-white'
-                                : 'bg-slate-200 dark:bg-slate-800 text-slate-500'
-                            }`}
-                          >
-                            {isLinePassed ? <Check className="w-3.5 h-3.5" /> : idx + 1}
-                          </span>
-                          <div className="min-w-0">
-                            <p className="font-jp font-bold text-sm sm:text-base break-words">
-                              {line.ja}
-                            </p>
-                            <p className="text-xs font-semibold text-[#FF5E3A] mt-0.5">
-                              {getNikkiRomaji(line.ja)}
-                            </p>
-                            {line.en && (
-                              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                                {line.en}
-                              </p>
-                            )}
-                          </div>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            audio.speak(line.ja);
-                          }}
-                          className="p-2 rounded-xl bg-[#FF5E3A]/10 text-[#FF5E3A] hover:bg-[#FF5E3A]/20 transition shrink-0 cursor-pointer"
-                          title="Listen to line"
-                        >
-                          <Volume2 className="w-4 h-4" />
-                        </button>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                {/* Active Line Speaking Controls */}
-                {activeLine && (
-                  <div
-                    className={`p-3.5 rounded-2xl border space-y-2.5 ${
-                      theme === 'dark'
-                        ? 'bg-[#0E0E12] border-slate-800'
-                        : 'bg-[#FAF7F5] border-slate-200'
-                    }`}
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs font-bold text-[#FF5E3A]">
-                        Speak Line {storyLineIdx + 1} of {activeStory.lines.length}
-                      </span>
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <button
-                          type="button"
-                          onClick={() => audio.speak(activeLine.ja)}
-                          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-bold transition cursor-pointer ${pillInactive}`}
-                        >
-                          <Volume2 className="w-3.5 h-3.5 text-[#FF5E3A]" />
-                          Listen
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            toggleStoryLineSpeak(
-                              activeLine.ja,
-                              activeStory.id,
-                              storyLineIdx,
-                              activeStory.lines.length
-                            )
-                          }
-                          className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-                            storyListening
-                              ? 'bg-rose-500 text-white animate-pulse'
-                              : 'bg-[#FF5E3A] hover:bg-[#E84E29] text-white'
-                          }`}
-                        >
-                          {storyListening ? (
-                            <>
-                              <MicOff className="w-3.5 h-3.5" />
-                              Listening... (Stop)
-                            </>
-                          ) : (
-                            <>
-                              <Mic className="w-3.5 h-3.5" />
-                              Speak Line
-                            </>
-                          )}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            audio.playClick();
-                            markStoryLinePassed(
-                              activeStory.id,
-                              storyLineIdx,
-                              activeStory.lines.length
-                            );
-                          }}
-                          className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition cursor-pointer ${pillInactive}`}
-                          title="Mark this line as spoken"
-                        >
-                          <Check className="w-3.5 h-3.5" />
-                          Mark Spoken
-                        </button>
-                      </div>
-                    </div>
-
-                    {(storySpokenText || storyFeedback) && (
-                      <div className="text-xs space-y-0.5">
-                        {storySpokenText && (
-                          <p className="text-slate-500 dark:text-slate-400">
-                            Heard: <span className="font-jp font-semibold">{storySpokenText}</span>
-                          </p>
-                        )}
-                        {storyFeedback && (
-                          <p
-                            className={`font-bold ${
-                              storyFeedback.ok
-                                ? 'text-emerald-600 dark:text-emerald-400'
-                                : 'text-rose-500 dark:text-rose-400'
-                            }`}
-                          >
-                            {storyFeedback.msg}
-                          </p>
-                        )}
-                      </div>
-                    )}
-
-                    {/* Story navigation */}
-                    {activeStoryIndex < filteredStories.length - 1 && (
-                      <div className="flex justify-end pt-1">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            audio.playClick();
-                            const nextStory = filteredStories[activeStoryIndex + 1];
-                            if (nextStory) {
-                              setSelectedStoryId(nextStory.id);
-                              setStoryLineIdx(0);
-                              setStorySpokenText('');
-                              setStoryFeedback(null);
-                            }
-                          }}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FF5E3A]/10 text-[#FF5E3A] hover:bg-[#FF5E3A]/20 text-xs font-bold transition cursor-pointer"
-                        >
-                          Next Story
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-            );
-          })()
-        ) : null
-      ) : /* Quiz Card */
-      quizFinished ? (
+      {/* Quiz Card */}
+      {quizFinished ? (
         <div className={`rounded-3xl border p-8 sm:p-10 text-center space-y-6 ${surfaceClass}`}>
           <div className="w-16 h-16 rounded-2xl bg-[#FF5E3A]/15 text-[#FF5E3A] flex items-center justify-center mx-auto">
             <Check className="w-8 h-8" />
@@ -1065,10 +636,8 @@ export const NikkiQuizView: React.FC<NikkiQuizViewProps> = ({
               {currentQuestion.mode === 'word-to-meaning' ? (
                 <>
                   <div
-                    className={`px-5 py-3 sm:px-7 sm:py-4 rounded-3xl border-2 text-3xl sm:text-4xl font-black font-jp select-none max-w-full break-words ${
-                      theme === 'dark'
-                        ? 'bg-[#0E0E12] border-slate-800 text-white'
-                        : 'bg-[#FAF7F5] border-slate-200 text-[#1A1A1F]'
+                    className={`py-2 px-4 text-[7rem] sm:text-[9rem] font-black font-jp select-none max-w-full break-words leading-tight ${
+                      theme === 'dark' ? 'text-white' : 'text-[#1A1A1F]'
                     }`}
                   >
                     {currentQuestion.word}

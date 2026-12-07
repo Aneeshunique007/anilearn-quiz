@@ -8,7 +8,6 @@ import {
   VolumeX,
   Eye,
   EyeOff,
-  SlidersHorizontal,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { ALL_JLPT_KANJI_DATABASE, MasterKanjiItem } from '../data/kanjiDatabase';
@@ -27,7 +26,7 @@ interface KanjiQuizViewProps {
   onAddXp: (xp: number) => void;
 }
 
-type LevelFilter = 'ALL' | 'N5' | 'N4' | 'N3';
+type LevelFilter = 'N5' | 'N4' | 'N3';
 type QuizDirection = 'kanji-to-meaning' | 'meaning-to-kanji' | 'mixed';
 
 interface KanjiQuestionItem {
@@ -53,9 +52,11 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
   );
   const skipNextGenerateRef = React.useRef<boolean>(Boolean(savedSession));
 
-  const initialFilterParts = (savedSession?.filter || 'ALL|ALL').split('|');
+  const initialFilterParts = (savedSession?.filter || 'N5|ALL').split('|');
   const [level, setLevel] = useState<LevelFilter>(
-    (initialFilterParts[0] as LevelFilter) || 'ALL'
+    initialFilterParts[0] === 'N5' || initialFilterParts[0] === 'N4' || initialFilterParts[0] === 'N3'
+      ? initialFilterParts[0]
+      : 'N5'
   );
   const [selectedDay, setSelectedDay] = useState<'ALL' | number>(() => {
     const raw = initialFilterParts[1];
@@ -66,7 +67,6 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
   const direction: QuizDirection = 'kanji-to-meaning';
   const [showReadings, setShowReadings] = useState<boolean>(false);
   const [autoPlayAudio, setAutoPlayAudio] = useState<boolean>(false);
-  const [filtersOpen, setFiltersOpen] = useState<boolean>(false);
 
   const [questions, setQuestions] = useState<KanjiQuestionItem[]>(savedSession?.questions || []);
   const [initialTotal, setInitialTotal] = useState<number>(savedSession?.initialTotal || 0);
@@ -114,10 +114,10 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
             sentences: [],
           } as MasterKanjiItem;
         });
-        return level === 'ALL' ? dayItems : dayItems.filter((k) => k.jlpt === level);
+        return dayItems;
       }
     }
-    if (level === 'ALL') return ALL_JLPT_KANJI_DATABASE;
+    return ALL_JLPT_KANJI_DATABASE.filter((k) => k.jlpt === level);
     return ALL_JLPT_KANJI_DATABASE.filter((k) => k.jlpt === level);
   }, [level, selectedDay, kanjiByChar]);
 
@@ -431,22 +431,6 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
               type="button"
               onClick={() => {
                 audio.playClick();
-                setFiltersOpen((prev) => !prev);
-              }}
-              className={`sm:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                filtersOpen
-                  ? 'bg-[#FF5E3A]/15 text-[#FF5E3A] border-[#FF5E3A]/40'
-                  : pillInactive
-              }`}
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span>Filters</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                audio.playClick();
                 generateQuestions();
               }}
               className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#FF5E3A]/10 text-[#FF5E3A] hover:bg-[#FF5E3A] hover:text-white transition cursor-pointer"
@@ -459,13 +443,11 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
         </div>
 
         <div
-          className={`mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 flex-wrap items-center justify-between gap-2 ${
-            filtersOpen ? 'flex' : 'hidden sm:flex'
-          }`}
+          className="mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2"
         >
           {/* JLPT Level & Workbook Day Filter */}
           <div className="flex flex-wrap items-center gap-1.5">
-            {(['ALL', 'N5', 'N4', 'N3'] as LevelFilter[]).map((lvl) => (
+            {(['N5', 'N4', 'N3'] as LevelFilter[]).map((lvl) => (
               <button
                 key={lvl}
                 type="button"
@@ -480,7 +462,7 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
                     : pillInactive
                 }`}
               >
-                {lvl === 'ALL' ? `All (${ALL_JLPT_KANJI_DATABASE.length})` : `JLPT ${lvl}`}
+                JLPT {lvl}
               </button>
             ))}
 
@@ -491,7 +473,6 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
                 audio.playClick();
                 const v = e.target.value;
                 setSelectedDay(v === 'ALL' ? 'ALL' : Number(v));
-                if (v !== 'ALL') setLevel('ALL');
               }}
               className={`px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border outline-none cursor-pointer ${
                 selectedDay !== 'ALL'
@@ -632,10 +613,8 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
             <div className="flex flex-col items-center gap-2">
               {currentQuestion.mode === 'kanji-to-meaning' ? (
                 <div
-                  className={`w-24 h-24 sm:w-28 sm:h-28 rounded-3xl border-2 flex items-center justify-center text-5xl sm:text-6xl font-black font-jp select-none ${
-                    theme === 'dark'
-                      ? 'bg-[#0E0E12] border-slate-800 text-white'
-                      : 'bg-[#FAF7F5] border-slate-200 text-[#1A1A1F]'
+                  className={`py-2 px-4 flex items-center justify-center text-[8.5rem] sm:text-[11rem] font-black font-jp select-none leading-none ${
+                    theme === 'dark' ? 'text-white' : 'text-[#1A1A1F]'
                   }`}
                 >
                   {currentQuestion.char}

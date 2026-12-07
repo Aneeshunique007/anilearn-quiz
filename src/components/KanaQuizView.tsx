@@ -6,7 +6,6 @@ import {
   Sparkles,
   Volume2,
   VolumeX,
-  SlidersHorizontal,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { HIRAGANA_DATA, KATAKANA_DATA, KanaChar } from '../data/kanaData';
@@ -23,18 +22,18 @@ interface KanaQuizViewProps {
   onAddXp: (xp: number) => void;
 }
 
-type CategoryFilter = 'all' | 'basic' | 'dakuten' | 'yoon';
+type CategoryFilter = 'basic' | 'dakuten';
 type QuizDirection = 'kana-to-romaji' | 'romaji-to-kana' | 'mixed';
 
 interface CategorizedKana extends KanaChar {
-  cat: 'basic' | 'dakuten' | 'yoon';
+  cat: 'basic' | 'dakuten';
 }
 
 interface QuestionItem {
   char: string;
   romaji: string;
   example?: string;
-  cat: 'basic' | 'dakuten' | 'yoon';
+  cat: 'basic' | 'dakuten';
   scriptLabel: 'Hiragana' | 'Katakana';
   mode: 'kana-to-romaji' | 'romaji-to-kana';
   correctAnswer: string;
@@ -54,11 +53,10 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
   const skipNextGenerateRef = React.useRef<boolean>(Boolean(savedSession));
 
   const [category, setCategory] = useState<CategoryFilter>(
-    (savedSession?.filter as CategoryFilter) || 'all'
+    savedSession?.filter === 'dakuten' ? 'dakuten' : 'basic'
   );
   const direction: QuizDirection = 'kana-to-romaji';
   const [autoPlayAudio, setAutoPlayAudio] = useState<boolean>(false);
-  const [filtersOpen, setFiltersOpen] = useState<boolean>(false);
 
   const [questions, setQuestions] = useState<QuestionItem[]>(savedSession?.questions || []);
   const [initialTotal, setInitialTotal] = useState<number>(savedSession?.initialTotal || 0);
@@ -80,20 +78,17 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
 
   const scriptTitle = script === 'hiragana' ? 'Hiragana' : 'Katakana';
 
-  const categorizedPool = useMemo<Record<'basic' | 'dakuten' | 'yoon', CategorizedKana[]>>(() => {
+  const categorizedPool = useMemo<Record<'basic' | 'dakuten', CategorizedKana[]>>(() => {
     const group = script === 'hiragana' ? HIRAGANA_DATA : KATAKANA_DATA;
     return {
       basic: group.basic.map((k) => ({ ...k, cat: 'basic' })),
       dakuten: group.dakuten.map((k) => ({ ...k, cat: 'dakuten' })),
-      yoon: group.yoon.map((k) => ({ ...k, cat: 'yoon' })),
     };
   }, [script]);
 
   const sourcePool = useMemo<CategorizedKana[]>(() => {
-    if (category === 'basic') return categorizedPool.basic;
     if (category === 'dakuten') return categorizedPool.dakuten;
-    if (category === 'yoon') return categorizedPool.yoon;
-    return [...categorizedPool.basic, ...categorizedPool.dakuten, ...categorizedPool.yoon];
+    return categorizedPool.basic;
   }, [categorizedPool, category]);
 
   const buildQuestions = useCallback(
@@ -386,22 +381,6 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
               type="button"
               onClick={() => {
                 audio.playClick();
-                setFiltersOpen((prev) => !prev);
-              }}
-              className={`sm:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                filtersOpen
-                  ? 'bg-[#FF5E3A]/15 text-[#FF5E3A] border-[#FF5E3A]/40'
-                  : pillInactive
-              }`}
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span>Filters</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                audio.playClick();
                 generateQuestions();
               }}
               className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#FF5E3A]/10 text-[#FF5E3A] hover:bg-[#FF5E3A] hover:text-white transition cursor-pointer"
@@ -415,13 +394,11 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
 
         {/* Filter Rows */}
         <div
-          className={`mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 flex-wrap items-center justify-between gap-2 ${
-            filtersOpen ? 'flex' : 'hidden sm:flex'
-          }`}
+          className="mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2"
         >
           {/* Category Filters */}
           <div className="flex flex-wrap items-center gap-1.5">
-            {(['all', 'basic', 'dakuten', 'yoon'] as CategoryFilter[]).map((cat) => (
+            {(['basic', 'dakuten'] as CategoryFilter[]).map((cat) => (
               <button
                 key={cat}
                 type="button"
@@ -435,7 +412,9 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
                     : pillInactive
                 }`}
               >
-                {cat === 'all' ? `All (${categorizedPool.basic.length + categorizedPool.dakuten.length + categorizedPool.yoon.length})` : cat}
+                {cat === 'basic'
+                  ? `Basic (${categorizedPool.basic.length})`
+                  : `Dakuten (${categorizedPool.dakuten.length})`}
               </button>
             ))}
           </div>
@@ -556,16 +535,14 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
             </p>
             <div className="inline-flex flex-col items-center justify-center gap-2.5">
               <div
-                className={`min-w-28 sm:min-w-32 h-24 sm:h-28 px-5 rounded-3xl border-2 flex items-center justify-center select-none whitespace-nowrap leading-none ${
+                className={`py-2 px-4 flex items-center justify-center select-none whitespace-nowrap leading-none ${
                   currentQuestion.mode === 'kana-to-romaji'
                     ? currentQuestion.char.length > 1
-                      ? 'text-4xl sm:text-5xl font-black font-jp'
-                      : 'text-5xl sm:text-6xl font-black font-jp'
-                    : 'text-3xl sm:text-4xl font-extrabold font-heading'
+                      ? 'text-[7rem] sm:text-[9rem] font-black font-jp'
+                      : 'text-[8.5rem] sm:text-[11rem] font-black font-jp'
+                    : 'text-8xl sm:text-9xl font-extrabold font-heading'
                 } ${
-                  theme === 'dark'
-                    ? 'bg-[#0E0E12] border-slate-800 text-white'
-                    : 'bg-[#FAF7F5] border-slate-200 text-[#1A1A1F]'
+                  theme === 'dark' ? 'text-white' : 'text-[#1A1A1F]'
                 }`}
               >
                 {currentQuestion.mode === 'kana-to-romaji'

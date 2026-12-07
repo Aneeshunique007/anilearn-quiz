@@ -8,7 +8,6 @@ import {
   VolumeX,
   Eye,
   EyeOff,
-  SlidersHorizontal,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { ALL_JLPT_WORDS_DATABASE } from '../data/wordsDatabase';
@@ -23,7 +22,7 @@ interface WordsQuizViewProps {
   onAddXp: (xp: number) => void;
 }
 
-type LevelFilter = 'ALL' | 'N5' | 'N4' | 'N3';
+type LevelFilter = 'N5' | 'N4' | 'N3';
 type QuizDirection = 'word-to-meaning' | 'meaning-to-word' | 'mixed';
 
 interface WordQuestionItem {
@@ -51,12 +50,13 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
   const skipNextGenerateRef = React.useRef<boolean>(Boolean(savedSession));
 
   const [level, setLevel] = useState<LevelFilter>(
-    (savedSession?.filter as LevelFilter) || 'ALL'
+    savedSession?.filter === 'N5' || savedSession?.filter === 'N4' || savedSession?.filter === 'N3'
+      ? savedSession.filter
+      : 'N5'
   );
   const direction: QuizDirection = 'word-to-meaning';
   const [showFurigana, setShowFurigana] = useState<boolean>(true);
   const [autoPlayAudio, setAutoPlayAudio] = useState<boolean>(false);
-  const [filtersOpen, setFiltersOpen] = useState<boolean>(false);
 
   const [questions, setQuestions] = useState<WordQuestionItem[]>(savedSession?.questions || []);
   const [initialTotal, setInitialTotal] = useState<number>(savedSession?.initialTotal || 0);
@@ -72,7 +72,6 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
   );
 
   const sourcePool = useMemo<WordItem[]>(() => {
-    if (level === 'ALL') return ALL_JLPT_WORDS_DATABASE;
     return ALL_JLPT_WORDS_DATABASE.filter((w) => w.jlpt === level);
   }, [level]);
 
@@ -380,22 +379,6 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
               type="button"
               onClick={() => {
                 audio.playClick();
-                setFiltersOpen((prev) => !prev);
-              }}
-              className={`sm:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                filtersOpen
-                  ? 'bg-[#FF5E3A]/15 text-[#FF5E3A] border-[#FF5E3A]/40'
-                  : pillInactive
-              }`}
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span>Filters</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                audio.playClick();
                 generateQuestions();
               }}
               className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#FF5E3A]/10 text-[#FF5E3A] hover:bg-[#FF5E3A] hover:text-white transition cursor-pointer"
@@ -408,13 +391,11 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
         </div>
 
         <div
-          className={`mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 flex-wrap items-center justify-between gap-2 ${
-            filtersOpen ? 'flex' : 'hidden sm:flex'
-          }`}
+          className="mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2"
         >
           {/* JLPT Level */}
           <div className="flex flex-wrap items-center gap-1.5">
-            {(['ALL', 'N5', 'N4', 'N3'] as LevelFilter[]).map((lvl) => (
+            {(['N5', 'N4', 'N3'] as LevelFilter[]).map((lvl) => (
               <button
                 key={lvl}
                 type="button"
@@ -428,7 +409,7 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
                     : pillInactive
                 }`}
               >
-                {lvl === 'ALL' ? `All (${ALL_JLPT_WORDS_DATABASE.length})` : `JLPT ${lvl}`}
+                JLPT {lvl}
               </button>
             ))}
           </div>
@@ -556,10 +537,8 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
               {currentQuestion.mode === 'word-to-meaning' ? (
                 <>
                   <div
-                    className={`px-5 py-3 sm:px-7 sm:py-4 rounded-3xl border-2 text-3xl sm:text-4xl font-black font-jp select-none max-w-full break-words ${
-                      theme === 'dark'
-                        ? 'bg-[#0E0E12] border-slate-800 text-white'
-                        : 'bg-[#FAF7F5] border-slate-200 text-[#1A1A1F]'
+                    className={`py-2 px-4 text-[7rem] sm:text-[9rem] font-black font-jp select-none max-w-full break-words leading-tight ${
+                      theme === 'dark' ? 'text-white' : 'text-[#1A1A1F]'
                     }`}
                   >
                     {currentQuestion.word}

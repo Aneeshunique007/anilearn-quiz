@@ -453,10 +453,11 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
               type="button"
               onClick={() => {
                 audio.playClick();
-                generateQuestions();
+                setTypedResult(null);
+                buildQuestions(sourcePool, true);
               }}
               className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#FF5E3A]/10 text-[#FF5E3A] hover:bg-[#FF5E3A] hover:text-white transition cursor-pointer"
-              title="Restart Quiz"
+              title="Restart Cards"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Restart</span>

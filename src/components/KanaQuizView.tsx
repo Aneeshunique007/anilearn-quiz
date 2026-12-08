@@ -412,6 +412,11 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
               onClick={() => {
                 audio.playClick();
                 setTypedResult(null);
+                profileStore.unmarkItemsLearned(
+                  profileId,
+                  script,
+                  sourcePool.map((item) => item.char)
+                );
                 buildQuestions(sourcePool, true);
               }}
               className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#FF5E3A]/10 text-[#FF5E3A] hover:bg-[#FF5E3A] hover:text-white transition cursor-pointer"

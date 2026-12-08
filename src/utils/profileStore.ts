@@ -204,6 +204,22 @@ export const profileStore = {
     return updated;
   },
 
+  unmarkItemsLearned(
+    profileId: string,
+    quizKey: QuizKey,
+    itemKeys: string[]
+  ): void {
+    if (itemKeys.length === 0) return;
+    const removeSet = new Set(itemKeys);
+    const updated = this.getLearnedList(profileId, quizKey).filter((k) => !removeSet.has(k));
+    try {
+      localStorage.setItem(`${LEARNED_PREFIX}${profileId}_${quizKey}`, JSON.stringify(updated));
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('anilearn_quiz_progress_saved'));
+      }
+    } catch {}
+  },
+
   clearLearnedList(
     profileId: string,
     quizKey: QuizKey

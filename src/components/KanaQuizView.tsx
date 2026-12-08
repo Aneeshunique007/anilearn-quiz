@@ -15,6 +15,8 @@ import audio from '../utils/audio';
 import { profileStore } from '../utils/profileStore';
 import { getSimpleKanaSentences } from '../utils/simpleSentences';
 import { SentenceSpeakPractice } from './SentenceSpeakPractice';
+import { TypeAnswerBox } from './TypeAnswerBox';
+import { KanaAllLettersGrid } from './KanaAllLettersGrid';
 
 interface KanaQuizViewProps {
   script: 'hiragana' | 'katakana';
@@ -23,7 +25,7 @@ interface KanaQuizViewProps {
   onAddXp: (xp: number) => void;
 }
 
-type CategoryFilter = 'basic' | 'dakuten' | 'yoon';
+type CategoryFilter = 'all-letters' | 'basic' | 'dakuten' | 'yoon';
 type QuizDirection = 'kana-to-romaji' | 'romaji-to-kana' | 'mixed';
 
 interface CategorizedKana extends KanaChar {
@@ -54,7 +56,9 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
   const skipNextGenerateRef = React.useRef<boolean>(Boolean(savedSession));
 
   const [category, setCategory] = useState<CategoryFilter>(
-    savedSession?.filter === 'dakuten' || savedSession?.filter === 'yoon'
+    savedSession?.filter === 'all-letters' ||
+      savedSession?.filter === 'dakuten' ||
+      savedSession?.filter === 'yoon'
       ? savedSession.filter
       : 'basic'
   );
@@ -72,6 +76,7 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
   );
   const [currentIndex, setCurrentIndex] = useState<number>(savedSession?.currentIndex || 0);
   const [isAnswered, setIsAnswered] = useState<boolean>(false);
+  const [typedResult, setTypedResult] = useState<{ typed: string; isCorrect: boolean } | null>(null);
   const [quizFinished, setQuizFinished] = useState<boolean>(
     Boolean(savedSession && savedSession.currentIndex >= savedSession.questions.length)
   );
@@ -91,6 +96,9 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
   }, [script]);
 
   const sourcePool = useMemo<CategorizedKana[]>(() => {
+    if (category === 'all-letters') {
+      return [...categorizedPool.basic, ...categorizedPool.dakuten, ...categorizedPool.yoon];
+    }
     if (category === 'dakuten') return categorizedPool.dakuten;
     if (category === 'yoon') return categorizedPool.yoon;
     return categorizedPool.basic;
@@ -227,6 +235,7 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
     } else {
       setCurrentIndex(idx + 1);
       setIsAnswered(false);
+      setTypedResult(null);
     }
   }, []);
 
@@ -284,19 +293,35 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
     audio.playClick();
     setCurrentIndex((prev) => prev - 1);
     setIsAnswered(false);
+    setTypedResult(null);
   }, [currentIndex]);
 
   const handleRevealCard = useCallback(() => {
     if (isAnswered || !currentQuestion) return;
     audio.playClick();
+    setTypedResult(null);
     setIsAnswered(true);
     audio.speak(currentQuestion.char);
   }, [isAnswered, currentQuestion]);
 
+  const handleSubmitTyped = useCallback(
+    (isCorrect: boolean, typed: string) => {
+      if (isAnswered || !currentQuestion) return;
+      if (isCorrect) audio.playCorrect();
+      else audio.playWrong();
+      setTypedResult({ typed, isCorrect });
+      setIsAnswered(true);
+      audio.speak(currentQuestion.char);
+    },
+    [isAnswered, currentQuestion]
+  );
+
   // Keyboard shortcuts
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (detailModalOpen || quizFinished || !currentQuestion) return;
+      if (category === 'all-letters' || detailModalOpen || quizFinished || !currentQuestion) return;
+      const tag = (document.activeElement?.tagName || '').toUpperCase();
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
       if (!isAnswered && (e.key === 'Enter' || e.key === ' ')) {
         e.preventDefault();
         handleRevealCard();
@@ -403,7 +428,7 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
         >
           {/* Category Filters */}
           <div className="flex flex-wrap items-center gap-1.5">
-            {(['basic', 'dakuten', 'yoon'] as CategoryFilter[]).map((cat) => (
+            {(['all-letters', 'basic', 'dakuten', 'yoon'] as CategoryFilter[]).map((cat) => (
               <button
                 key={cat}
                 type="button"
@@ -411,13 +436,15 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
                   audio.playClick();
                   setCategory(cat);
                 }}
-                className={`px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border transition cursor-pointer capitalize ${
+                className={`px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border transition cursor-pointer ${
                   category === cat
                     ? 'bg-[#FF5E3A] text-white border-[#FF5E3A]'
                     : pillInactive
                 }`}
               >
-                {cat === 'basic'
+                {cat === 'all-letters'
+                  ? `All Letters (${categorizedPool.basic.length + categorizedPool.dakuten.length + categorizedPool.yoon.length})`
+                  : cat === 'basic'
                   ? `Basic (${categorizedPool.basic.length})`
                   : cat === 'dakuten'
                   ? `Dakuten (${categorizedPool.dakuten.length})`
@@ -428,8 +455,20 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
         </div>
       </div>
 
-      {/* Quiz Card */}
-      {quizFinished ? (
+      {/* All Letters Ordered Grid OR Single Quiz Card */}
+      {category === 'all-letters' ? (
+        <KanaAllLettersGrid
+          basicItems={categorizedPool.basic}
+          dakutenItems={categorizedPool.dakuten}
+          yoonItems={categorizedPool.yoon}
+          scriptTitle={scriptTitle}
+          theme={theme}
+          onComplete={(correctChars) => {
+            correctChars.forEach((ch) => profileStore.markItemLearned(profileId, script, ch));
+            if (correctChars.length > 0) onAddXp(correctChars.length * 2);
+          }}
+        />
+      ) : quizFinished ? (
         <div className={`rounded-3xl border p-8 sm:p-10 text-center space-y-6 ${surfaceClass}`}>
           <div className="w-16 h-16 rounded-2xl bg-[#FF5E3A]/15 text-[#FF5E3A] flex items-center justify-center mx-auto">
             <Check className="w-8 h-8" />
@@ -569,17 +608,16 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
             </div>
           </div>
 
-          {/* Flashcard Reveal / Recall Flow */}
+          {/* Flashcard Type / Recall Flow */}
           {!isAnswered ? (
-            <div className="max-w-lg mx-auto pt-1">
-              <button
-                type="button"
-                onClick={handleRevealCard}
-                className="w-full py-3.5 px-6 rounded-2xl bg-[#FF5E3A] hover:bg-[#E84E29] text-white font-bold text-sm sm:text-base shadow-md shadow-orange-500/20 transition cursor-pointer"
-              >
-                Reveal Answer
-              </button>
-            </div>
+            <TypeAnswerBox
+              resetKey={`${currentIndex}-${currentQuestion.char}`}
+              placeholder="Type romaji (e.g. ka)..."
+              acceptedAnswers={[currentQuestion.romaji, currentQuestion.char]}
+              theme={theme}
+              onSubmitAnswer={handleSubmitTyped}
+              onReveal={handleRevealCard}
+            />
           ) : (
             <div className="pt-3 border-t border-slate-200/70 dark:border-slate-800 space-y-3">
               <div
@@ -589,6 +627,19 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
                     : 'bg-[#FAF7F5] border-slate-200'
                 }`}
               >
+                {typedResult && (
+                  <div
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${
+                      typedResult.isCorrect
+                        ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                        : 'bg-rose-500/15 text-rose-600 dark:text-rose-400'
+                    }`}
+                  >
+                    {typedResult.isCorrect
+                      ? `Correct! You typed "${typedResult.typed}"`
+                      : `You typed "${typedResult.typed}"`}
+                  </div>
+                )}
                 <div className="text-xs font-bold uppercase tracking-wider text-[#FF5E3A]">
                   Answer
                 </div>

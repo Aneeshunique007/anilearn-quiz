@@ -2,6 +2,7 @@ import { getKanjiDetails } from '../data/kanjiWords';
 import { getKanaDetails } from '../data/kanaWords';
 import { KANJI_SIMPLE_SENTENCES } from '../data/kanjiSimpleSentences';
 import { WORD_SIMPLE_SENTENCES } from '../data/wordSimpleSentences';
+import { HIRAGANA_EXTRA_SENTENCES, KATAKANA_EXTRA_SENTENCES } from '../data/kanaExtraSentences';
 import { formatKanjiReading, getKanjiPronunciation } from './romaji';
 import { WordItem } from '../types';
 
@@ -47,6 +48,7 @@ function kanaToRomaji(text: string): string {
   const normalized = text
     .replace(/\sは\s/g, ' わ ')
     .replace(/\sへ\s/g, ' え ')
+    .replace(/、/g, ', ')
     .replace(/。/g, '.');
   let out = '';
   let i = 0;
@@ -405,6 +407,15 @@ export function getSimpleKanaSentences(
 
   addUnique(getSimpleKanaSentence(char, romaji, example, script));
 
+  const extraList = script === 'Hiragana' ? HIRAGANA_EXTRA_SENTENCES[char] : KATAKANA_EXTRA_SENTENCES[char];
+  if (extraList) {
+    for (const ex of extraList) {
+      if (results.length >= 3) break;
+      addUnique({ ja: ex.ja, romaji: kanaToRomaji(ex.ja), en: ex.en });
+    }
+    if (results.length >= 3) return results.slice(0, 3);
+  }
+
   const details = getKanaDetails(char, romaji, script);
   const words = details?.words || [];
   for (const w of words) {
@@ -673,7 +684,7 @@ export function getSimpleKanjiSentences(
     ) {
       continue;
     }
-    if (s.sentence.replace(/\s+/g, '').length > 32) continue;
+    if (s.sentence.replace(/\s+/g, '').length > 40) continue;
 
     if (s.sentence.includes(kanjiChar) && getOtherKanjiCount(s.sentence, kanjiChar) === 0) {
       addUnique({
@@ -682,26 +693,36 @@ export function getSimpleKanjiSentences(
         en: s.english || '',
       });
     } else if (s.targetWord?.includes(kanjiChar) && getOtherKanjiCount(s.targetWord, kanjiChar) === 0) {
-      const primary = getKanjiPronunciation({
-        char: kanjiChar,
-        onyomi: details?.onyomi || [],
-        kunyomi: details?.kunyomi || [],
-      });
-      const hiraReading = formatKanjiReading(primary).hiragana.replace(/[-.\s]/g, '');
-      if (hiraReading && s.furigana.includes(hiraReading)) {
-        const simplified = s.furigana.replace(hiraReading, s.targetWord.trim());
-        if (simplified.includes(kanjiChar) && getOtherKanjiCount(simplified, kanjiChar) === 0) {
-          addUnique({
-            ja: simplified,
-            romaji: s.romaji || kanaToRomaji(s.furigana),
-            en: s.english || '',
-          });
+      const targetWord = s.targetWord.trim();
+      const candidateReadings = [
+        getKanjiPronunciation({
+          char: kanjiChar,
+          onyomi: details?.onyomi || [],
+          kunyomi: details?.kunyomi || [],
+        }),
+        ...(details?.kunyomi || []),
+        ...(details?.onyomi || []),
+      ]
+        .map((r) => formatKanjiReading(r).hiragana.replace(/[-.\s]/g, ''))
+        .filter((r) => Boolean(r) && !/[a-zA-Z]/.test(r));
+
+      for (const hiraReading of candidateReadings) {
+        if (s.furigana.includes(hiraReading)) {
+          const simplified = s.furigana.replace(hiraReading, targetWord);
+          if (simplified.includes(kanjiChar) && getOtherKanjiCount(simplified, kanjiChar) === 0) {
+            addUnique({
+              ja: simplified,
+              romaji: s.romaji || kanaToRomaji(s.furigana),
+              en: s.english || '',
+            });
+            break;
+          }
         }
       }
     }
   }
 
-  // Fill remaining slots up to 3 with varied simple patterns
+  // Fill remaining slots up to 3 with varied, always-grammatical patterns
   const cleanMeaning = meaning.split(',')[0].split('/')[0].trim().toLowerCase();
   const primary = getKanjiPronunciation({
     char: kanjiChar,
@@ -709,23 +730,36 @@ export function getSimpleKanjiSentences(
     kunyomi: details?.kunyomi || [],
   });
   const formatted = formatKanjiReading(primary);
-  const hira = formatted.hiragana.replace(/[-.\s]/g, '');
   const roma = formatted.romaji.replace(/[-.\s]/g, '');
   const shortLabel = cleanMeaning || kanjiChar;
   const rawTarget = sentences[0]?.targetWord?.trim() || '';
+  const isVerb =
+    cleanMeaning.startsWith('to ') &&
+    /[うくぐすつぬぶむる]$/.test(rawTarget || kanjiChar);
+  const isIAdj =
+    !isVerb &&
+    rawTarget.endsWith('い') &&
+    rawTarget.length > kanjiChar.length &&
+    getOtherKanjiCount(rawTarget, kanjiChar) === 0;
+
+  // Use rawTarget for verb/i-adj when it only contains kanjiChar; otherwise use kanjiChar so romaji matches cleanly
   const word =
-    rawTarget && rawTarget.includes(kanjiChar) && getOtherKanjiCount(rawTarget, kanjiChar) === 0
+    (isVerb || isIAdj) &&
+    rawTarget &&
+    rawTarget.includes(kanjiChar) &&
+    getOtherKanjiCount(rawTarget, kanjiChar) === 0
       ? rawTarget
       : kanjiChar;
-  const okurigana = word.startsWith(kanjiChar) && word.length > kanjiChar.length ? word.slice(kanjiChar.length) : '';
-  const wordRoma =
-    roma && okurigana && !hira.endsWith(okurigana)
-      ? roma + kanaToRomaji(okurigana).toLowerCase()
-      : roma || kanjiChar;
 
-  const isVerb =
-    /[うくぐすつぬぶむる]$/.test(word) && (word.length > kanjiChar.length || cleanMeaning.startsWith('to '));
-  const isIAdj = word.endsWith('い') && word.length > kanjiChar.length;
+  const okurigana = word.startsWith(kanjiChar) && word.length > kanjiChar.length ? word.slice(kanjiChar.length) : '';
+  const matchingReading = [...(details?.kunyomi || []), ...(details?.onyomi || [])].find((r) => {
+    const f = formatKanjiReading(r).hiragana.replace(/[-.\s]/g, '');
+    return okurigana ? f.endsWith(okurigana) : Boolean(f);
+  });
+  const wordRoma =
+    matchingReading
+      ? formatKanjiReading(matchingReading).romaji.replace(/[-.\s]/g, '')
+      : roma || kanjiChar;
   const bareVerb = shortLabel.replace(/^to\s+/, '');
 
   const extras: SimpleSentence[] = isVerb
@@ -741,9 +775,9 @@ export function getSimpleKanjiSentences(
         { ja: `すごく ${word} です。`, romaji: `Sugoku ${wordRoma} desu.`, en: `It is super ${shortLabel}.` },
       ]
     : [
-        { ja: `ここ に ${word} が あります。`, romaji: `Koko ni ${wordRoma} ga arimasu.`, en: `There is ${shortLabel} here.` },
-        { ja: `わたし は ${word} が すき です。`, romaji: `Watashi wa ${wordRoma} ga suki desu.`, en: `I like ${shortLabel}.` },
-        { ja: `${word} を みます。`, romaji: `${wordRoma.charAt(0).toUpperCase() + wordRoma.slice(1)} o mimasu.`, en: `I look at ${shortLabel}.` },
+        { ja: `ノート に 「${word}」 を かきました。`, romaji: `Nooto ni "${wordRoma}" o kakimashita.`, en: `I wrote "${word}" (${shortLabel}) in my notebook.` },
+        { ja: `きょう 「${word}」 を べんきょう しました。`, romaji: `Kyou "${wordRoma}" o benkyou shimashita.`, en: `Today I studied "${word}" (${shortLabel}).` },
+        { ja: `「${word}」 は 「${wordRoma}」 と よみます。`, romaji: `"${word}" wa "${wordRoma}" to yomimasu.`, en: `"${word}" (${shortLabel}) is read "${wordRoma}".` },
       ];
 
   for (const ex of extras) {
@@ -861,7 +895,7 @@ export function getSimpleWordSentences(item: WordItem): SimpleSentence[] {
     ) {
       continue;
     }
-    if (s.sentence.replace(/\s+/g, '').length > 28) continue;
+    if (s.sentence.replace(/\s+/g, '').length > 42) continue;
 
     let ja = s.furigana;
     if (cleanReading && ja.includes(cleanReading)) {
@@ -872,9 +906,12 @@ export function getSimpleWordSentences(item: WordItem): SimpleSentence[] {
         ja = s.sentence;
       }
     }
+    const rawRomaji = s.romaji && !/[\u3040-\u30ff\u4e00-\u9faf]/.test(s.romaji)
+      ? s.romaji
+      : kanaToRomaji(s.furigana);
     addUnique({
       ja,
-      romaji: s.romaji || kanaToRomaji(s.furigana),
+      romaji: rawRomaji,
       en: s.english || item.meaning,
     });
   }
@@ -885,10 +922,10 @@ export function getSimpleWordSentences(item: WordItem): SimpleSentence[] {
   const posLabel = (item.posLabel || '').toLowerCase();
   const isVerb = pos === 'verb' || posLabel.includes('verb') || cleanMeaning.startsWith('to ');
   const isAdj =
-    pos.includes('adj') ||
-    posLabel.includes('adjective') ||
-    (item.word.endsWith('い') && KANJI_REGEX.test(item.word));
-  const capRoma = item.romaji ? item.romaji.charAt(0).toUpperCase() + item.romaji.slice(1) : item.word;
+    !isVerb &&
+    (pos.includes('adj') ||
+      posLabel.includes('adjective') ||
+      (item.word.endsWith('い') && KANJI_REGEX.test(item.word)));
 
   const extras: SimpleSentence[] = isVerb
     ? [
@@ -903,9 +940,9 @@ export function getSimpleWordSentences(item: WordItem): SimpleSentence[] {
         { ja: `すごく ${item.word} です。`, romaji: `Sugoku ${item.romaji} desu.`, en: `It is super ${cleanMeaning}.` },
       ]
     : [
-        { ja: `ここ に ${item.word} が あります。`, romaji: `Koko ni ${item.romaji} ga arimasu.`, en: `There is ${cleanMeaning} here.` },
-        { ja: `わたし は ${item.word} が すき です。`, romaji: `Watashi wa ${item.romaji} ga suki desu.`, en: `I like ${cleanMeaning}.` },
-        { ja: `${item.word} を みましょう。`, romaji: `${capRoma} o mimashou.`, en: `Let's look at ${cleanMeaning}.` },
+        { ja: `ノート に 「${item.word}」 を かきました。`, romaji: `Nooto ni "${item.romaji}" o kakimashita.`, en: `I wrote "${item.word}" (${cleanMeaning}) in my notebook.` },
+        { ja: `きょう 「${item.word}」 を べんきょう しました。`, romaji: `Kyou "${item.romaji}" o benkyou shimashita.`, en: `Today I studied "${item.word}" (${cleanMeaning}).` },
+        { ja: `「${item.word}」 は 「${item.romaji}」 と いいます。`, romaji: `"${item.romaji}" to iimasu.`, en: `"${item.word}" (${cleanMeaning}) is pronounced "${item.romaji}".` },
       ];
 
   for (const ex of extras) {

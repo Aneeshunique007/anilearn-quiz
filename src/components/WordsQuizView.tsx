@@ -389,10 +389,10 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
                   ? 'bg-[#FF5E3A]/15 text-[#FF5E3A] border-[#FF5E3A]/40'
                   : pillInactive
               }`}
-              title={showFurigana ? 'Hide Reading' : 'Show Reading'}
+              title={showFurigana ? 'Hide Kanji & Romaji' : 'Show Kanji & Romaji'}
             >
               {showFurigana ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-              <span className="hidden sm:inline">{showFurigana ? 'Hide Reading' : 'Show Reading'}</span>
+              <span className="hidden sm:inline">{showFurigana ? 'Hide Hint' : 'Show Hint'}</span>
             </button>
 
             <button
@@ -561,11 +561,13 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
                       theme === 'dark' ? 'text-white' : 'text-[#1A1A1F]'
                     }`}
                   >
-                    {currentQuestion.word}
+                    {currentQuestion.reading || currentQuestion.word}
                   </div>
-                  {(showFurigana || isAnswered) && (
-                    <p className="text-sm font-medium text-slate-500 dark:text-slate-400 font-jp">
-                      {currentQuestion.reading} ({currentQuestion.romaji})
+                  {showFurigana && (
+                    <p className="text-sm sm:text-base font-semibold text-[#FF5E3A] font-jp">
+                      {currentQuestion.word !== currentQuestion.reading
+                        ? `${currentQuestion.word} (${currentQuestion.romaji})`
+                        : currentQuestion.romaji}
                     </p>
                   )}
                 </>

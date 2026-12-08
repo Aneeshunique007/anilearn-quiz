@@ -16,11 +16,17 @@ import { HIRAGANA_DATA, KATAKANA_DATA } from '../data/kanaData';
 import { ALL_JLPT_KANJI_DATABASE } from '../data/kanjiDatabase';
 import { KANJI_WORKBOOK_DAYS } from '../data/kanjiWorkbookDays';
 import { ALL_JLPT_WORDS_DATABASE } from '../data/wordsDatabase';
-import { ALL_NIKKI_WORDS } from '../data/nikkiWordsData';
+import {
+  ALL_NIKKI_WORDS,
+  NIKKI_DAYS,
+  NIKKI_STORIES,
+  getNikkiRomaji,
+} from '../data/nikkiWordsData';
 import { profileStore } from '../utils/profileStore';
 import audio from '../utils/audio';
 
 type CategoryKey = 'hiragana' | 'katakana' | 'kanji' | 'words' | 'nikki';
+type HubTabKey = CategoryKey | 'nikki-data';
 
 interface RetrainItem {
   key: string;
@@ -51,9 +57,11 @@ export const RetrainHubView: React.FC<RetrainHubViewProps> = ({
   onBack,
   onAddXp,
 }) => {
-  const [selectedCategory, setSelectedCategory] = useState<CategoryKey>('hiragana');
+  const [selectedCategory, setSelectedCategory] = useState<HubTabKey>('hiragana');
   const [selectedSetIndex, setSelectedSetIndex] = useState<number>(0);
   const [searchQuery, setSearchQuery] = useState<string>('');
+  const [nikkiDataDay, setNikkiDataDay] = useState<1 | 2 | 3 | 4>(1);
+  const [nikkiDataTab, setNikkiDataTab] = useState<'words' | 'stories'>('words');
 
   // Active retrain quiz state
   const [isRetraining, setIsRetraining] = useState<boolean>(false);
@@ -185,7 +193,8 @@ export const RetrainHubView: React.FC<RetrainHubViewProps> = ({
     };
   }, []);
 
-  const currentItems = allItemsByCategory[selectedCategory];
+  const currentItems =
+    selectedCategory === 'nikki-data' ? [] : allItemsByCategory[selectedCategory];
 
   const sets = useMemo(() => {
     const chunks: Array<{ index: number; start: number; end: number; items: RetrainItem[] }> = [];
@@ -217,7 +226,7 @@ export const RetrainHubView: React.FC<RetrainHubViewProps> = ({
   }, [activeSet, searchQuery]);
 
   const startRetrainSet = () => {
-    if (!activeSet || activeSet.items.length === 0) return;
+    if (selectedCategory === 'nikki-data' || !activeSet || activeSet.items.length === 0) return;
     audio.playClick();
     const distractorPool = distractorAnswersByCategory[selectedCategory];
     const shuffled = [...activeSet.items].sort(() => 0.5 - Math.random());
@@ -309,7 +318,7 @@ export const RetrainHubView: React.FC<RetrainHubViewProps> = ({
       : 'bg-[#FAF7F5] border-slate-200 text-[#1A1A1F]';
 
   const categories: Array<{
-    id: CategoryKey;
+    id: HubTabKey;
     label: string;
     icon: React.ComponentType<{ className?: string }>;
   }> = [
@@ -318,6 +327,7 @@ export const RetrainHubView: React.FC<RetrainHubViewProps> = ({
     { id: 'kanji', label: 'KANJI', icon: BookA },
     { id: 'words', label: 'WORDS', icon: BookOpen },
     { id: 'nikki', label: 'NIKKI', icon: Sparkles },
+    { id: 'nikki-data', label: 'NIKKI DATA', icon: BookOpen },
   ];
 
   // Active Retrain Quiz Mode
@@ -492,11 +502,14 @@ export const RetrainHubView: React.FC<RetrainHubViewProps> = ({
         </button>
       </div>
 
-      {/* 2x2 Category Cards */}
+      {/* 2x3 Category Cards */}
       <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
         {categories.map((cat) => {
           const Icon = cat.icon;
-          const count = allItemsByCategory[cat.id].length;
+          const isNikkiData = cat.id === 'nikki-data';
+          const count = isNikkiData
+            ? ALL_NIKKI_WORDS.length
+            : allItemsByCategory[cat.id as CategoryKey].length;
           const setCount = Math.ceil(count / SET_SIZE);
           const isSelected = selectedCategory === cat.id;
 
@@ -532,16 +545,20 @@ export const RetrainHubView: React.FC<RetrainHubViewProps> = ({
                 <div className="mt-1">
                   <span
                     className={`inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                      count > 0
+                      isNikkiData || count > 0
                         ? 'bg-[#FF5E3A] text-white'
                         : 'bg-slate-500/15 text-slate-500 dark:text-slate-400'
                     }`}
                   >
-                    {count} Learned
+                    {isNikkiData
+                      ? `${ALL_NIKKI_WORDS.length} Words · ${NIKKI_STORIES.length} Stories`
+                      : `${count} Learned`}
                   </span>
                 </div>
                 <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
-                  {setCount === 0
+                  {isNikkiData
+                    ? 'All Days 1–4 Reference'
+                    : setCount === 0
                     ? '0 Sets (25 Qs)'
                     : `${setCount} Set${setCount > 1 ? 's' : ''} (25 Qs)`}
                 </div>
@@ -551,7 +568,206 @@ export const RetrainHubView: React.FC<RetrainHubViewProps> = ({
         })}
       </div>
 
-      {/* Sets & Items Panel */}
+      {/* Nikki Data Full Reference OR Sets & Items Panel */}
+      {selectedCategory === 'nikki-data' ? (
+        (() => {
+          const q = searchQuery.trim().toLowerCase();
+          const dayFilteredWords = ALL_NIKKI_WORDS.filter(
+            (w) => w.day === nikkiDataDay
+          ).filter(
+            (w) =>
+              !q ||
+              w.word.toLowerCase().includes(q) ||
+              w.reading.toLowerCase().includes(q) ||
+              w.romaji.toLowerCase().includes(q) ||
+              w.meaning.toLowerCase().includes(q) ||
+              (w.sentence && w.sentence.toLowerCase().includes(q)) ||
+              (w.sentenceEn && w.sentenceEn.toLowerCase().includes(q))
+          );
+          const dayFilteredStories = NIKKI_STORIES.filter(
+            (s) => s.day === nikkiDataDay
+          ).filter(
+            (s) =>
+              !q ||
+              s.title.toLowerCase().includes(q) ||
+              s.lines.some(
+                (l) =>
+                  l.ja.toLowerCase().includes(q) ||
+                  getNikkiRomaji(l.ja).toLowerCase().includes(q) ||
+                  (l.en && l.en.toLowerCase().includes(q))
+              )
+          );
+          return (
+            <div className={`rounded-3xl border p-4 sm:p-5 space-y-4 ${surfaceClass}`}>
+              {/* Top Controls: Words / Stories toggle + Day Filter */}
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="inline-flex items-center p-0.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-[#0E0E12]">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      audio.playClick();
+                      setNikkiDataTab('words');
+                    }}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                      nikkiDataTab === 'words'
+                        ? 'bg-[#FF5E3A] text-white shadow-sm'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-[#FF5E3A]'
+                    }`}
+                  >
+                    All Words ({dayFilteredWords.length})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      audio.playClick();
+                      setNikkiDataTab('stories');
+                    }}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                      nikkiDataTab === 'stories'
+                        ? 'bg-[#FF5E3A] text-white shadow-sm'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-[#FF5E3A]'
+                    }`}
+                  >
+                    All Stories ({dayFilteredStories.length})
+                  </button>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {NIKKI_DAYS.map((d) => (
+                    <button
+                      key={d.day}
+                      type="button"
+                      onClick={() => {
+                        audio.playClick();
+                        setNikkiDataDay(d.day as 1 | 2 | 3 | 4);
+                      }}
+                      className={`px-2.5 py-1 rounded-full text-xs font-semibold border transition cursor-pointer ${
+                        nikkiDataDay === d.day
+                          ? 'bg-[#FF5E3A] text-white border-[#FF5E3A]'
+                          : subCardClass
+                      }`}
+                    >
+                      Day {d.day} ({d.classNumber})
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Search */}
+              <div className="relative">
+                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search Nikki words, romaji, meanings, or stories..."
+                  className={`w-full pl-10 pr-4 py-2.5 rounded-2xl border text-xs sm:text-sm outline-none transition ${
+                    theme === 'dark'
+                      ? 'bg-[#0E0E12] border-slate-800 text-white focus:border-[#FF5E3A]'
+                      : 'bg-[#FAF7F5] border-slate-200 text-[#1A1A1F] focus:border-[#FF5E3A]'
+                  }`}
+                />
+              </div>
+
+              {nikkiDataTab === 'words' ? (
+                <div className="space-y-3">
+                  {dayFilteredWords.map((w, idx) => (
+                    <div
+                      key={`${w.day}-${w.word}`}
+                      className={`rounded-2xl border p-4 space-y-2.5 ${subCardClass}`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#FF5E3A]/15 text-[#FF5E3A]">
+                            #{idx + 1}
+                          </span>
+                          <span className="px-2 py-0.5 rounded-full text-[11px] font-bold uppercase bg-slate-500/15 text-slate-500 dark:text-slate-400">
+                            DAY {w.day}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => audio.speak(w.reading || w.word)}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-semibold bg-[#FF5E3A]/10 text-[#FF5E3A] hover:bg-[#FF5E3A]/20 transition cursor-pointer"
+                        >
+                          <Volume2 className="w-3.5 h-3.5" />
+                          Listen
+                        </button>
+                      </div>
+
+                      <div className="flex items-baseline gap-4 flex-wrap">
+                        <span className="text-7xl sm:text-8xl font-black font-jp leading-tight">
+                          {w.word}
+                        </span>
+                        <span className="text-lg sm:text-xl font-semibold text-slate-500 dark:text-slate-400 font-jp">
+                          {w.reading} ({w.romaji})
+                        </span>
+                      </div>
+
+                      <div className="px-5 py-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-lg sm:text-xl font-bold text-emerald-600 dark:text-emerald-400">
+                        <span className="uppercase tracking-wider text-sm mr-2 opacity-80">
+                          ANSWER:
+                        </span>
+                        {w.meaning}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {dayFilteredStories.map((story) => (
+                    <div
+                      key={story.id}
+                      className={`p-4 rounded-2xl border space-y-2.5 ${subCardClass}`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <div>
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FF5E3A]/10 text-[#FF5E3A]">
+                            Day {story.day} · Class {story.classNumber}
+                          </span>
+                          <h3 className="text-sm sm:text-base font-extrabold font-heading mt-1">
+                            {story.title}
+                          </h3>
+                        </div>
+                      </div>
+                      <div className="space-y-1.5">
+                        {story.lines.map((line, i) => (
+                          <div
+                            key={i}
+                            className="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-200/60 dark:border-slate-800/70"
+                          >
+                            <div className="min-w-0">
+                              <div className="text-2xl sm:text-3xl font-jp font-bold leading-snug">
+                                {line.ja}
+                              </div>
+                              <div className="text-base sm:text-lg font-semibold text-[#FF5E3A]">
+                                {getNikkiRomaji(line.ja)}
+                              </div>
+                              {line.en && (
+                                <div className="text-base sm:text-lg text-slate-500 dark:text-slate-400">
+                                  {line.en}
+                                </div>
+                              )}
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => audio.speak(line.ja)}
+                              className="p-1.5 rounded-xl bg-[#FF5E3A]/10 text-[#FF5E3A] hover:bg-[#FF5E3A]/20 transition shrink-0 cursor-pointer"
+                              title="Listen to line"
+                            >
+                              <Volume2 className="w-3.5 h-3.5" />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })()
+      ) : (
       <div className={`rounded-3xl border p-4 sm:p-5 space-y-4 ${surfaceClass}`}>
         {sets.length === 0 ? (
           <div className="py-8 text-center space-y-2">
@@ -645,18 +861,18 @@ export const RetrainHubView: React.FC<RetrainHubViewProps> = ({
                     </button>
                   </div>
 
-                  <div className="flex items-baseline gap-3 flex-wrap">
-                    <span className="text-2xl sm:text-3xl font-black font-jp">
+                  <div className="flex items-baseline gap-4 flex-wrap">
+                    <span className="text-7xl sm:text-8xl font-black font-jp leading-tight">
                       {item.prompt}
                     </span>
                     {item.subtext && (
-                      <span className="text-xs text-slate-500 dark:text-slate-400 font-jp">
+                      <span className="text-lg sm:text-xl font-semibold text-slate-500 dark:text-slate-400 font-jp">
                         {item.subtext}
                       </span>
                     )}
                   </div>
 
-                  <div className="px-3.5 py-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-xs sm:text-sm font-bold text-emerald-600 dark:text-emerald-400">
+                  <div className="px-5 py-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-lg sm:text-xl font-bold text-emerald-600 dark:text-emerald-400">
                     <span className="uppercase tracking-wider text-[10px] mr-2 opacity-80">
                       ANSWER:
                     </span>
@@ -668,6 +884,7 @@ export const RetrainHubView: React.FC<RetrainHubViewProps> = ({
           </>
         )}
       </div>
+      )}
     </div>
   );
 };

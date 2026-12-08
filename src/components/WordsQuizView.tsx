@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import {
-  ArrowLeft,
   Check,
   RotateCcw,
   Sparkles,
@@ -17,6 +16,7 @@ import { profileStore } from '../utils/profileStore';
 import { getSimpleWordSentences } from '../utils/simpleSentences';
 import { SentenceSpeakPractice } from './SentenceSpeakPractice';
 import { TypeAnswerBox } from './TypeAnswerBox';
+import { CardRepeatActions } from './CardRepeatActions';
 
 interface WordsQuizViewProps {
   theme: 'dark' | 'light';
@@ -275,14 +275,6 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
     }
   }, [currentQuestion, repeatCounts, questions, currentIndex, scheduleRepeat, advanceOrFinish, onAddXp, profileId]);
 
-  const handlePrevious = useCallback(() => {
-    if (currentIndex <= 0) return;
-    audio.playClick();
-    setCurrentIndex((prev) => prev - 1);
-    setIsAnswered(false);
-    setTypedResult(null);
-  }, [currentIndex]);
-
   const handleRevealCard = useCallback(() => {
     if (isAnswered || !currentQuestion) return;
     audio.playClick();
@@ -312,6 +304,13 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
         e.preventDefault();
         handleRevealCard();
       } else if (isAnswered) {
+        if (typedResult && !typedResult.isCorrect) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            handleRateHard();
+          }
+          return;
+        }
         if (e.key === 'Enter' || e.key === ' ' || e.key.toLowerCase() === 'e') {
           e.preventDefault();
           handleRateEasy();
@@ -327,6 +326,7 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
     quizFinished,
     currentQuestion,
     isAnswered,
+    typedResult,
     handleRevealCard,
     handleRateEasy,
     handleRateHard,
@@ -548,6 +548,14 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
 
           {/* Prompt */}
           <div className="text-center py-1 space-y-2">
+            {currentRepeatsLeft > 0 && (
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400">
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>
+                  Review Queue • {currentRepeatsLeft} repeat{currentRepeatsLeft > 1 ? 's' : ''} left
+                </span>
+              </div>
+            )}
             <div className="inline-flex items-center gap-2">
               <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FF5E3A]/10 text-[#FF5E3A]">
                 {currentQuestion.jlpt}
@@ -653,56 +661,12 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
                 })()}
               </div>
 
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs sm:text-sm font-bold">
-                  Rate recall to continue:
-                </span>
-                {currentIndex > 0 && (
-                  <button
-                    type="button"
-                    onClick={handlePrevious}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-[#FF5E3A] transition cursor-pointer"
-                  >
-                    <ArrowLeft className="w-3.5 h-3.5" />
-                    Previous Card
-                  </button>
-                )}
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <button
-                  type="button"
-                  onClick={handleRateHard}
-                  className="flex items-center gap-3 p-3.5 rounded-2xl border-2 border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 text-left transition cursor-pointer"
-                >
-                  <span className="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0" />
-                  <div>
-                    <div className="text-sm font-extrabold text-rose-600 dark:text-rose-400">
-                      Hard
-                    </div>
-                    <div className="text-[11px] text-rose-500/80 dark:text-rose-300/80">
-                      Repeats 3 times
-                    </div>
-                  </div>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleRateEasy}
-                  className="flex items-center gap-3 p-3.5 rounded-2xl border-2 border-emerald-500/40 bg-emerald-500/10 hover:bg-emerald-500/20 text-left transition cursor-pointer"
-                >
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0" />
-                  <div>
-                    <div className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">
-                      Easy
-                    </div>
-                    <div className="text-[11px] text-emerald-600/80 dark:text-emerald-300/80">
-                      {currentRepeatsLeft > 1
-                        ? `${currentRepeatsLeft - 1} repeat${currentRepeatsLeft - 1 > 1 ? 's' : ''} left`
-                        : 'Mark as Learned'}
-                    </div>
-                  </div>
-                </button>
-              </div>
+              <CardRepeatActions
+                typedResult={typedResult}
+                currentRepeatsLeft={currentRepeatsLeft}
+                onRateHard={handleRateHard}
+                onRateEasy={handleRateEasy}
+              />
             </div>
           )}
         </div>

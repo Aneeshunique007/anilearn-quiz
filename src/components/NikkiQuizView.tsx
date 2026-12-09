@@ -30,7 +30,7 @@ interface NikkiQuizViewProps {
   onAddXp: (xp: number) => void;
 }
 
-type DayFilter = 1 | 2 | 3 | 4;
+type DayFilter = 1 | 2 | 3 | 4 | 5;
 type QuizDirection = 'word-to-meaning' | 'meaning-to-word' | 'mixed';
 
 interface NikkiQuestionItem {
@@ -61,7 +61,7 @@ export const NikkiQuizView: React.FC<NikkiQuizViewProps> = ({
 
   const [dayFilter, setDayFilter] = useState<DayFilter>(() => {
     const f = savedSession?.filter;
-    if (f === '1' || f === '2' || f === '3' || f === '4') return Number(f) as DayFilter;
+    if (f === '1' || f === '2' || f === '3' || f === '4' || f === '5') return Number(f) as DayFilter;
     return 1;
   });
   const direction: QuizDirection = 'word-to-meaning';

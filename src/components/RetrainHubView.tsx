@@ -60,7 +60,7 @@ export const RetrainHubView: React.FC<RetrainHubViewProps> = ({
   const [selectedCategory, setSelectedCategory] = useState<HubTabKey>('hiragana');
   const [selectedSetIndex, setSelectedSetIndex] = useState<number>(0);
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [nikkiDataDay, setNikkiDataDay] = useState<1 | 2 | 3 | 4>(1);
+  const [nikkiDataDay, setNikkiDataDay] = useState<1 | 2 | 3 | 4 | 5>(1);
   const [nikkiDataTab, setNikkiDataTab] = useState<'words' | 'stories'>('words');
 
   // Active retrain quiz state
@@ -639,7 +639,7 @@ export const RetrainHubView: React.FC<RetrainHubViewProps> = ({
                       type="button"
                       onClick={() => {
                         audio.playClick();
-                        setNikkiDataDay(d.day as 1 | 2 | 3 | 4);
+                        setNikkiDataDay(d.day as 1 | 2 | 3 | 4 | 5);
                       }}
                       className={`px-2.5 py-1 rounded-full text-xs font-semibold border transition cursor-pointer ${
                         nikkiDataDay === d.day

@@ -1,10 +1,11 @@
 import React from 'react';
-import { X, Volume2, Play, MessageSquareQuote, CheckCircle2 } from 'lucide-react';
+import { X, Volume2, Play, MessageSquareQuote, CheckCircle2, Lightbulb } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { KanjiDetailsData } from '../types';
 import { learnedStore } from '../utils/learnedStore';
 import audio from '../utils/audio';
 import { getKanjiPronunciation } from '../utils/romaji';
+import { N5_KANJI_TIPS } from '../data/n5KanjiTips';
 
 interface KanjiDetailModalProps {
   isOpen: boolean;
@@ -101,9 +102,15 @@ export const KanjiDetailModal: React.FC<KanjiDetailModalProps> = ({
                   )}
                 </div>
 
-                <p className="text-xs text-slate-400 max-w-md pt-0.5">
-                  {kanjiData.mnemonic}
-                </p>
+                {(N5_KANJI_TIPS[kanjiData.char] || kanjiData.mnemonic) && (
+                  <div className="inline-flex items-start gap-2 px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-700 dark:text-amber-300 max-w-md text-left">
+                    <Lightbulb className="w-4 h-4 shrink-0 mt-0.5 text-amber-500" />
+                    <span>
+                      <strong className="font-bold">Memory Tip:</strong>{' '}
+                      {N5_KANJI_TIPS[kanjiData.char] || kanjiData.mnemonic}
+                    </span>
+                  </div>
+                )}
               </div>
             </div>
 

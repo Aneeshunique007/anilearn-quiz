@@ -7,6 +7,8 @@ import {
   VolumeX,
   Eye,
   EyeOff,
+  LayoutGrid,
+  Lightbulb,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { ALL_JLPT_KANJI_DATABASE, MasterKanjiItem } from '../data/kanjiDatabase';
@@ -21,6 +23,8 @@ import { getSimpleKanjiSentences } from '../utils/simpleSentences';
 import { SentenceSpeakPractice } from './SentenceSpeakPractice';
 import { TypeAnswerBox } from './TypeAnswerBox';
 import { CardRepeatActions } from './CardRepeatActions';
+import { KanjiChartGrid } from './KanjiChartGrid';
+import { N5_KANJI_TIPS } from '../data/n5KanjiTips';
 
 interface KanjiQuizViewProps {
   theme: 'dark' | 'light';
@@ -88,6 +92,7 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
 
   const [detailModalOpen, setDetailModalOpen] = useState<boolean>(false);
   const [activeKanjiDetail, setActiveKanjiDetail] = useState<KanjiDetailsData | null>(null);
+  const [showChart, setShowChart] = useState<boolean>(false);
 
   const kanjiByChar = useMemo(() => {
     const map = new Map<string, MasterKanjiItem>();
@@ -339,7 +344,7 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (detailModalOpen || quizFinished || !currentQuestion) return;
+      if (showChart || detailModalOpen || quizFinished || !currentQuestion) return;
       const tag = (document.activeElement?.tagName || '').toUpperCase();
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
       if (!isAnswered && (e.key === 'Enter' || e.key === ' ')) {
@@ -365,6 +370,7 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [
+    showChart,
     detailModalOpen,
     quizFinished,
     currentQuestion,
@@ -494,6 +500,23 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
               </button>
             ))}
 
+            <button
+              type="button"
+              onClick={() => {
+                audio.playClick();
+                setShowChart((prev) => !prev);
+              }}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border transition cursor-pointer ${
+                showChart
+                  ? 'bg-[#FF5E3A] text-white border-[#FF5E3A]'
+                  : pillInactive
+              }`}
+              title="View all kanji together on one page"
+            >
+              <LayoutGrid className="w-3.5 h-3.5" />
+              <span>All Kanji</span>
+            </button>
+
             <select
               aria-label="Workbook Day Filter"
               value={selectedDay}
@@ -519,8 +542,20 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
         </div>
       </div>
 
-      {/* Quiz Card */}
-      {quizFinished ? (
+      {/* Kanji Chart Grid OR Quiz Card */}
+      {showChart ? (
+        <KanjiChartGrid
+          items={sourcePool}
+          levelLabel={selectedDay !== 'ALL' ? `Workbook Day ${selectedDay}` : `JLPT ${level}`}
+          learnedSet={new Set(profileStore.getLearnedList(profileId, 'kanji'))}
+          theme={theme}
+          onSelectKanji={(item) => {
+            const details = getKanjiDetails(item.char, item.meaning, item.jlpt);
+            setActiveKanjiDetail(details);
+            setDetailModalOpen(true);
+          }}
+        />
+      ) : quizFinished ? (
         <div className={`rounded-3xl border p-8 sm:p-10 text-center space-y-6 ${surfaceClass}`}>
           <div className="w-16 h-16 rounded-2xl bg-[#FF5E3A]/15 text-[#FF5E3A] flex items-center justify-center mx-auto">
             <Check className="w-8 h-8" />
@@ -745,6 +780,15 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
                 <div className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-jp">
                   {currentQuestion.char} — {currentQuestion.meaning}
                 </div>
+                {(N5_KANJI_TIPS[currentQuestion.char] || currentQuestion.item.mnemonic) && (
+                  <div className="inline-flex items-start gap-1.5 px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-700 dark:text-amber-300 max-w-lg text-left">
+                    <Lightbulb className="w-3.5 h-3.5 shrink-0 mt-0.5 text-amber-500" />
+                    <span>
+                      <strong className="font-bold">Memory Tip:</strong>{' '}
+                      {N5_KANJI_TIPS[currentQuestion.char] || currentQuestion.item.mnemonic}
+                    </span>
+                  </div>
+                )}
                 {(() => {
                   const sentences = getSimpleKanjiSentences(
                     currentQuestion.char,

@@ -670,6 +670,9 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
                     Example: {currentQuestion.example.replace('お茶', 'おちゃ')}
                   </div>
                 )}
+
+                <KanjiMemoryAnimation char={currentQuestion.char} theme={theme} />
+
                 {(() => {
                   const sentences = getSimpleKanaSentences(
                     currentQuestion.char,
@@ -680,8 +683,6 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
                   return <SentenceSpeakPractice sentences={sentences} theme={theme} />;
                 })()}
               </div>
-
-              <KanjiMemoryAnimation char={currentQuestion.char} theme={theme} />
 
               <CardRepeatActions
                 typedResult={typedResult}

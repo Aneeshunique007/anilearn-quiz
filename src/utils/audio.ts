@@ -5,6 +5,9 @@ class AudioManager {
   private isMuted: boolean = false;
   private synth: SpeechSynthesis | null = typeof window !== 'undefined' ? window.speechSynthesis : null;
   private japaneseVoice: SpeechSynthesisVoice | null = null;
+  private ttsCache: Map<string, string> = new Map();
+  private currentAudio: HTMLAudioElement | null = null;
+  private speakSeq: number = 0;
 
   constructor() {
     this.initVoices();
@@ -56,28 +59,105 @@ class AudioManager {
     this.isMuted = muted;
   }
 
-  // Japanese Speech Synthesis (TTS) - Clean, direct, synchronous execution
-  public speak(text: string, rate: number = 0.9, pitch: number = 1.0): void {
-    if (this.isMuted || !this.synth || !text) return;
+  // Japanese Speech Synthesis (Neural TTS via /api/tts + Web Speech fallback)
+  public speak(text: string, rate: number = 0.88, pitch: number = 1.0): void {
+    if (this.isMuted || !text) return;
 
+    const seq = ++this.speakSeq;
+    this.stopCurrentSpeech();
+
+    // Strip parenthetical romaji / English translations like "(yuugata)" or "（koohii）"
+    let cleanText = text
+      .replace(/[\(（][^()（）]*[a-zA-Z][^()（）]*[\)）]/g, '')
+      .trim();
+
+    if (!cleanText) {
+      cleanText = text;
+    }
+
+    const cacheKey = `${cleanText}|${rate.toFixed(2)}`;
+    const cachedUrl = this.ttsCache.get(cacheKey);
+    if (cachedUrl) {
+      this.playAudioUrl(cachedUrl, cleanText, rate, pitch, seq);
+      return;
+    }
+
+    // Use Neural Japanese TTS endpoint when running on http(s)
+    if (typeof window !== 'undefined' && window.location.protocol.startsWith('http')) {
+      const url = `/api/tts?text=${encodeURIComponent(cleanText)}&rate=${encodeURIComponent(rate.toFixed(2))}`;
+      fetch(url)
+        .then(async (res) => {
+          if (!res.ok) throw new Error(`TTS HTTP ${res.status}`);
+          const blob = await res.blob();
+          const objectUrl = URL.createObjectURL(blob);
+          this.ttsCache.set(cacheKey, objectUrl);
+          if (seq !== this.speakSeq || this.isMuted) return;
+          this.playAudioUrl(objectUrl, cleanText, rate, pitch, seq);
+        })
+        .catch(() => {
+          if (seq !== this.speakSeq || this.isMuted) return;
+          this.speakWithBrowserSynth(cleanText, rate, pitch);
+        });
+      return;
+    }
+
+    this.speakWithBrowserSynth(cleanText, rate, pitch);
+  }
+
+  private stopCurrentSpeech(): void {
+    if (this.currentAudio) {
+      this.currentAudio.pause();
+      this.currentAudio.currentTime = 0;
+      this.currentAudio = null;
+    }
+    if (this.synth) {
+      try {
+        if (this.synth.paused) this.synth.resume();
+        this.synth.cancel();
+      } catch {
+        // ignore
+      }
+    }
+  }
+
+  private playAudioUrl(
+    objectUrl: string,
+    fallbackText: string,
+    rate: number,
+    pitch: number,
+    seq: number
+  ): void {
     try {
-      if (this.synth.paused) {
-        this.synth.resume();
+      const audioEl = new Audio(objectUrl);
+      this.currentAudio = audioEl;
+      audioEl.onended = () => {
+        if (this.currentAudio === audioEl) this.currentAudio = null;
+      };
+      audioEl.onerror = () => {
+        if (this.currentAudio === audioEl) this.currentAudio = null;
+        if (seq === this.speakSeq && !this.isMuted) {
+          this.speakWithBrowserSynth(fallbackText, rate, pitch);
+        }
+      };
+      const playPromise = audioEl.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          if (seq === this.speakSeq && !this.isMuted) {
+            this.speakWithBrowserSynth(fallbackText, rate, pitch);
+          }
+        });
       }
-      this.synth.cancel(); // Stop any pending speech
-      if (this.synth.paused) {
-        this.synth.resume();
-      }
+    } catch {
+      this.speakWithBrowserSynth(fallbackText, rate, pitch);
+    }
+  }
 
-      // Strip parenthetical romaji / English translations like "(yuugata)" or "（koohii）"
-      // so speech synthesis only speaks the Japanese reading ONCE without repeating the romaji
-      let cleanText = text
-        .replace(/[\(（][^()（）]*[a-zA-Z][^()（）]*[\)）]/g, '')
-        .trim();
-
-      if (!cleanText) {
-        cleanText = text;
-      }
+  private speakWithBrowserSynth(cleanText: string, rate: number, pitch: number): void {
+    if (!this.synth) return;
+    try {
+      if (this.synth.paused) this.synth.resume();
+      this.synth.cancel();
+      if (this.synth.paused) this.synth.resume();
 
       const utterance = new SpeechSynthesisUtterance(cleanText);
       utterance.lang = 'ja-JP';

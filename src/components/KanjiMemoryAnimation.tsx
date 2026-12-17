@@ -9,6 +9,8 @@ import { KANJI_ANIMATIONS_13_TO_16 } from '../data/kanjiMemoryAnimations13to16';
 import { KANJI_ANIMATIONS_17_TO_20 } from '../data/kanjiMemoryAnimations17to20';
 import { KANJI_ANIMATIONS_21_TO_24 } from '../data/kanjiMemoryAnimations21to24';
 import { KANJI_ANIMATIONS_25_TO_27 } from '../data/kanjiMemoryAnimations25to27';
+import { HIRAGANA_ANIMATIONS, HIRAGANA_MEMORY_TIPS } from '../data/hiraganaMemoryAnimations';
+import { KATAKANA_ANIMATIONS, KATAKANA_MEMORY_TIPS } from '../data/katakanaMemoryAnimations';
 
 interface KanjiMemoryAnimationProps {
   char: string;
@@ -23,6 +25,8 @@ const ALL_KANJI_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   ...KANJI_ANIMATIONS_17_TO_20,
   ...KANJI_ANIMATIONS_21_TO_24,
   ...KANJI_ANIMATIONS_25_TO_27,
+  ...HIRAGANA_ANIMATIONS,
+  ...KATAKANA_ANIMATIONS,
 };
 
 export function hasKanjiMemoryAnimation(char: string): boolean {
@@ -43,7 +47,7 @@ export const KanjiMemoryAnimation: React.FC<KanjiMemoryAnimationProps> = ({ char
   if (!spec) return null;
 
   const strokeColor = theme === 'dark' ? '#FFFFFF' : '#1A1A1F';
-  const tip = N5_KANJI_TIPS[char];
+  const tip = N5_KANJI_TIPS[char] || HIRAGANA_MEMORY_TIPS[char] || KATAKANA_MEMORY_TIPS[char];
 
   return (
     <div

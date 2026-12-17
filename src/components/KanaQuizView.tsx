@@ -17,6 +17,7 @@ import { SentenceSpeakPractice } from './SentenceSpeakPractice';
 import { TypeAnswerBox } from './TypeAnswerBox';
 import { CardRepeatActions } from './CardRepeatActions';
 import { KanaAllLettersGrid } from './KanaAllLettersGrid';
+import { KanjiMemoryAnimation } from './KanjiMemoryAnimation';
 
 interface KanaQuizViewProps {
   script: 'hiragana' | 'katakana';
@@ -679,6 +680,8 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
                   return <SentenceSpeakPractice sentences={sentences} theme={theme} />;
                 })()}
               </div>
+
+              <KanjiMemoryAnimation char={currentQuestion.char} theme={theme} />
 
               <CardRepeatActions
                 typedResult={typedResult}

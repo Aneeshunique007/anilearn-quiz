@@ -4,6 +4,7 @@ import confetti from 'canvas-confetti';
 import { KanaDetailsData } from '../data/kanaWords';
 import { learnedStore } from '../utils/learnedStore';
 import audio from '../utils/audio';
+import { KanjiMemoryAnimation } from './KanjiMemoryAnimation';
 
 interface KanaDetailModalProps {
   isOpen: boolean;
@@ -122,6 +123,8 @@ export const KanaDetailModal: React.FC<KanaDetailModalProps> = ({
               )}
             </div>
           </div>
+
+          <KanjiMemoryAnimation char={kanaData.char} theme={theme} />
 
           {/* Completion Status & Mark as Learned Bar */}
           <div className={`p-4 sm:p-5 rounded-2xl border flex flex-col sm:flex-row items-center justify-between gap-4 transition ${

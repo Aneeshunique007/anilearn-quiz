@@ -25,6 +25,7 @@ import { TypeAnswerBox } from './TypeAnswerBox';
 import { CardRepeatActions } from './CardRepeatActions';
 import { KanjiChartGrid } from './KanjiChartGrid';
 import { N5_KANJI_TIPS } from '../data/n5KanjiTips';
+import { KanjiMemoryAnimation, hasKanjiMemoryAnimation } from './KanjiMemoryAnimation';
 
 interface KanjiQuizViewProps {
   theme: 'dark' | 'light';
@@ -684,7 +685,7 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
             <div className="flex flex-col items-center gap-2">
               {currentQuestion.mode === 'kanji-to-meaning' ? (
                 <div
-                  className={`py-2 px-4 flex items-center justify-center text-[8.5rem] sm:text-[11rem] font-black font-jp select-none leading-none ${
+                  className={`py-2 px-4 flex items-center justify-center text-[8.5rem] sm:text-[11rem] font-normal font-jp select-none leading-none ${
                     theme === 'dark' ? 'text-white' : 'text-[#1A1A1F]'
                   }`}
                 >
@@ -780,14 +781,18 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
                 <div className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-jp">
                   {currentQuestion.char} — {currentQuestion.meaning}
                 </div>
-                {(N5_KANJI_TIPS[currentQuestion.char] || currentQuestion.item.mnemonic) && (
-                  <div className="inline-flex items-start gap-1.5 px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-700 dark:text-amber-300 max-w-lg text-left">
-                    <Lightbulb className="w-3.5 h-3.5 shrink-0 mt-0.5 text-amber-500" />
-                    <span>
-                      <strong className="font-bold">Memory Tip:</strong>{' '}
-                      {N5_KANJI_TIPS[currentQuestion.char] || currentQuestion.item.mnemonic}
-                    </span>
-                  </div>
+                {!hasKanjiMemoryAnimation(currentQuestion.char) &&
+                  (N5_KANJI_TIPS[currentQuestion.char] || currentQuestion.item.mnemonic) && (
+                    <div className="inline-flex items-start gap-1.5 px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-700 dark:text-amber-300 max-w-lg text-left">
+                      <Lightbulb className="w-3.5 h-3.5 shrink-0 mt-0.5 text-amber-500" />
+                      <span>
+                        <strong className="font-bold">Memory Tip:</strong>{' '}
+                        {N5_KANJI_TIPS[currentQuestion.char] || currentQuestion.item.mnemonic}
+                      </span>
+                    </div>
+                  )}
+                {hasKanjiMemoryAnimation(currentQuestion.char) && (
+                  <KanjiMemoryAnimation char={currentQuestion.char} theme={theme} />
                 )}
                 {(() => {
                   const sentences = getSimpleKanjiSentences(

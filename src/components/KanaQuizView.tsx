@@ -599,8 +599,8 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
                 className={`py-2 px-4 flex items-center justify-center select-none whitespace-nowrap leading-none ${
                   currentQuestion.mode === 'kana-to-romaji'
                     ? currentQuestion.char.length > 1
-                      ? 'text-[7rem] sm:text-[9rem] font-black font-jp'
-                      : 'text-[8.5rem] sm:text-[11rem] font-black font-jp'
+                      ? 'text-[7rem] sm:text-[9rem] font-normal font-jp'
+                      : 'text-[8.5rem] sm:text-[11rem] font-normal font-jp'
                     : 'text-8xl sm:text-9xl font-extrabold font-heading'
                 } ${
                   theme === 'dark' ? 'text-white' : 'text-[#1A1A1F]'

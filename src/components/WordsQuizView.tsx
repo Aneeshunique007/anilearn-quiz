@@ -571,7 +571,7 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
               {currentQuestion.mode === 'word-to-meaning' ? (
                 <>
                   <div
-                    className={`py-2 px-4 text-[7rem] sm:text-[9rem] font-black font-jp select-none max-w-full break-words leading-tight ${
+                    className={`py-2 px-4 text-[7rem] sm:text-[9rem] font-normal font-jp select-none max-w-full break-words leading-tight ${
                       theme === 'dark' ? 'text-white' : 'text-[#1A1A1F]'
                     }`}
                   >

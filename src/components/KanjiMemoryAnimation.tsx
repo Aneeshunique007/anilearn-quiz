@@ -82,7 +82,10 @@ export const KanjiMemoryAnimation: React.FC<KanjiMemoryAnimationProps> = ({ char
               : 'bg-white border-slate-200'
           }`}
           style={{
-            backgroundImage: `radial-gradient(circle at 50% 45%, ${spec.bgGlow}, transparent 72%)`,
+            backgroundImage:
+              theme === 'dark'
+                ? 'radial-gradient(circle at 50% 45%, rgba(255, 94, 58, 0.08), transparent 72%)'
+                : `radial-gradient(circle at 50% 45%, ${spec.bgGlow}, transparent 72%)`,
           }}
         >
           <style>{`

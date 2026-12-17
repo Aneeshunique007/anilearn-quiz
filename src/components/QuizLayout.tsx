@@ -12,7 +12,7 @@ interface QuizLayoutProps {
   theme: 'dark' | 'light';
   onToggleTheme: () => void;
   activeProfile: QuizProfile;
-  onOpenProfileModal: () => void;
+  onOpenProfilePage: () => void;
   isRetrainOpen: boolean;
   onToggleRetrain: () => void;
   isReviewOpen: boolean;
@@ -35,7 +35,7 @@ export const QuizLayout: React.FC<QuizLayoutProps> = ({
   theme,
   onToggleTheme,
   activeProfile,
-  onOpenProfileModal,
+  onOpenProfilePage,
   isRetrainOpen,
   onToggleRetrain,
   isReviewOpen,
@@ -171,11 +171,11 @@ export const QuizLayout: React.FC<QuizLayoutProps> = ({
               type="button"
               onClick={() => {
                 audio.playClick();
-                onOpenProfileModal();
+                onOpenProfilePage();
               }}
               className="w-9 h-9 rounded-full bg-gradient-to-br from-[#FF5E3A] to-[#FF8A65] text-white font-extrabold text-sm flex items-center justify-center shadow-md shadow-orange-500/25 hover:scale-105 transition-transform cursor-pointer"
-              title={`${activeProfile.name} (${activeProfile.xp || 0} XP) — Switch / Sync Account`}
-              aria-label="Open Account & Profiles"
+              title={`${activeProfile.name} — Open profile`}
+              aria-label="Open profile page"
             >
               {profileInitial}
             </button>

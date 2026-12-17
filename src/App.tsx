@@ -7,17 +7,18 @@ import { NikkiQuizView } from './components/NikkiQuizView';
 import { RetrainHubView } from './components/RetrainHubView';
 import { ReviewPageView } from './components/ReviewPageView';
 import { QuizHomeView } from './components/QuizHomeView';
+import { ProfilePageView } from './components/ProfilePageView';
 import { ProfileModal } from './components/ProfileModal';
 import { profileStore, QuizProfile } from './utils/profileStore';
 import { quizSupabase, CloudAccountUser } from './utils/supabaseClient';
 
 export function App() {
   const [activeTab, setActiveTab] = useState<QuizTab>('home');
+  const [profilePageOpen, setProfilePageOpen] = useState(false);
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     return (localStorage.getItem('anilearn_quiz_theme') as 'dark' | 'light') || 'light';
   });
 
-  const [profiles, setProfiles] = useState<QuizProfile[]>(() => profileStore.getProfiles());
   const [activeProfile, setActiveProfile] = useState<QuizProfile>(() =>
     profileStore.getActiveProfile()
   );
@@ -38,7 +39,6 @@ export function App() {
     async (user: CloudAccountUser | null, profileId: string) => {
       if (!user) return;
       await quizSupabase.pullAndMerge(user, profileId);
-      setProfiles(profileStore.getProfiles());
       setActiveProfile(profileStore.getActiveProfile());
       setSyncVersion((v) => v + 1);
     },
@@ -64,32 +64,9 @@ export function App() {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
 
-  const handleSelectProfile = (id: string) => {
-    const next = profileStore.setActiveProfileId(id);
-    setActiveProfile(next);
-    setProfiles(profileStore.getProfiles());
-  };
-
-  const handleCreateProfile = (
-    name: string,
-    avatar: string,
-    targetLevel: 'N5' | 'N4' | 'N3'
-  ) => {
-    const created = profileStore.createProfile(name, avatar, targetLevel);
-    setProfiles(profileStore.getProfiles());
-    setActiveProfile(created);
-  };
-
-  const handleDeleteProfile = (id: string) => {
-    const updated = profileStore.deleteProfile(id);
-    setProfiles(updated);
-    setActiveProfile(profileStore.getActiveProfile());
-  };
-
   const handleAddXp = useCallback(
     (amount: number) => {
       const updated = profileStore.addXp(activeProfile.id, amount);
-      setProfiles(updated);
       const refreshed = updated.find((p) => p.id === activeProfile.id);
       if (refreshed) setActiveProfile(refreshed);
       quizSupabase.schedulePush(cloudUser, activeProfile.id);
@@ -97,35 +74,75 @@ export function App() {
     [activeProfile.id, cloudUser]
   );
 
+  const displayedProfile = cloudUser
+    ? {
+        ...activeProfile,
+        name: cloudUser.displayName,
+        avatar: cloudUser.displayName.trim().charAt(0) || activeProfile.avatar,
+      }
+    : activeProfile;
+
+  const handleLogout = () => {
+    quizSupabase.signOut();
+    setCloudUser(null);
+    setProfilePageOpen(false);
+    setProfileModalOpen(true);
+  };
+
+  const handleProfileAccountAction = () => {
+    if (cloudUser) {
+      handleLogout();
+    } else {
+      setProfileModalOpen(true);
+    }
+  };
+
   return (
     <QuizLayout
       activeTab={activeTab}
       onSelectTab={(tab) => {
         setRetrainOpen(false);
         setReviewOpen(false);
+        setProfilePageOpen(false);
         setActiveTab(tab);
       }}
       onGoHome={() => {
         setRetrainOpen(false);
         setReviewOpen(false);
+        setProfilePageOpen(false);
         setActiveTab('home');
       }}
       theme={theme}
       onToggleTheme={handleToggleTheme}
-      activeProfile={activeProfile}
-      onOpenProfileModal={() => setProfileModalOpen(true)}
+      activeProfile={displayedProfile}
+      onOpenProfilePage={() => {
+        setRetrainOpen(false);
+        setReviewOpen(false);
+        setProfilePageOpen(true);
+      }}
       isRetrainOpen={retrainOpen}
       onToggleRetrain={() => {
         setReviewOpen(false);
+        setProfilePageOpen(false);
         setRetrainOpen((prev) => !prev);
       }}
       isReviewOpen={reviewOpen}
       onToggleReview={() => {
         setRetrainOpen(false);
+        setProfilePageOpen(false);
         setReviewOpen((prev) => !prev);
       }}
     >
-      {reviewOpen ? (
+      {profilePageOpen ? (
+        <ProfilePageView
+          key={`profile-${activeProfile.id}-${syncVersion}`}
+          profile={displayedProfile}
+          cloudUser={cloudUser}
+          theme={theme}
+          onBack={() => setProfilePageOpen(false)}
+          onAccountAction={handleProfileAccountAction}
+        />
+      ) : reviewOpen ? (
         <ReviewPageView
           key={`review-${activeProfile.id}-${syncVersion}`}
           profileId={activeProfile.id}
@@ -144,7 +161,7 @@ export function App() {
       ) : activeTab === 'home' ? (
         <QuizHomeView
           key={`home-${activeProfile.id}-${syncVersion}`}
-          profile={activeProfile}
+          profile={displayedProfile}
           theme={theme}
           onSelectQuiz={(tab) => setActiveTab(tab)}
           onOpenRetrain={() => setRetrainOpen(true)}
@@ -200,20 +217,15 @@ export function App() {
       <ProfileModal
         isOpen={profileModalOpen}
         onClose={() => setProfileModalOpen(false)}
-        profiles={profiles}
-        activeProfile={activeProfile}
-        onSelectProfile={handleSelectProfile}
-        onCreateProfile={handleCreateProfile}
-        onDeleteProfile={handleDeleteProfile}
         cloudUser={cloudUser}
         onSyncNow={async () => {
-          if (cloudUser) {
-            await quizSupabase.pushNow(cloudUser, activeProfile.id);
-          }
+          if (!cloudUser) return;
+          const synced = await quizSupabase.pushNow(cloudUser, activeProfile.id);
+          if (!synced) throw new Error('Could not sync progress. Check your connection and try again.');
         }}
         onCloudAuthSuccess={async (user) => {
           setCloudUser(user);
-          if (user) await pullCloudProgress(user, activeProfile.id);
+          await pullCloudProgress(user, activeProfile.id);
         }}
         theme={theme}
       />

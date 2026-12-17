@@ -223,6 +223,7 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
   );
 
   const advanceOrFinish = useCallback((nextLen: number, idx: number) => {
+    window.scrollTo(0, 0);
     if (idx + 1 >= nextLen) {
       setQuizFinished(true);
       audio.playFanfare();

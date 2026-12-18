@@ -120,7 +120,9 @@ export const KanjiMemoryAnimation: React.FC<KanjiMemoryAnimationProps> = ({ char
         <svg
           key={playKey}
           viewBox="0 0 100 100"
-          className={`w-48 h-48 sm:w-56 sm:h-56 rounded-3xl border shadow-inner ${
+          className={`${
+            spec.image ? 'w-full max-w-[320px] aspect-square sm:w-64 sm:h-64' : 'w-48 h-48 sm:w-56 sm:h-56'
+          } rounded-3xl border shadow-inner ${
             theme === 'dark'
               ? 'bg-[#17171C] border-slate-800'
               : 'bg-white border-slate-200'
@@ -168,17 +170,30 @@ export const KanjiMemoryAnimation: React.FC<KanjiMemoryAnimationProps> = ({ char
           <line x1="0" y1="50" x2="100" y2="50" stroke="currentColor" strokeOpacity="0.06" strokeDasharray="3 3" />
 
           {/* Phase 1: Rich picture story */}
-          <g className="kma-picture">{spec.picture}</g>
+          {spec.image ? (
+            <g className={spec.hideStrokes ? undefined : 'kma-picture'}>
+              <image
+                href={spec.image}
+                x="0"
+                y="0"
+                width="100"
+                height="100"
+                preserveAspectRatio="xMidYMid slice"
+              />
+            </g>
+          ) : (
+            <g className="kma-picture">{spec.picture}</g>
+          )}
 
           {/* Phase 2: Kanji strokes drawn in sequence */}
-          {spec.strokes.map((s, idx) => (
+          {!spec.hideStrokes && spec.strokes.map((s, idx) => (
             <path
               key={idx}
               d={s.d}
               pathLength={100}
               fill="none"
               stroke={strokeColor}
-              strokeWidth="7.5"
+              strokeWidth="4"
               strokeLinecap="round"
               strokeLinejoin="round"
               style={{

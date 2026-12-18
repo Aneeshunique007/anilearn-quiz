@@ -8,6 +8,8 @@ export interface StrokePath {
 export interface KanjiAnimSpec {
   label: string;
   bgGlow: string;
+  image?: string;
+  hideStrokes?: boolean;
   picture: React.ReactNode;
   strokes: StrokePath[];
 }

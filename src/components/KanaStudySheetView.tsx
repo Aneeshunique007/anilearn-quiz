@@ -82,19 +82,13 @@ export const KanaStudySheetView: React.FC<KanaStudySheetViewProps> = ({
       : null;
 
   const sheet = sheetsMap[selectedChar] || sheetsMap[defaultChar];
+  const animSpec = animationsMap[sheet.char];
   const strokes =
-    sheet.strokes ?? animationsMap[sheet.char]?.strokes ?? [];
+    sheet.strokes ?? animSpec?.strokes ?? [];
   const isDark = theme === 'dark';
 
   useEffect(() => {
-    audio.prefetch(
-      [
-        sheet.char,
-        ...sheet.commonWords.map((w) => w.word),
-        sheet.exampleSentence.jp,
-      ],
-      0.85
-    );
+    audio.prefetch([sheet.char], 0.85);
   }, [sheet]);
 
   const handleSelectChar = (ch: string) => {
@@ -202,17 +196,15 @@ export const KanaStudySheetView: React.FC<KanaStudySheetViewProps> = ({
             : 'bg-white border-slate-200 text-[#1A1A1F]'
         }`}
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3">
-          {/* LEFT + CENTER AREA (7 cols on lg) */}
-          <div className="lg:col-span-7 space-y-2.5">
+        <div className="space-y-2.5">
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch">
               {/* Mascot holding letter card */}
-              <div className="sm:col-span-5 flex flex-col items-center justify-center">
+              <div className="sm:col-span-4 flex flex-col items-center justify-center">
                 <button
                   type="button"
                   onClick={() => audio.speak(sheet.char, 0.85)}
                   title={`Listen to ${sheet.char} (${sheet.romaji})`}
-                  className={`relative w-44 h-44 sm:w-52 sm:h-52 rounded-2xl overflow-hidden bg-white border shadow-sm hover:scale-[1.02] hover:border-[#FF5E3A] transition cursor-pointer ${
+                  className={`relative w-32 h-32 sm:w-36 sm:h-36 rounded-2xl overflow-hidden bg-white border shadow-sm hover:scale-[1.02] hover:border-[#FF5E3A] transition cursor-pointer ${
                     isDark ? 'border-slate-700' : 'border-slate-200'
                   }`}
                 >
@@ -221,14 +213,14 @@ export const KanaStudySheetView: React.FC<KanaStudySheetViewProps> = ({
                     alt={`Mascot holding ${sheet.char}`}
                     className="w-full h-full object-contain"
                   />
-                  <span className="absolute left-1/2 -translate-x-1/2 bottom-[13%] w-[42%] h-[34%] flex items-center justify-center font-jp font-normal text-[56px] sm:text-[68px] leading-none text-slate-900 select-none pointer-events-none">
+                  <span className="absolute left-1/2 -translate-x-1/2 bottom-[13%] w-[42%] h-[34%] flex items-center justify-center font-jp font-normal text-[40px] sm:text-[46px] leading-none text-slate-900 select-none pointer-events-none">
                     {sheet.char}
                   </span>
                 </button>
               </div>
 
               {/* Visual Stroke & Illustration Box */}
-              <div className="sm:col-span-7 flex flex-col">
+              <div className="sm:col-span-8 flex flex-col">
                 <div className="flex items-center justify-between gap-2 mb-1.5">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-[#FF5E3A]/10 text-[#FF5E3A] border border-[#FF5E3A]/20">
                     <span className="font-jp text-base">{sheet.char}</span> (
@@ -243,17 +235,19 @@ export const KanaStudySheetView: React.FC<KanaStudySheetViewProps> = ({
                       <Volume2 className="w-3 h-3" />
                       Listen
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        audio.playClick();
-                        setAnimKey((k) => k + 1);
-                      }}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FF5E3A]/10 text-[#FF5E3A] hover:bg-[#FF5E3A] hover:text-white transition cursor-pointer"
-                    >
-                      <RotateCcw className="w-3 h-3" />
-                      Replay
-                    </button>
+                    {!animSpec?.hideStrokes && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          audio.playClick();
+                          setAnimKey((k) => k + 1);
+                        }}
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FF5E3A]/10 text-[#FF5E3A] hover:bg-[#FF5E3A] hover:text-white transition cursor-pointer"
+                      >
+                        <RotateCcw className="w-3 h-3" />
+                        Replay
+                      </button>
+                    )}
                   </div>
                 </div>
 
@@ -267,42 +261,55 @@ export const KanaStudySheetView: React.FC<KanaStudySheetViewProps> = ({
                   <svg
                     key={animKey}
                     viewBox="0 0 100 100"
-                    className="w-36 h-36 sm:w-40 sm:h-40"
+                    className="w-full aspect-square sm:w-56 sm:h-56 rounded-xl overflow-hidden"
                   >
                     <style>{`
                       @keyframes kss-draw {
                         to { stroke-dashoffset: 0; }
                       }
                     `}</style>
-                    {/* Dashed quadrant guide */}
-                    <line
-                      x1="50"
-                      y1="2"
-                      x2="50"
-                      y2="98"
-                      stroke={isDark ? '#334155' : '#e2e8f0'}
-                      strokeDasharray="3 3"
-                      strokeWidth="1"
-                    />
-                    <line
-                      x1="2"
-                      y1="50"
-                      x2="98"
-                      y2="50"
-                      stroke={isDark ? '#334155' : '#e2e8f0'}
-                      strokeDasharray="3 3"
-                      strokeWidth="1"
-                    />
+                    {animSpec?.image ? (
+                      <image
+                        href={animSpec.image}
+                        x="0"
+                        y="0"
+                        width="100"
+                        height="100"
+                        preserveAspectRatio="xMidYMid slice"
+                      />
+                    ) : (
+                      <>
+                        {/* Dashed quadrant guide */}
+                        <line
+                          x1="50"
+                          y1="2"
+                          x2="50"
+                          y2="98"
+                          stroke={isDark ? '#334155' : '#e2e8f0'}
+                          strokeDasharray="3 3"
+                          strokeWidth="1"
+                        />
+                        <line
+                          x1="2"
+                          y1="50"
+                          x2="98"
+                          y2="50"
+                          stroke={isDark ? '#334155' : '#e2e8f0'}
+                          strokeDasharray="3 3"
+                          strokeWidth="1"
+                        />
 
-                    {/* Visual memory illustration */}
-                    {animationsMap[sheet.char]?.picture && (
-                      <g opacity={0.78}>
-                        {animationsMap[sheet.char].picture}
-                      </g>
+                        {/* Visual memory illustration */}
+                        {animSpec?.picture && (
+                          <g opacity={0.78}>
+                            {animSpec.picture}
+                          </g>
+                        )}
+                      </>
                     )}
 
                     {/* Faint ghost character */}
-                    {strokes.map((s, idx) => (
+                    {!animSpec?.hideStrokes && strokes.map((s, idx) => (
                       <path
                         key={`ghost-${idx}`}
                         d={s.d}
@@ -316,7 +323,7 @@ export const KanaStudySheetView: React.FC<KanaStudySheetViewProps> = ({
                     ))}
 
                     {/* Animated character strokes */}
-                    {strokes.map((s, idx) => (
+                    {!animSpec?.hideStrokes && strokes.map((s, idx) => (
                       <path
                         key={`stroke-${idx}`}
                         d={s.d}
@@ -359,96 +366,6 @@ export const KanaStudySheetView: React.FC<KanaStudySheetViewProps> = ({
                 </p>
               </div>
             </div>
-
-            {/* Bottom-Left: Example Sentence */}
-            <div
-              className={`rounded-2xl border p-3 flex flex-col sm:flex-row items-center justify-between gap-2.5 ${
-                isDark
-                  ? 'bg-[#0E0E12] border-slate-800'
-                  : 'bg-[#FAF7F5] border-slate-200'
-              }`}
-            >
-              <div className="space-y-1 flex-1">
-                <div className="flex items-center gap-2">
-                  <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#FF5E3A]/10 text-[#FF5E3A] border border-[#FF5E3A]/20">
-                    Example Sentence
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => audio.speak(sheet.exampleSentence.jp, 0.85)}
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#FF5E3A]/10 text-[#FF5E3A] hover:bg-[#FF5E3A] hover:text-white transition cursor-pointer"
-                  >
-                    <Volume2 className="w-3 h-3" />
-                    Listen
-                  </button>
-                </div>
-                <p className="font-jp text-base sm:text-lg font-black">
-                  {sheet.exampleSentence.jp}
-                </p>
-                <p className="text-xs font-mono font-semibold text-[#FF5E3A]">
-                  ({sheet.exampleSentence.romaji})
-                </p>
-                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                  {sheet.exampleSentence.en}
-                </p>
-              </div>
-
-              {/* Studying boy illustration */}
-              <img
-                src="/images/kana/boy-studying.jpg"
-                alt="Student writing in notebook"
-                className={`w-16 h-16 shrink-0 rounded-2xl object-contain bg-white border p-1 shadow-sm ${
-                  isDark ? 'border-slate-700' : 'border-slate-200'
-                }`}
-              />
-            </div>
-          </div>
-
-          {/* RIGHT COLUMN + BOTTOM-RIGHT (5 cols on lg) */}
-          <div className="lg:col-span-5 flex flex-col justify-between gap-2.5">
-            {/* Common Words */}
-            <div
-              className={`rounded-2xl border p-3 flex-1 ${
-                isDark
-                  ? 'bg-[#0E0E12] border-slate-800'
-                  : 'bg-[#FAF7F5] border-slate-200'
-              }`}
-            >
-              <div className="text-center mb-1.5">
-                <span className="inline-block px-4 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#FF5E3A]/10 text-[#FF5E3A] border border-[#FF5E3A]/20">
-                  Common Words
-                </span>
-              </div>
-
-              <div className="divide-y divide-slate-200/70 dark:divide-slate-800">
-                {sheet.commonWords.map((w) => (
-                  <button
-                    key={w.word}
-                    type="button"
-                    onClick={() => audio.speak(w.word, 0.85)}
-                    className="w-full py-1.5 px-2 flex items-center justify-between gap-2 text-left rounded-xl hover:bg-[#FF5E3A]/10 transition cursor-pointer group"
-                  >
-                    <div className="min-w-0 flex-1 flex items-center justify-between gap-2">
-                      <div>
-                        <div className="flex items-center gap-1.5">
-                          <span className="font-jp text-lg sm:text-xl font-black">
-                            {w.word}
-                          </span>
-                          <Volume2 className="w-3.5 h-3.5 text-[#FF5E3A] opacity-0 group-hover:opacity-100 transition" />
-                        </div>
-                        <div className="text-[11px] font-mono font-bold text-[#FF5E3A]">
-                          ({w.romaji})
-                        </div>
-                      </div>
-                      <div className="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 text-right">
-                        {w.meaning}
-                      </div>
-                    </div>
-                  </button>
-                ))}
-              </div>
-            </div>
-          </div>
         </div>
 
         {/* Bottom Next Button */}

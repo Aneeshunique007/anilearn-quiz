@@ -5,6 +5,8 @@ export const KANJI_ANIMATIONS_DAY_02: Record<string, KanjiAnimSpec> = {
   間: {
     label: 'Sun shining through a gate',
     bgGlow: 'rgba(245, 158, 11, 0.16)',
+    image: '/images/kanji/day-02/aida.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -30,18 +32,23 @@ export const KANJI_ANIMATIONS_DAY_02: Record<string, KanjiAnimSpec> = {
     ),
     strokes: [
       { d: 'M18 16 L18 86', len: 74 },
-      { d: 'M18 16 L40 16 L40 40 L18 40', len: 95 },
-      { d: 'M18 28 L40 28', len: 25 },
-      { d: 'M60 16 L82 16 L82 86', len: 96 },
-      { d: 'M60 16 L60 40 L82 40', len: 50 },
-      { d: 'M60 28 L82 28', len: 25 },
-      { d: 'M38 48 L38 78 L62 78 L62 48 L38 48', len: 112 },
-      { d: 'M38 63 L62 63', len: 28 },
+      { d: 'M18 16 L38 16 L38 40 L18 40', len: 90 },
+      { d: 'M18 28 L38 28', len: 22 },
+      { d: 'M62 16 L62 40', len: 28 },
+      { d: 'M62 16 L82 16 L82 86', len: 94 },
+      { d: 'M62 28 L82 28', len: 22 },
+      { d: 'M62 40 L82 40', len: 22 },
+      { d: 'M42 48 L42 78', len: 34 },
+      { d: 'M42 48 L58 48 L58 78', len: 50 },
+      { d: 'M42 63 L58 63', len: 20 },
+      { d: 'M42 78 L58 78', len: 20 },
     ],
   },
   時: {
     label: 'Sun beside a temple = time',
     bgGlow: 'rgba(245, 158, 11, 0.15)',
+    image: '/images/kanji/day-02/toki.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -79,6 +86,8 @@ export const KANJI_ANIMATIONS_DAY_02: Record<string, KanjiAnimSpec> = {
   気: {
     label: 'Rising steam & energy',
     bgGlow: 'rgba(16, 185, 129, 0.15)',
+    image: '/images/kanji/day-02/kii.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -111,6 +120,8 @@ export const KANJI_ANIMATIONS_DAY_02: Record<string, KanjiAnimSpec> = {
   十: {
     label: 'Two crossed bamboo stalks',
     bgGlow: 'rgba(255, 94, 58, 0.14)',
+    image: '/images/kanji/day-02/juu.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -137,6 +148,8 @@ export const KANJI_ANIMATIONS_DAY_02: Record<string, KanjiAnimSpec> = {
   女: {
     label: 'Graceful ballerina dancing',
     bgGlow: 'rgba(236, 72, 153, 0.14)',
+    image: '/images/kanji/day-02/onna.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -175,6 +188,8 @@ export const KANJI_ANIMATIONS_DAY_02: Record<string, KanjiAnimSpec> = {
   三: {
     label: 'Three bamboo stalks stacked',
     bgGlow: 'rgba(255, 94, 58, 0.14)',
+    image: '/images/kanji/day-02/san.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -200,6 +215,8 @@ export const KANJI_ANIMATIONS_DAY_02: Record<string, KanjiAnimSpec> = {
   前: {
     label: 'Chop veggies BEFORE cooking',
     bgGlow: 'rgba(245, 158, 11, 0.15)',
+    image: '/images/kanji/day-02/mae.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -235,6 +252,8 @@ export const KANJI_ANIMATIONS_DAY_02: Record<string, KanjiAnimSpec> = {
   入: {
     label: 'Enter through a tent opening',
     bgGlow: 'rgba(16, 185, 129, 0.15)',
+    image: '/images/kanji/day-02/hairu.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -257,6 +276,8 @@ export const KANJI_ANIMATIONS_DAY_02: Record<string, KanjiAnimSpec> = {
   小: {
     label: 'Two small drops beside a hook',
     bgGlow: 'rgba(59, 130, 246, 0.14)',
+    image: '/images/kanji/day-02/chisai.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -284,6 +305,8 @@ export const KANJI_ANIMATIONS_DAY_02: Record<string, KanjiAnimSpec> = {
   後: {
     label: 'Walking BEHIND in line',
     bgGlow: 'rgba(99, 102, 241, 0.14)',
+    image: '/images/kanji/day-02/ato.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -317,6 +340,8 @@ export const KANJI_ANIMATIONS_DAY_02: Record<string, KanjiAnimSpec> = {
   長: {
     label: 'Brushing long flowing hair',
     bgGlow: 'rgba(236, 72, 153, 0.14)',
+    image: '/images/kanji/day-02/nagai.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -346,6 +371,8 @@ export const KANJI_ANIMATIONS_DAY_02: Record<string, KanjiAnimSpec> = {
   下: {
     label: 'Pointing below the ground line',
     bgGlow: 'rgba(255, 94, 58, 0.14)',
+    image: '/images/kanji/day-02/shita.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -367,6 +394,8 @@ export const KANJI_ANIMATIONS_DAY_02: Record<string, KanjiAnimSpec> = {
   学: {
     label: 'Child learning under a school roof',
     bgGlow: 'rgba(59, 130, 246, 0.15)',
+    image: '/images/kanji/day-02/gaku.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -400,6 +429,8 @@ export const KANJI_ANIMATIONS_DAY_02: Record<string, KanjiAnimSpec> = {
   月: {
     label: 'Crescent moon in the night sky',
     bgGlow: 'rgba(99, 102, 241, 0.16)',
+    image: '/images/kanji/day-02/tsuki.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -425,6 +456,8 @@ export const KANJI_ANIMATIONS_DAY_02: Record<string, KanjiAnimSpec> = {
   何: {
     label: 'Person asking "What?"',
     bgGlow: 'rgba(255, 94, 58, 0.14)',
+    image: '/images/kanji/day-02/nani.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -445,13 +478,17 @@ export const KANJI_ANIMATIONS_DAY_02: Record<string, KanjiAnimSpec> = {
       { d: 'M34 16 C28 32, 20 44, 12 52', len: 46 },
       { d: 'M24 38 L24 86', len: 52 },
       { d: 'M40 24 L86 24', len: 50 },
-      { d: 'M44 42 L44 64 L62 64 L62 42 L44 42', len: 85 },
+      { d: 'M44 42 L44 64', len: 26 },
+      { d: 'M44 42 L62 42 L62 64', len: 44 },
+      { d: 'M44 64 L62 64', len: 22 },
       { d: 'M76 24 L76 84 L66 78', len: 74 },
     ],
   },
   来: {
     label: 'Friend waving "Come here!"',
     bgGlow: 'rgba(16, 185, 129, 0.15)',
+    image: '/images/kanji/day-02/kuru.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>

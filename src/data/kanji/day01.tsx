@@ -4,6 +4,8 @@ export const KANJI_ANIMATIONS_DAY_01: Record<string, KanjiAnimSpec> = {
   人: {
     label: 'Person striding forward',
     bgGlow: 'rgba(255, 94, 58, 0.14)',
+    image: '/images/kanji/day-01/hito.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -46,6 +48,7 @@ export const KANJI_ANIMATIONS_DAY_01: Record<string, KanjiAnimSpec> = {
   一: {
     label: 'Single bamboo stalk lying flat',
     bgGlow: 'rgba(255, 94, 58, 0.14)',
+    image: '/images/kanji/day-01/ichi.png',
     picture: (
       <g>
         <defs>
@@ -68,6 +71,8 @@ export const KANJI_ANIMATIONS_DAY_01: Record<string, KanjiAnimSpec> = {
   日: {
     label: 'Glowing sun in a wooden window',
     bgGlow: 'rgba(245, 158, 11, 0.16)',
+    image: '/images/kanji/day-01/hi.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -96,6 +101,8 @@ export const KANJI_ANIMATIONS_DAY_01: Record<string, KanjiAnimSpec> = {
   大: {
     label: 'Big person stretching arms wide',
     bgGlow: 'rgba(255, 94, 58, 0.14)',
+    image: '/images/kanji/day-01/ooki.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -132,6 +139,8 @@ export const KANJI_ANIMATIONS_DAY_01: Record<string, KanjiAnimSpec> = {
   年: {
     label: 'Golden harvest rice stalk',
     bgGlow: 'rgba(16, 185, 129, 0.14)',
+    image: '/images/kanji/day-01/toshi.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -170,6 +179,8 @@ export const KANJI_ANIMATIONS_DAY_01: Record<string, KanjiAnimSpec> = {
   出: {
     label: 'Sprouting out over twin peaks',
     bgGlow: 'rgba(59, 130, 246, 0.14)',
+    image: '/images/kanji/day-01/deru.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -203,6 +214,8 @@ export const KANJI_ANIMATIONS_DAY_01: Record<string, KanjiAnimSpec> = {
   本: {
     label: 'Lush tree marked at the root',
     bgGlow: 'rgba(16, 185, 129, 0.14)',
+    image: '/images/kanji/day-01/hon.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -234,6 +247,8 @@ export const KANJI_ANIMATIONS_DAY_01: Record<string, KanjiAnimSpec> = {
   中: {
     label: 'Arrow hitting dead center',
     bgGlow: 'rgba(59, 130, 246, 0.14)',
+    image: '/images/kanji/day-01/naka.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -264,6 +279,8 @@ export const KANJI_ANIMATIONS_DAY_01: Record<string, KanjiAnimSpec> = {
   子: {
     label: 'Happy child reaching out',
     bgGlow: 'rgba(255, 94, 58, 0.14)',
+    image: '/images/kanji/day-01/ko.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -299,6 +316,8 @@ export const KANJI_ANIMATIONS_DAY_01: Record<string, KanjiAnimSpec> = {
   見: {
     label: 'Giant eye on walking legs',
     bgGlow: 'rgba(59, 130, 246, 0.15)',
+    image: '/images/kanji/day-01/miru.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -330,6 +349,8 @@ export const KANJI_ANIMATIONS_DAY_01: Record<string, KanjiAnimSpec> = {
   国: {
     label: 'Emerald jewel guarded inside borders',
     bgGlow: 'rgba(245, 158, 11, 0.14)',
+    image: '/images/kanji/day-01/kuni.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -360,6 +381,8 @@ export const KANJI_ANIMATIONS_DAY_01: Record<string, KanjiAnimSpec> = {
   上: {
     label: 'Flagpole rising above the hill',
     bgGlow: 'rgba(255, 94, 58, 0.14)',
+    image: '/images/kanji/day-01/ue.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -383,6 +406,8 @@ export const KANJI_ANIMATIONS_DAY_01: Record<string, KanjiAnimSpec> = {
   分: {
     label: 'Slicing a pizza/cake into equal parts',
     bgGlow: 'rgba(59, 130, 246, 0.14)',
+    image: '/images/kanji/day-01/bun.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -402,7 +427,7 @@ export const KANJI_ANIMATIONS_DAY_01: Record<string, KanjiAnimSpec> = {
     ),
     strokes: [
       { d: 'M38 18 C32 30, 24 40, 14 48', len: 45 },
-      { d: 'M58 18 C66 30, 74 40, 86 48', len: 45 },
+      { d: 'M62 18 C68 30, 76 40, 86 48', len: 45 },
       { d: 'M28 52 L72 52 C70 70, 66 82, 58 84 L50 78', len: 90 },
       { d: 'M46 52 C42 66, 32 78, 20 84', len: 45 },
     ],
@@ -410,6 +435,8 @@ export const KANJI_ANIMATIONS_DAY_01: Record<string, KanjiAnimSpec> = {
   生: {
     label: 'Fresh sprout growing from soil',
     bgGlow: 'rgba(16, 185, 129, 0.16)',
+    image: '/images/kanji/day-01/ikiru.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -438,6 +465,8 @@ export const KANJI_ANIMATIONS_DAY_01: Record<string, KanjiAnimSpec> = {
   行: {
     label: 'Crosswalk & footprints going across',
     bgGlow: 'rgba(59, 130, 246, 0.14)',
+    image: '/images/kanji/day-01/iku.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -467,6 +496,8 @@ export const KANJI_ANIMATIONS_DAY_01: Record<string, KanjiAnimSpec> = {
   二: {
     label: 'Two bamboo stalks stacked',
     bgGlow: 'rgba(255, 94, 58, 0.14)',
+    image: '/images/kanji/day-01/ni.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>

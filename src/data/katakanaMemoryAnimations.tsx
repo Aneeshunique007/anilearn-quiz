@@ -53,6 +53,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ア': {
     label: 'Sharp Woodcutter Axe (a)',
     bgGlow: '#fef2f2',
+    image: '/images/katakana/a.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Wooden handle */}
@@ -69,6 +71,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'イ': {
     label: 'Artist Wooden Easel (i)',
     bgGlow: '#ecfeff',
+    image: '/images/katakana/i.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Canvas */}
@@ -86,6 +90,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ウ': {
     label: 'Pushing a Heavy Box: "Uh!" (u)',
     bgGlow: '#fef3c7',
+    image: '/images/katakana/u.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Box */}
@@ -103,6 +109,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'エ': {
     label: 'Elevator Doors Closed (e)',
     bgGlow: '#f1f5f9',
+    image: '/images/katakana/e.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Elevator frame */}
@@ -123,6 +131,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'オ': {
     label: 'Opera Singer Singing "Oh!" (o)',
     bgGlow: '#fdf2f8',
+    image: '/images/katakana/o.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Singer head & open mouth */}
@@ -143,6 +153,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'カ': {
     label: 'Sharp Pocket Knife (ka)',
     bgGlow: '#eff6ff',
+    image: '/images/katakana/ka.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <path d="M44 16 L56 16 L56 64 C56 76, 44 82, 34 78 Z" fill="#cbd5e1" stroke="#475569" strokeWidth="3" />
@@ -157,6 +169,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'キ': {
     label: 'Golden Key Teeth (ki)',
     bgGlow: '#fef9c3',
+    image: '/images/katakana/ki.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <circle cx="56" cy="74" r="12" fill="#fde047" stroke="#ca8a04" strokeWidth="3.5" />
@@ -174,6 +188,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ク': {
     label: 'Bitten Round Cookie (ku)',
     bgGlow: '#fef3c7',
+    image: '/images/katakana/ku.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Cookie */}
@@ -194,6 +210,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ケ': {
     label: 'Leaning Letter "K" (ke)',
     bgGlow: '#f0fdf4',
+    image: '/images/katakana/ke.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <circle cx="50" cy="52" r="34" fill="#dcfce7" stroke="#22c55e" strokeWidth="3" />
@@ -209,6 +227,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'コ': {
     label: 'Sharp Square Corner (ko)',
     bgGlow: '#eff6ff',
+    image: '/images/katakana/ko.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Corner frame */}

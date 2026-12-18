@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   ChevronDown,
   ChevronRight,
@@ -42,6 +43,7 @@ export interface KanjiPoolItem {
 interface KanjiStudySheetViewProps {
   items: KanjiPoolItem[];
   theme: 'dark' | 'light';
+  selectorSlot?: HTMLDivElement | null;
 }
 
 /**
@@ -51,6 +53,7 @@ interface KanjiStudySheetViewProps {
 export const KanjiStudySheetView: React.FC<KanjiStudySheetViewProps> = ({
   items,
   theme,
+  selectorSlot,
 }) => {
   const [selectedChar, setSelectedChar] = useState<string>(
     items[0]?.char || '一'
@@ -123,86 +126,104 @@ export const KanjiStudySheetView: React.FC<KanjiStudySheetViewProps> = ({
     setDropdownOpen(false);
   };
 
-  return (
-    <div className="space-y-1.5 sm:space-y-2.5">
-      {/* Pro Custom Dropdown Selector Bar */}
-      <div
-        className={`rounded-2xl border px-3 py-1.5 flex items-center justify-between gap-2 ${isDark
-          ? 'bg-[#17171C] border-slate-800'
-          : 'bg-white border-slate-200 shadow-sm'
-          }`}
-      >
-        <div className="relative flex items-center gap-2.5" ref={dropdownRef}>
-          <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-            Kanji
-          </span>
-          <button
-            type="button"
-            onClick={() => {
-              audio.playClick();
-              setDropdownOpen((o) => !o);
-            }}
-            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border text-sm font-bold transition cursor-pointer ${dropdownOpen
-              ? 'border-[#FF5E3A] ring-2 ring-[#FF5E3A]/20'
+  const selectorControls = (
+    <>
+      <div className="relative flex items-center gap-1.5" ref={dropdownRef}>
+        <button
+          type="button"
+          onClick={() => {
+            audio.playClick();
+            setDropdownOpen((o) => !o);
+          }}
+          className={`inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full border text-[11px] sm:text-xs font-bold whitespace-nowrap transition cursor-pointer ${
+            dropdownOpen
+              ? 'bg-[#FF5E3A] text-white border-[#FF5E3A]'
               : isDark
-                ? 'bg-[#0E0E12] border-slate-700 text-white hover:border-[#FF5E3A]/60'
-                : 'bg-[#FAF7F5] border-slate-200 text-[#1A1A1F] hover:border-[#FF5E3A]/60'
-              }`}
+              ? 'bg-[#0E0E12] border-slate-700 text-white hover:border-[#FF5E3A]/60'
+              : 'bg-[#FAF7F5] border-slate-200 text-[#1A1A1F] hover:border-[#FF5E3A]/60'
+          }`}
+        >
+          <span className={`hidden sm:inline ${dropdownOpen ? 'text-white/80' : 'text-slate-400'}`}>
+            Kanji:
+          </span>
+          <span
+            className={`font-jp text-xs sm:text-sm font-black ${
+              dropdownOpen ? 'text-white' : 'text-[#FF5E3A]'
+            }`}
           >
-            <span className="font-jp text-base font-black text-[#FF5E3A]">
-              {current.char}
-            </span>
-            <span className="text-xs opacity-80 truncate max-w-[140px]">
-              ({current.meaning})
-            </span>
-            <ChevronDown
-              className={`w-4 h-4 text-slate-400 transition-transform ${dropdownOpen ? 'rotate-180 text-[#FF5E3A]' : ''
-                }`}
-            />
-          </button>
+            {current.char}
+          </span>
+          <span className="hidden sm:inline text-[11px] opacity-80 truncate max-w-[100px]">
+            ({current.meaning.split(/[\/,;]/)[0].trim()})
+          </span>
+          <ChevronDown
+            className={`w-3.5 h-3.5 shrink-0 transition-transform ${
+              dropdownOpen ? 'rotate-180' : ''
+            }`}
+          />
+        </button>
 
-          {/* Compact Themed Grid Popover */}
-          {dropdownOpen && (
-            <div
-              className={`absolute left-0 top-full mt-2 z-40 w-[290px] sm:w-[360px] rounded-2xl border p-2.5 shadow-2xl ${isDark
+        {/* Compact Themed Grid Popover */}
+        {dropdownOpen && (
+          <div
+            className={`absolute right-0 sm:left-0 sm:right-auto top-full mt-2 z-40 w-[280px] sm:w-[360px] rounded-2xl border p-2.5 shadow-2xl ${
+              isDark
                 ? 'bg-[#17171C] border-slate-700 shadow-black/60'
                 : 'bg-white border-slate-200 shadow-slate-900/15'
-                }`}
-            >
-              <div className="grid grid-cols-5 sm:grid-cols-6 gap-1.5 max-h-64 overflow-y-auto pr-0.5">
-                {items.map((item) => {
-                  const isSelected = current.char === item.char;
-                  return (
-                    <button
-                      key={item.char}
-                      type="button"
-                      onClick={() => handleSelectChar(item.char)}
-                      title={`${item.char} — ${item.meaning}`}
-                      className={`py-1.5 px-1 rounded-xl flex flex-col items-center justify-center border text-xs transition cursor-pointer ${isSelected
+            }`}
+          >
+            <div className="grid grid-cols-5 sm:grid-cols-6 gap-1.5 max-h-64 overflow-y-auto pr-0.5">
+              {items.map((item) => {
+                const isSelected = current.char === item.char;
+                return (
+                  <button
+                    key={item.char}
+                    type="button"
+                    onClick={() => handleSelectChar(item.char)}
+                    title={`${item.char} — ${item.meaning}`}
+                    className={`py-1.5 px-1 rounded-xl flex flex-col items-center justify-center border text-xs transition cursor-pointer ${
+                      isSelected
                         ? 'bg-[#FF5E3A] text-white border-[#FF5E3A] shadow-sm shadow-orange-500/30'
                         : isDark
-                          ? 'bg-[#0E0E12] border-slate-800 text-white hover:border-[#FF5E3A] hover:text-[#FF5E3A]'
-                          : 'bg-[#FAF7F5] border-slate-200 text-[#1A1A1F] hover:border-[#FF5E3A] hover:text-[#FF5E3A]'
-                        }`}
-                    >
-                      <span className="font-jp font-bold text-base leading-none">
-                        {item.char}
-                      </span>
-                      <span className="text-[8px] leading-none mt-0.5 opacity-75 truncate w-full text-center">
-                        {item.meaning.split(/[\/,;]/)[0].trim()}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+                        ? 'bg-[#0E0E12] border-slate-800 text-white hover:border-[#FF5E3A] hover:text-[#FF5E3A]'
+                        : 'bg-[#FAF7F5] border-slate-200 text-[#1A1A1F] hover:border-[#FF5E3A] hover:text-[#FF5E3A]'
+                    }`}
+                  >
+                    <span className="font-jp font-bold text-base leading-none">
+                      {item.char}
+                    </span>
+                    <span className="text-[8px] leading-none mt-0.5 opacity-75 truncate w-full text-center">
+                      {item.meaning.split(/[\/,;]/)[0].trim()}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
-          )}
-        </div>
-
-        <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-[#FF5E3A]/10 text-[#FF5E3A] border border-[#FF5E3A]/20">
-          {currentIdx + 1} / {items.length}
-        </span>
+          </div>
+        )}
       </div>
+
+      <span className="text-[11px] font-mono font-bold px-2.5 py-1 rounded-full bg-[#FF5E3A]/10 text-[#FF5E3A] border border-[#FF5E3A]/20 shrink-0">
+        {currentIdx + 1} / {items.length}
+      </span>
+    </>
+  );
+
+  return (
+    <div className="space-y-1.5 sm:space-y-2.5">
+      {selectorSlot ? (
+        createPortal(selectorControls, selectorSlot)
+      ) : (
+        <div
+          className={`rounded-2xl border px-3 py-1.5 flex items-center justify-between gap-2 ${
+            isDark
+              ? 'bg-[#17171C] border-slate-800'
+              : 'bg-white border-slate-200 shadow-sm'
+          }`}
+        >
+          {selectorControls}
+        </div>
+      )}
 
       {/* Main Study Sheet Card */}
       <div

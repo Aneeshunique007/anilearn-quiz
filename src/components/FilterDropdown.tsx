@@ -52,7 +52,7 @@ export function FilterDropdown<T extends string | number>({
           audio.playClick();
           setOpen((o) => !o);
         }}
-        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition cursor-pointer ${
+        className={`inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap transition cursor-pointer ${
           open
             ? 'bg-[#FF5E3A] text-white border-[#FF5E3A]'
             : isDark
@@ -62,13 +62,13 @@ export function FilterDropdown<T extends string | number>({
       >
         {icon}
         {prefixLabel && (
-          <span className={open ? 'text-white/80' : 'text-slate-400'}>
+          <span className={`hidden sm:inline ${open ? 'text-white/80' : 'text-slate-400'}`}>
             {prefixLabel}:
           </span>
         )}
         <span>{current?.label}</span>
         <ChevronDown
-          className={`w-3.5 h-3.5 transition-transform ${
+          className={`w-3.5 h-3.5 shrink-0 transition-transform ${
             open ? 'rotate-180' : ''
           }`}
         />

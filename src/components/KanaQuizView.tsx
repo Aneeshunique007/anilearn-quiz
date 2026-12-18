@@ -85,6 +85,7 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
 
   const [detailModalOpen, setDetailModalOpen] = useState<boolean>(false);
   const [activeKanaDetail, setActiveKanaDetail] = useState<KanaDetailsData | null>(null);
+  const [studyHeaderSlot, setStudyHeaderSlot] = useState<HTMLDivElement | null>(null);
 
   const scriptTitle = script === 'hiragana' ? 'Hiragana' : 'Katakana';
 
@@ -409,7 +410,7 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
 
         {/* Filter Rows */}
         <div
-          className="mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2"
+          className="mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-1.5"
         >
           <FilterDropdown<CategoryFilter>
             value={category}
@@ -444,6 +445,12 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
               },
             ]}
           />
+          {category === 'study-cards' && (
+            <div
+              ref={setStudyHeaderSlot}
+              className="flex items-center gap-1.5"
+            />
+          )}
         </div>
       </div>
 
@@ -453,6 +460,7 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
           script={script}
           basicItems={categorizedPool.basic}
           theme={theme}
+          selectorSlot={studyHeaderSlot}
         />
       ) : category === 'all-letters' ? (
         <KanaAllLettersGrid

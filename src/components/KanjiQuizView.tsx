@@ -97,6 +97,7 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
   const [showVisualCards, setShowVisualCards] = useState<boolean>(false);
   const [dayDropdownOpen, setDayDropdownOpen] = useState<boolean>(false);
   const dayDropdownRef = useRef<HTMLDivElement | null>(null);
+  const [studyHeaderSlot, setStudyHeaderSlot] = useState<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const onClickOutside = (e: MouseEvent) => {
@@ -470,10 +471,10 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
         </div>
 
         <div
-          className="mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2"
+          className="mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-1.5"
         >
           {/* JLPT Level, View Mode & Workbook Day Dropdowns */}
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1.5 min-w-0">
             <FilterDropdown<'visual' | 'chart' | LevelFilter>
               value={
                 showVisualCards
@@ -531,7 +532,7 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
                   audio.playClick();
                   setDayDropdownOpen((o) => !o);
                 }}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border transition cursor-pointer ${
+                className={`inline-flex items-center gap-1 px-2.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-semibold border whitespace-nowrap transition cursor-pointer ${
                   selectedDay !== 'ALL' || dayDropdownOpen
                     ? 'bg-[#FF5E3A] text-white border-[#FF5E3A]'
                     : pillInactive
@@ -539,7 +540,7 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
               >
                 <span>
                   {selectedDay === 'ALL'
-                    ? 'All Days (Workbook)'
+                    ? 'All Days'
                     : `Day ${selectedDay}`}
                 </span>
                 <ChevronDown
@@ -608,12 +609,22 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
               )}
             </div>
           </div>
+          {showVisualCards && (
+            <div
+              ref={setStudyHeaderSlot}
+              className="flex items-center gap-1.5"
+            />
+          )}
         </div>
       </div>
 
       {/* Visual Cards, Kanji Chart Grid, OR Quiz Card */}
       {showVisualCards ? (
-        <KanjiStudySheetView items={sourcePool} theme={theme} />
+        <KanjiStudySheetView
+          items={sourcePool}
+          theme={theme}
+          selectorSlot={studyHeaderSlot}
+        />
       ) : showChart ? (
         <KanjiChartGrid
           items={sourcePool}

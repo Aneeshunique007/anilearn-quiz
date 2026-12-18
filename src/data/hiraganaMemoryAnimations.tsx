@@ -53,6 +53,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'あ': {
     label: 'Red Apple With Stem & Leaf (a)',
     bgGlow: '#fef2f2',
+    image: '/images/hiragana/a.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Apple body */}
@@ -74,6 +76,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'い': {
     label: 'Two Cute Eels Swimming in Water (i)',
     bgGlow: '#ecfeff',
+    image: '/images/hiragana/i.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <ellipse cx="50" cy="54" rx="38" ry="30" fill="#bae6fd" fillOpacity="0.4" />
@@ -95,6 +99,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'う': {
     label: 'Big Ear Listening to Sound Waves (u)',
     bgGlow: '#fef3c7',
+    image: '/images/hiragana/u.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Outer ear */}
@@ -114,6 +120,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'え': {
     label: 'Energetic Bird Flapping & Running (e)',
     bgGlow: '#fdf2f8',
+    image: '/images/hiragana/e.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Bird body */}
@@ -136,6 +144,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'お': {
     label: 'Golfer Hitting a Golf Ball Into the Hole: "Oh!" (o)',
     bgGlow: '#ecfdf5',
+    image: '/images/hiragana/o.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Green hill */}
@@ -157,6 +167,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'か': {
     label: 'Sharp Kitchen Knife Cutting (ka)',
     bgGlow: '#eff6ff',
+    image: '/images/hiragana/ka.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Knife blade */}
@@ -176,6 +188,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'き': {
     label: 'Golden House Key (ki)',
     bgGlow: '#fef9c3',
+    image: '/images/hiragana/ki.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Key bow (bottom loop) */}
@@ -198,6 +212,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'く': {
     label: 'Cuckoo Bird Beak Open Wide (ku)',
     bgGlow: '#f0fdf4',
+    image: '/images/hiragana/ku.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Bird head */}
@@ -217,6 +233,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'け': {
     label: 'Wooden Keg Barrel With Tap (ke)',
     bgGlow: '#fef3c7',
+    image: '/images/hiragana/ke.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Barrel body */}
@@ -237,6 +255,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'こ': {
     label: 'Two Shiny Gold Coins Stacked (ko)',
     bgGlow: '#fef9c3',
+    image: '/images/hiragana/ko.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Top coin */}
@@ -255,6 +275,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'さ': {
     label: 'Happy Smiling Face (sa)',
     bgGlow: '#fdf2f8',
+    image: '/images/hiragana/sa.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Face circle */}
@@ -277,6 +299,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'し': {
     label: 'Fishing Hook Catching a Little Fish (shi)',
     bgGlow: '#ecfeff',
+    image: '/images/hiragana/shi.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Fishing line & hook */}
@@ -295,6 +319,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'す': {
     label: 'Playground Swing Looping Around (su)',
     bgGlow: '#f0fdf4',
+    image: '/images/hiragana/su.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Top bar */}
@@ -315,6 +341,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'せ': {
     label: 'Open Mouth Saying "Se!" With Teeth (se)',
     bgGlow: '#eff6ff',
+    image: '/images/hiragana/se.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Mouth */}
@@ -336,6 +364,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'そ': {
     label: 'Needle & Thread Sewing Zig-Zag (so)',
     bgGlow: '#f3e8ff',
+    image: '/images/hiragana/so.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Cloth patch */}
@@ -353,6 +383,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'た': {
     label: 'Tall Palm Tree Next to Sunset = "ta" (ta)',
     bgGlow: '#fef3c7',
+    image: '/images/hiragana/ta.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Palm trunk */}
@@ -374,6 +406,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ち': {
     label: 'Cheerleader Doing a Kick Like "5" (chi)',
     bgGlow: '#fdf2f8',
+    image: '/images/hiragana/chi.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Head */}
@@ -393,6 +427,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'つ': {
     label: 'Big Blue Tsunami Ocean Wave (tsu)',
     bgGlow: '#ecfeff',
+    image: '/images/hiragana/tsu.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <path d="M14 58 C30 22, 84 22, 84 56 C84 78, 56 86, 30 82 C54 78, 66 66, 56 54 C46 44, 28 52, 14 58 Z" fill="#38bdf8" stroke="#0284c7" strokeWidth="3" />
@@ -407,6 +443,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'て': {
     label: 'Wagging Dog Tail (te)',
     bgGlow: '#fef9c3',
+    image: '/images/hiragana/te.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Dog back */}
@@ -422,6 +460,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'と': {
     label: 'Big Toe With a Little Thorn (to)',
     bgGlow: '#fff7ed',
+    image: '/images/hiragana/to.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Foot / big toe */}
@@ -440,6 +480,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'な': {
     label: 'Cross and Tied Rope Knot (na)',
     bgGlow: '#f0fdf4',
+    image: '/images/hiragana/na.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Wooden cross */}
@@ -460,6 +502,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'に': {
     label: 'Bent Leg & Knee Cap (ni)',
     bgGlow: '#eff6ff',
+    image: '/images/hiragana/ni.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Bent leg */}
@@ -479,6 +523,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ぬ': {
     label: 'Bowl of Swirly Noodles & Chopsticks (nu)',
     bgGlow: '#fef3c7',
+    image: '/images/hiragana/nu.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Bowl */}
@@ -499,6 +545,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ね': {
     label: 'Sleeping Cat (Neko) Curled Up (ne)',
     bgGlow: '#fdf2f8',
+    image: '/images/hiragana/ne.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Cat body */}
@@ -521,6 +569,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'の': {
     label: 'Round "No!" Sign Board (no)',
     bgGlow: '#fef2f2',
+    image: '/images/hiragana/no.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <circle cx="50" cy="52" r="32" fill="#fee2e2" stroke="#dc2626" strokeWidth="7" />
@@ -534,6 +584,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'は': {
     label: 'Happy Laughing Face: "Ha Ha!" (ha)',
     bgGlow: '#fef9c3',
+    image: '/images/hiragana/ha.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <circle cx="50" cy="50" r="34" fill="#fef08a" stroke="#eab308" strokeWidth="3" />
@@ -553,6 +605,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ひ': {
     label: 'Big "Hee-Hee" Smile With Cheeks (hi)',
     bgGlow: '#fdf2f8',
+    image: '/images/hiragana/hi.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Rosy cheeks */}
@@ -569,6 +623,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ふ': {
     label: 'Snowy Mount Fuji Volcano (fu)',
     bgGlow: '#e0f2fe',
+    image: '/images/hiragana/fu.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Mountain */}
@@ -589,6 +645,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'へ': {
     label: 'Green Mountain Hill Peak (he)',
     bgGlow: '#ecfdf5',
+    image: '/images/hiragana/he.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <polygon points="10,76 38,32 90,76" fill="#4ade80" stroke="#16a34a" strokeWidth="3.5" strokeLinejoin="round" />
@@ -602,6 +660,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ほ': {
     label: 'Santa Claus Laughing "Ho Ho!" With Hat (ho)',
     bgGlow: '#fef2f2',
+    image: '/images/hiragana/ho.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Santa red hat */}
@@ -623,6 +683,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ま': {
     label: 'Mama Smiling With Glasses & Mouth (ma)',
     bgGlow: '#fdf2f8',
+    image: '/images/hiragana/ma.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <circle cx="50" cy="50" r="34" fill="#fce7f3" stroke="#ec4899" strokeWidth="3" />
@@ -643,6 +705,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'み': {
     label: 'Birthday Cake With "21" Candles = Me! (mi)',
     bgGlow: '#eff6ff',
+    image: '/images/hiragana/mi.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Cake */}
@@ -660,6 +724,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'む': {
     label: 'Cute Cow Head Saying "Moo!" (mu)',
     bgGlow: '#fef3c7',
+    image: '/images/hiragana/mu.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Cow horns */}
@@ -687,6 +753,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'め': {
     label: 'Big Bright Eye (me = eye)',
     bgGlow: '#f3e8ff',
+    image: '/images/hiragana/me.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Eye outline */}
@@ -705,6 +773,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'も': {
     label: 'Fishing Hook With More Worms on It (mo)',
     bgGlow: '#ecfeff',
+    image: '/images/hiragana/mo.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Hook */}
@@ -723,6 +793,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'や': {
     label: 'Furry Yak With Big Curved Horns (ya)',
     bgGlow: '#fef3c7',
+    image: '/images/hiragana/ya.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Horns */}
@@ -744,6 +816,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ゆ': {
     label: 'Cute Tropical Fish Swimming (yu)',
     bgGlow: '#ecfeff',
+    image: '/images/hiragana/yu.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Fish body */}
@@ -765,6 +839,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'よ': {
     label: 'Colorful Yo-Yo Toy on a String (yo)',
     bgGlow: '#fdf2f8',
+    image: '/images/hiragana/yo.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Finger loop & string */}
@@ -783,6 +859,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ら': {
     label: 'Cute White Rabbit Sitting (ra)',
     bgGlow: '#fdf2f8',
+    image: '/images/hiragana/ra.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Rabbit ears */}
@@ -803,6 +881,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'り': {
     label: 'Two Tall Green River Reeds (ri)',
     bgGlow: '#ecfdf5',
+    image: '/images/hiragana/ri.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Blue river */}
@@ -822,6 +902,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'る': {
     label: 'Sparkling Red Ruby Ring (ru)',
     bgGlow: '#fef2f2',
+    image: '/images/hiragana/ru.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Gold ring */}
@@ -837,6 +919,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'れ': {
     label: 'Person Sitting Down to Rest on a Chair (re)',
     bgGlow: '#eff6ff',
+    image: '/images/hiragana/re.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Chair */}
@@ -854,6 +938,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ろ': {
     label: 'Winding Asphalt Road Without a Loop (ro)',
     bgGlow: '#f1f5f9',
+    image: '/images/hiragana/ro.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <path d="M28 22 L64 18 L26 60 C48 44, 76 48, 76 68 C76 82, 54 86, 36 84" stroke="#475569" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round" fill="none" />
@@ -867,6 +953,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'わ': {
     label: 'White Swan Swimming on Water (wa)',
     bgGlow: '#ecfeff',
+    image: '/images/hiragana/wa.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Water */}
@@ -887,6 +975,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'を': {
     label: 'Person Balancing on a Ball: "Whoa!" (wo)',
     bgGlow: '#fef9c3',
+    image: '/images/hiragana/wo.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Balance ball */}
@@ -906,6 +996,8 @@ export const HIRAGANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ん': {
     label: 'Big Bold Letter "n" (n)',
     bgGlow: '#f0fdf4',
+    image: '/images/hiragana/n.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <circle cx="50" cy="52" r="34" fill="#dcfce7" stroke="#22c55e" strokeWidth="3" />

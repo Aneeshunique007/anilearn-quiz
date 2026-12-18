@@ -22,6 +22,7 @@ import { profileStore } from '../utils/profileStore';
 import { speechRecognizer, compareJapaneseSpeech } from '../utils/speechRecognition';
 import { TypeAnswerBox } from './TypeAnswerBox';
 import { CardRepeatActions } from './CardRepeatActions';
+import { FilterDropdown } from './FilterDropdown';
 
 interface NikkiQuizViewProps {
   theme: 'dark' | 'light';
@@ -495,28 +496,19 @@ export const NikkiQuizView: React.FC<NikkiQuizViewProps> = ({
         </div>
 
         {/* Always-visible Day Selector */}
-        <div className="mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
-          {/* Day Filter (Always visible) */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            {NIKKI_DAYS.map((d) => (
-              <button
-                key={d.day}
-                type="button"
-                onClick={() => {
-                  audio.playClick();
-                  setDayFilter(d.day as DayFilter);
-                }}
-                className={`px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border transition cursor-pointer ${
-                  dayFilter === d.day
-                    ? 'bg-[#FF5E3A] text-white border-[#FF5E3A]'
-                    : pillInactive
-                }`}
-                title={d.title}
-              >
-                Day {d.day} ({d.classNumber})
-              </button>
-            ))}
-          </div>
+        <div className="mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2">
+          <FilterDropdown<DayFilter>
+            value={dayFilter}
+            onChange={setDayFilter}
+            theme={theme}
+            ariaLabel="Nikki Day Filter"
+            prefixLabel="Day"
+            options={NIKKI_DAYS.map((d) => ({
+              value: d.day as DayFilter,
+              label: `Day ${d.day} (${d.classNumber})`,
+              sublabel: d.title,
+            }))}
+          />
         </div>
 
       </div>

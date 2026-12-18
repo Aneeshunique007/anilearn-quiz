@@ -100,10 +100,10 @@ export const KanaStudySheetView: React.FC<KanaStudySheetViewProps> = ({
   };
 
   return (
-    <div className="space-y-2.5">
+    <div className="space-y-1.5 sm:space-y-2.5">
       {/* Pro Custom Dropdown Selector Bar */}
       <div
-        className={`rounded-2xl border px-3.5 py-2 flex items-center justify-between gap-2 ${
+        className={`rounded-2xl border px-3 py-1.5 flex items-center justify-between gap-2 ${
           isDark
             ? 'bg-[#17171C] border-slate-800'
             : 'bg-white border-slate-200 shadow-sm'
@@ -190,14 +190,14 @@ export const KanaStudySheetView: React.FC<KanaStudySheetViewProps> = ({
 
       {/* Main Study Sheet Card */}
       <div
-        className={`rounded-3xl border p-3 sm:p-4 shadow-xl transition-colors ${
+        className={`rounded-3xl border p-2 sm:p-4 shadow-xl transition-colors ${
           isDark
             ? 'bg-[#17171C] border-slate-800 text-white'
             : 'bg-white border-slate-200 text-[#1A1A1F]'
         }`}
       >
-        <div className="space-y-2.5">
-            <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch">
+        <div className="space-y-1.5 sm:space-y-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-3 items-stretch">
               {/* Mascot holding letter card */}
               <div className="sm:col-span-4 flex flex-col items-center justify-center">
                 <button
@@ -252,7 +252,7 @@ export const KanaStudySheetView: React.FC<KanaStudySheetViewProps> = ({
                 </div>
 
                 <div
-                  className={`flex-1 rounded-2xl border p-2 flex items-center justify-center ${
+                  className={`flex-1 rounded-2xl border p-1 sm:p-2 flex items-center justify-center ${
                     isDark
                       ? 'bg-[#0E0E12] border-slate-800'
                       : 'bg-[#FAF7F5] border-slate-200'
@@ -350,7 +350,7 @@ export const KanaStudySheetView: React.FC<KanaStudySheetViewProps> = ({
 
             {/* Memory Tip (near illustrations) */}
             <div
-              className={`rounded-2xl border p-3 ${
+              className={`rounded-2xl border p-2 sm:p-3 ${
                 isDark
                   ? 'bg-amber-500/10 border-amber-500/20'
                   : 'bg-amber-50/80 border-amber-200'
@@ -370,14 +370,13 @@ export const KanaStudySheetView: React.FC<KanaStudySheetViewProps> = ({
 
         {/* Bottom Next Button */}
         {nextItem && (
-          <div className="mt-3 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 flex justify-end">
+          <div className="mt-1.5 pt-1.5 sm:mt-3 sm:pt-2.5 border-t border-slate-200/70 dark:border-slate-800 flex justify-end">
             <button
               type="button"
               onClick={() => handleSelectChar(nextItem.char)}
-              className="inline-flex items-center gap-2 px-5 py-2 rounded-full text-sm font-extrabold bg-[#FF5E3A] text-white hover:bg-[#e84f2c] shadow-md shadow-orange-500/20 transition cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-5 py-1.5 sm:py-2 rounded-full text-sm font-extrabold bg-[#FF5E3A] text-white hover:bg-[#e84f2c] shadow-md shadow-orange-500/20 transition cursor-pointer"
             >
-              Next: <span className="font-jp">{nextItem.char}</span> (
-              {nextItem.romaji})
+              Next
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>

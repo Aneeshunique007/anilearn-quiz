@@ -7,7 +7,6 @@ import {
   Volume2,
   Eye,
   EyeOff,
-  LayoutGrid,
   Lightbulb,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
@@ -25,6 +24,7 @@ import { TypeAnswerBox } from './TypeAnswerBox';
 import { CardRepeatActions } from './CardRepeatActions';
 import { KanjiChartGrid } from './KanjiChartGrid';
 import { KanjiStudySheetView } from './KanjiStudySheetView';
+import { FilterDropdown } from './FilterDropdown';
 import { N5_KANJI_TIPS } from '../data/n5KanjiTips';
 import { KanjiMemoryAnimation, hasKanjiMemoryAnimation } from './KanjiMemoryAnimation';
 
@@ -472,68 +472,56 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
         <div
           className="mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2"
         >
-          {/* JLPT Level & Workbook Day Filter */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => {
-                audio.playClick();
-                setShowVisualCards((prev) => {
-                  const next = !prev;
-                  if (next) setShowChart(false);
-                  return next;
-                });
-              }}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border transition cursor-pointer ${
+          {/* JLPT Level, View Mode & Workbook Day Dropdowns */}
+          <div className="flex flex-wrap items-center gap-2">
+            <FilterDropdown<'visual' | 'chart' | LevelFilter>
+              value={
                 showVisualCards
-                  ? 'bg-[#FF5E3A] text-white border-[#FF5E3A]'
-                  : pillInactive
-              }`}
-              title="View Kanji Visual Study Cards"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Visual Cards ({sourcePool.length})</span>
-            </button>
-
-            {(['N5', 'N4', 'N3'] as LevelFilter[]).map((lvl) => (
-              <button
-                key={lvl}
-                type="button"
-                onClick={() => {
-                  audio.playClick();
-                  setLevel(lvl);
+                  ? 'visual'
+                  : showChart
+                  ? 'chart'
+                  : level
+              }
+              onChange={(val) => {
+                if (val === 'visual') {
+                  setShowVisualCards(true);
+                  setShowChart(false);
+                } else if (val === 'chart') {
+                  setShowChart(true);
+                  setShowVisualCards(false);
+                } else {
+                  setShowVisualCards(false);
+                  setShowChart(false);
+                  setLevel(val);
                   setSelectedDay('ALL');
-                }}
-                className={`px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border transition cursor-pointer ${
-                  level === lvl && selectedDay === 'ALL'
-                    ? 'bg-[#FF5E3A] text-white border-[#FF5E3A]'
-                    : pillInactive
-                }`}
-              >
-                JLPT {lvl}
-              </button>
-            ))}
-
-            <button
-              type="button"
-              onClick={() => {
-                audio.playClick();
-                setShowChart((prev) => {
-                  const next = !prev;
-                  if (next) setShowVisualCards(false);
-                  return next;
-                });
+                }
               }}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border transition cursor-pointer ${
-                showChart
-                  ? 'bg-[#FF5E3A] text-white border-[#FF5E3A]'
-                  : pillInactive
-              }`}
-              title="View all kanji together on one page"
-            >
-              <LayoutGrid className="w-3.5 h-3.5" />
-              <span>All Kanji</span>
-            </button>
+              theme={theme}
+              ariaLabel="Kanji Mode and Level Filter"
+              prefixLabel="View"
+              options={[
+                {
+                  value: 'visual',
+                  label: `Visual Cards (${sourcePool.length})`,
+                },
+                {
+                  value: 'N5',
+                  label: 'JLPT N5',
+                },
+                {
+                  value: 'N4',
+                  label: 'JLPT N4',
+                },
+                {
+                  value: 'N3',
+                  label: 'JLPT N3',
+                },
+                {
+                  value: 'chart',
+                  label: 'All Kanji',
+                },
+              ]}
+            />
 
             <div className="relative" ref={dayDropdownRef}>
               <button

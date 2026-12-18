@@ -18,6 +18,7 @@ import { CardRepeatActions } from './CardRepeatActions';
 import { KanaAllLettersGrid } from './KanaAllLettersGrid';
 import { KanaStudySheetView } from './KanaStudySheetView';
 import { KanjiMemoryAnimation } from './KanjiMemoryAnimation';
+import { FilterDropdown } from './FilterDropdown';
 
 interface KanaQuizViewProps {
   script: 'hiragana' | 'katakana';
@@ -408,42 +409,41 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
 
         {/* Filter Rows */}
         <div
-          className="mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2"
+          className="mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2"
         >
-          {/* Category Filters */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            {([
-              'study-cards',
-              'all-letters',
-              'basic',
-              'dakuten',
-              'yoon',
-            ] as CategoryFilter[]).map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => {
-                  audio.playClick();
-                  setCategory(cat);
-                }}
-                className={`px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border transition cursor-pointer ${
-                  category === cat
-                    ? 'bg-[#FF5E3A] text-white border-[#FF5E3A]'
-                    : pillInactive
-                }`}
-              >
-                {cat === 'study-cards'
-                  ? `Visual Cards (${categorizedPool.basic.length})`
-                  : cat === 'all-letters'
-                  ? `All Letters (${categorizedPool.basic.length + categorizedPool.dakuten.length + categorizedPool.yoon.length})`
-                  : cat === 'basic'
-                  ? `Basic (${categorizedPool.basic.length})`
-                  : cat === 'dakuten'
-                  ? `Dakuten (${categorizedPool.dakuten.length})`
-                  : `Yoon (${categorizedPool.yoon.length})`}
-              </button>
-            ))}
-          </div>
+          <FilterDropdown<CategoryFilter>
+            value={category}
+            onChange={setCategory}
+            theme={theme}
+            ariaLabel="Kana Category Filter"
+            prefixLabel="Mode"
+            options={[
+              {
+                value: 'study-cards',
+                label: `Visual Cards (${categorizedPool.basic.length})`,
+              },
+              {
+                value: 'all-letters',
+                label: `All Letters (${
+                  categorizedPool.basic.length +
+                  categorizedPool.dakuten.length +
+                  categorizedPool.yoon.length
+                })`,
+              },
+              {
+                value: 'basic',
+                label: `Basic (${categorizedPool.basic.length})`,
+              },
+              {
+                value: 'dakuten',
+                label: `Dakuten (${categorizedPool.dakuten.length})`,
+              },
+              {
+                value: 'yoon',
+                label: `Yoon (${categorizedPool.yoon.length})`,
+              },
+            ]}
+          />
         </div>
       </div>
 

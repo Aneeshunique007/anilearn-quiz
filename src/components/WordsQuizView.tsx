@@ -16,6 +16,7 @@ import { getSimpleWordSentences } from '../utils/simpleSentences';
 import { SentenceSpeakPractice } from './SentenceSpeakPractice';
 import { TypeAnswerBox } from './TypeAnswerBox';
 import { CardRepeatActions } from './CardRepeatActions';
+import { FilterDropdown } from './FilterDropdown';
 
 interface WordsQuizViewProps {
   theme: 'dark' | 'light';
@@ -392,28 +393,20 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
         </div>
 
         <div
-          className="mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2"
+          className="mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2"
         >
-          {/* JLPT Level */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            {(['N5', 'N4', 'N3'] as LevelFilter[]).map((lvl) => (
-              <button
-                key={lvl}
-                type="button"
-                onClick={() => {
-                  audio.playClick();
-                  setLevel(lvl);
-                }}
-                className={`px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border transition cursor-pointer ${
-                  level === lvl
-                    ? 'bg-[#FF5E3A] text-white border-[#FF5E3A]'
-                    : pillInactive
-                }`}
-              >
-                JLPT {lvl}
-              </button>
-            ))}
-          </div>
+          <FilterDropdown<LevelFilter>
+            value={level}
+            onChange={setLevel}
+            theme={theme}
+            ariaLabel="Words JLPT Level Filter"
+            prefixLabel="Level"
+            options={[
+              { value: 'N5', label: `JLPT N5 (${byLevel.N5.length})` },
+              { value: 'N4', label: `JLPT N4 (${byLevel.N4.length})` },
+              { value: 'N3', label: `JLPT N3 (${byLevel.N3.length})` },
+            ]}
+          />
         </div>
       </div>
 

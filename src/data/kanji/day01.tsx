@@ -48,7 +48,8 @@ export const KANJI_ANIMATIONS_DAY_01: Record<string, KanjiAnimSpec> = {
   一: {
     label: 'Single bamboo stalk lying flat',
     bgGlow: 'rgba(255, 94, 58, 0.14)',
-    image: '/images/kanji/day-01/ichi.png',
+    image: '/images/kanji/day-01/ichi.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>

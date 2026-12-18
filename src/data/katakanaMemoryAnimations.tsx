@@ -244,6 +244,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'サ': {
     label: 'Three Silver Sardines on a Skewers (sa)',
     bgGlow: '#ecfeff',
+    image: '/images/katakana/sa.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Skewer */}
@@ -263,6 +265,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'シ': {
     label: 'Smiling Face Looking Up (She = shi)',
     bgGlow: '#fdf2f8',
+    image: '/images/katakana/shi.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <circle cx="50" cy="52" r="34" fill="#fce7f3" stroke="#ec4899" strokeWidth="3" />
@@ -282,6 +286,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ス': {
     label: 'Superman Flying Through the Sky (su)',
     bgGlow: '#eff6ff',
+    image: '/images/katakana/su.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Red cape */}
@@ -299,6 +305,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'セ': {
     label: 'Open Mouth Saying "Say!" (se)',
     bgGlow: '#fef3c7',
+    image: '/images/katakana/se.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <path d="M20 42 L80 34 L62 56" stroke="#d97706" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
@@ -315,6 +323,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ソ': {
     label: 'Needle & Thread Sewing Down (so)',
     bgGlow: '#f3e8ff',
+    image: '/images/katakana/so.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <rect x="20" y="18" width="60" height="64" rx="8" fill="#f3e8ff" stroke="#c084fc" strokeWidth="2.5" />
@@ -332,6 +342,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'タ': {
     label: 'Luggage Tag With String (ta)',
     bgGlow: '#fef9c3',
+    image: '/images/katakana/ta.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Tag shape */}
@@ -349,6 +361,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'チ': {
     label: 'Cheerleader Doing High Kick (chi)',
     bgGlow: '#fdf2f8',
+    image: '/images/katakana/chi.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <circle cx="50" cy="18" r="8" fill="#fde68a" stroke="#d97706" strokeWidth="2" />
@@ -366,6 +380,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ツ': {
     label: 'Tsunami Splash Drops Falling (tsu)',
     bgGlow: '#ecfeff',
+    image: '/images/katakana/tsu.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Wave base */}
@@ -385,6 +401,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'テ': {
     label: 'Tall Telephone Pole With Wires (te)',
     bgGlow: '#f1f5f9',
+    image: '/images/katakana/te.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Pole */}
@@ -405,6 +423,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ト': {
     label: 'Wooden Totem Pole (to)',
     bgGlow: '#fef3c7',
+    image: '/images/katakana/to.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Pole */}
@@ -423,6 +443,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ナ': {
     label: 'Cross Wrench Turning a Nut (na)',
     bgGlow: '#f0fdf4',
+    image: '/images/katakana/na.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <line x1="16" y1="40" x2="84" y2="40" stroke="#16a34a" strokeWidth="6" strokeLinecap="round" />
@@ -439,6 +461,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ニ': {
     label: 'Two Silver Sewing Needles (ni)',
     bgGlow: '#eff6ff',
+    image: '/images/katakana/ni.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <line x1="24" y1="32" x2="76" y2="32" stroke="#64748b" strokeWidth="5.5" strokeLinecap="round" />
@@ -455,6 +479,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ヌ': {
     label: 'Chopsticks Picking Up Noodles (nu)',
     bgGlow: '#fef3c7',
+    image: '/images/katakana/nu.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Noodles wave */}
@@ -471,6 +497,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ネ': {
     label: 'Bird Nest Sitting on a Tree Branch (ne)',
     bgGlow: '#fdf2f8',
+    image: '/images/katakana/ne.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Tree branch */}
@@ -492,6 +520,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ノ': {
     label: 'Long Slanted Nose (no)',
     bgGlow: '#fef2f2',
+    image: '/images/katakana/no.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Face profile */}
@@ -507,6 +537,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ハ': {
     label: 'Laughing Roof: "Ha Ha!" (ha)',
     bgGlow: '#fef9c3',
+    image: '/images/katakana/ha.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* House roof */}
@@ -523,6 +555,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ヒ': {
     label: 'Happy Person Smiling: "He!" (hi)',
     bgGlow: '#fdf2f8',
+    image: '/images/katakana/hi.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <circle cx="32" cy="24" r="9" fill="#fbcfe8" stroke="#ec4899" strokeWidth="2.5" />
@@ -537,6 +571,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'フ': {
     label: 'Bird Beak Open Full (fu)',
     bgGlow: '#e0f2fe',
+    image: '/images/katakana/fu.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <circle cx="32" cy="36" r="14" fill="#38bdf8" stroke="#0284c7" strokeWidth="2.5" />
@@ -551,6 +587,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ヘ': {
     label: 'Green Mountain Hill Peak (he)',
     bgGlow: '#ecfdf5',
+    image: '/images/katakana/he.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <polygon points="10,76 38,32 90,76" fill="#4ade80" stroke="#16a34a" strokeWidth="3.5" strokeLinejoin="round" />
@@ -564,6 +602,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ホ': {
     label: 'Holy Wooden Cross With Rays (ho)',
     bgGlow: '#fef2f2',
+    image: '/images/katakana/ho.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <line x1="16" y1="34" x2="84" y2="34" stroke="#dc2626" strokeWidth="6" strokeLinecap="round" />
@@ -581,6 +621,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'マ': {
     label: 'Mama Riding a Wave Board (ma)',
     bgGlow: '#fdf2f8',
+    image: '/images/katakana/ma.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Surfboard */}
@@ -597,6 +639,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ミ': {
     label: 'Three Flying Missiles (mi)',
     bgGlow: '#eff6ff',
+    image: '/images/katakana/mi.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <path d="M28 24 L70 32" stroke="#0284c7" strokeWidth="7" strokeLinecap="round" />
@@ -616,6 +660,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ム': {
     label: 'Cow Nose Saying "Moo!" (mu)',
     bgGlow: '#fef3c7',
+    image: '/images/katakana/mu.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Cow head & horns */}
@@ -636,6 +682,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'メ': {
     label: 'Pirate Eye Patch With an "X" (me)',
     bgGlow: '#f3e8ff',
+    image: '/images/katakana/me.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Eye patch */}
@@ -653,6 +701,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'モ': {
     label: 'Fishing Hook With More Lines (mo)',
     bgGlow: '#ecfeff',
+    image: '/images/katakana/mo.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <line x1="22" y1="26" x2="76" y2="26" stroke="#0284c7" strokeWidth="5" strokeLinecap="round" />
@@ -671,6 +721,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ヤ': {
     label: 'Yak Head & Sharp Horn (ya)',
     bgGlow: '#fef3c7',
+    image: '/images/katakana/ya.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <ellipse cx="48" cy="52" rx="22" ry="20" fill="#b45309" stroke="#78350f" strokeWidth="3" />
@@ -686,6 +738,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ユ': {
     label: 'Yellow U-Boat Submarine (yu)',
     bgGlow: '#ecfeff',
+    image: '/images/katakana/yu.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Submarine */}
@@ -704,6 +758,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ヨ': {
     label: 'Yo-Yo Bookshelf Shaped Like Backwards "E" (yo)',
     bgGlow: '#fdf2f8',
+    image: '/images/katakana/yo.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Shelf */}
@@ -721,6 +777,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ラ': {
     label: 'Raptor Bird Swooping Down (ra)',
     bgGlow: '#eff6ff',
+    image: '/images/katakana/ra.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <ellipse cx="48" cy="44" rx="22" ry="12" fill="#60a5fa" stroke="#1d4ed8" strokeWidth="2.5" />
@@ -736,6 +794,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'リ': {
     label: 'Two River Reeds Standing Tall (ri)',
     bgGlow: '#ecfdf5',
+    image: '/images/katakana/ri.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <path d="M14 78 Q50 70 86 78 L86 88 L14 88 Z" fill="#38bdf8" />
@@ -751,6 +811,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ル': {
     label: 'Tree Roots Growing Deep (ru)',
     bgGlow: '#ecfdf5',
+    image: '/images/katakana/ru.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Tree trunk */}
@@ -768,6 +830,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'レ': {
     label: 'Sharp Razor Blade Edge (re)',
     bgGlow: '#f1f5f9',
+    image: '/images/katakana/re.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <path d="M32 20 L32 80 L82 48" stroke="#64748b" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" fill="none" />
@@ -781,6 +845,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ロ': {
     label: 'Square Robot Head & Mouth (ro)',
     bgGlow: '#eff6ff',
+    image: '/images/katakana/ro.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <rect x="22" y="24" width="56" height="52" rx="6" fill="#cbd5e1" stroke="#334155" strokeWidth="3.5" />
@@ -798,6 +864,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ワ': {
     label: 'Glass of Fresh Water (wa)',
     bgGlow: '#ecfeff',
+    image: '/images/katakana/wa.webp',
+    hideStrokes: true,
     picture: (
       <g>
         {/* Water inside */}
@@ -814,6 +882,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ヲ': {
     label: 'Balancing Skateboard: "Whoa!" (wo)',
     bgGlow: '#fef9c3',
+    image: '/images/katakana/wo.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <path d="M22 24 L78 24 C74 54, 58 74, 32 84" stroke="#ca8a04" strokeWidth="5" strokeLinecap="round" fill="none" />
@@ -830,6 +900,8 @@ export const KATAKANA_ANIMATIONS: Record<string, KanjiAnimSpec> = {
   'ン': {
     label: 'One-Eyed Winking Smile (n)',
     bgGlow: '#f0fdf4',
+    image: '/images/katakana/n.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <circle cx="50" cy="52" r="34" fill="#dcfce7" stroke="#16a34a" strokeWidth="3" />

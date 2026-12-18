@@ -16,6 +16,7 @@ import { HIRAGANA_DATA, KATAKANA_DATA } from '../data/kanaData';
 import { ALL_JLPT_KANJI_DATABASE } from '../data/kanjiDatabase';
 import { KANJI_WORKBOOK_DAYS } from '../data/kanjiWorkbookDays';
 import { ALL_JLPT_WORDS_DATABASE } from '../data/wordsDatabase';
+import { formatKanjiReading, getKanjiPronunciation } from '../utils/romaji';
 import {
   ALL_NIKKI_WORDS,
   NIKKI_DAYS,
@@ -114,7 +115,7 @@ export const RetrainHubView: React.FC<RetrainHubViewProps> = ({
         key: k.char,
         prompt: k.char,
         answer: k.meaning,
-        speakText: k.kunyomi?.[0] || k.onyomi?.[0] || k.char,
+        speakText: formatKanjiReading(getKanjiPronunciation(k)).hiragana || k.char,
         badge: k.jlpt,
         subtext: [...(k.onyomi || []), ...(k.kunyomi || [])].join('・') || undefined,
       });

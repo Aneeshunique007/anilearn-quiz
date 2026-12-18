@@ -7,7 +7,6 @@ import {
   RotateCcw,
   Sparkles,
   Volume2,
-  VolumeX,
   Eye,
   EyeOff,
 } from 'lucide-react';
@@ -66,7 +65,6 @@ export const NikkiQuizView: React.FC<NikkiQuizViewProps> = ({
   });
   const direction: QuizDirection = 'word-to-meaning';
   const [showFurigana, setShowFurigana] = useState<boolean>(true);
-  const [autoPlayAudio, setAutoPlayAudio] = useState<boolean>(false);
 
   const [questions, setQuestions] = useState<NikkiQuestionItem[]>(savedSession?.questions || []);
   const [initialTotal, setInitialTotal] = useState<number>(savedSession?.initialTotal || 0);
@@ -303,12 +301,6 @@ export const NikkiQuizView: React.FC<NikkiQuizViewProps> = ({
     [isListening, markSentencePassed]
   );
 
-  useEffect(() => {
-    if (autoPlayAudio && currentQuestion && !quizFinished && !isAnswered) {
-      audio.speak(currentQuestion.reading || currentQuestion.word);
-    }
-  }, [autoPlayAudio, currentQuestion, quizFinished, isAnswered]);
-
   const scheduleRepeat = useCallback(
     (q: NikkiQuestionItem, queue: NikkiQuestionItem[], fromIndex: number) => {
       const remaining = queue.length - (fromIndex + 1);
@@ -463,24 +455,6 @@ export const NikkiQuizView: React.FC<NikkiQuizViewProps> = ({
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => {
-                audio.playClick();
-                setAutoPlayAudio((prev) => !prev);
-              }}
-              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                autoPlayAudio
-                  ? 'bg-[#FF5E3A]/15 text-[#FF5E3A] border-[#FF5E3A]/40'
-                  : pillInactive
-              }`}
-              title="Automatically pronounce each word"
-            >
-              {autoPlayAudio ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
-              <span className="sm:hidden">Auto</span>
-              <span className="hidden sm:inline">Auto Audio</span>
-            </button>
-
             <button
               type="button"
               onClick={() => {

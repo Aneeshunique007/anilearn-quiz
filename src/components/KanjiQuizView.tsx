@@ -1,10 +1,10 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import {
   Check,
+  ChevronDown,
   RotateCcw,
   Sparkles,
   Volume2,
-  VolumeX,
   Eye,
   EyeOff,
   LayoutGrid,
@@ -24,6 +24,7 @@ import { SentenceSpeakPractice } from './SentenceSpeakPractice';
 import { TypeAnswerBox } from './TypeAnswerBox';
 import { CardRepeatActions } from './CardRepeatActions';
 import { KanjiChartGrid } from './KanjiChartGrid';
+import { KanjiStudySheetView } from './KanjiStudySheetView';
 import { N5_KANJI_TIPS } from '../data/n5KanjiTips';
 import { KanjiMemoryAnimation, hasKanjiMemoryAnimation } from './KanjiMemoryAnimation';
 
@@ -73,7 +74,6 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
   });
   const direction: QuizDirection = 'kanji-to-meaning';
   const [showReadings, setShowReadings] = useState<boolean>(false);
-  const [autoPlayAudio, setAutoPlayAudio] = useState<boolean>(false);
 
   const [questions, setQuestions] = useState<KanjiQuestionItem[]>(savedSession?.questions || []);
   const [initialTotal, setInitialTotal] = useState<number>(savedSession?.initialTotal || 0);
@@ -94,6 +94,22 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
   const [detailModalOpen, setDetailModalOpen] = useState<boolean>(false);
   const [activeKanjiDetail, setActiveKanjiDetail] = useState<KanjiDetailsData | null>(null);
   const [showChart, setShowChart] = useState<boolean>(false);
+  const [showVisualCards, setShowVisualCards] = useState<boolean>(false);
+  const [dayDropdownOpen, setDayDropdownOpen] = useState<boolean>(false);
+  const dayDropdownRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const onClickOutside = (e: MouseEvent) => {
+      if (
+        dayDropdownRef.current &&
+        !dayDropdownRef.current.contains(e.target as Node)
+      ) {
+        setDayDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onClickOutside);
+    return () => document.removeEventListener('mousedown', onClickOutside);
+  }, []);
 
   const kanjiByChar = useMemo(() => {
     const map = new Map<string, MasterKanjiItem>();
@@ -244,14 +260,6 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
   const masteredCount = masteredKeys.length;
   const progressPercent = initialTotal > 0 ? Math.round((masteredCount / initialTotal) * 100) : 0;
 
-  useEffect(() => {
-    if (autoPlayAudio && currentQuestion && !quizFinished && !isAnswered) {
-      const primary = getKanjiPronunciation(currentQuestion);
-      const spoken = formatKanjiReading(primary).hiragana;
-      audio.speak(spoken || currentQuestion.char);
-    }
-  }, [autoPlayAudio, currentQuestion, quizFinished, isAnswered]);
-
   const scheduleRepeat = useCallback(
     (q: KanjiQuestionItem, queue: KanjiQuestionItem[], fromIndex: number) => {
       const remaining = queue.length - (fromIndex + 1);
@@ -346,7 +354,7 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (showChart || detailModalOpen || quizFinished || !currentQuestion) return;
+      if (showChart || showVisualCards || detailModalOpen || quizFinished || !currentQuestion) return;
       const tag = (document.activeElement?.tagName || '').toUpperCase();
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
       if (!isAnswered && (e.key === 'Enter' || e.key === ' ')) {
@@ -373,6 +381,7 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [
     showChart,
+    showVisualCards,
     detailModalOpen,
     quizFinished,
     currentQuestion,
@@ -426,24 +435,6 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
               type="button"
               onClick={() => {
                 audio.playClick();
-                setAutoPlayAudio((prev) => !prev);
-              }}
-              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                autoPlayAudio
-                  ? 'bg-[#FF5E3A]/15 text-[#FF5E3A] border-[#FF5E3A]/40'
-                  : pillInactive
-              }`}
-              title="Automatically pronounce each Kanji"
-            >
-              {autoPlayAudio ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
-              <span className="sm:hidden">Auto</span>
-              <span className="hidden sm:inline">Auto Audio</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                audio.playClick();
                 setShowReadings((prev) => !prev);
               }}
               className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
@@ -483,6 +474,27 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
         >
           {/* JLPT Level & Workbook Day Filter */}
           <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => {
+                audio.playClick();
+                setShowVisualCards((prev) => {
+                  const next = !prev;
+                  if (next) setShowChart(false);
+                  return next;
+                });
+              }}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border transition cursor-pointer ${
+                showVisualCards
+                  ? 'bg-[#FF5E3A] text-white border-[#FF5E3A]'
+                  : pillInactive
+              }`}
+              title="View Kanji Visual Study Cards"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Visual Cards ({sourcePool.length})</span>
+            </button>
+
             {(['N5', 'N4', 'N3'] as LevelFilter[]).map((lvl) => (
               <button
                 key={lvl}
@@ -506,7 +518,11 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
               type="button"
               onClick={() => {
                 audio.playClick();
-                setShowChart((prev) => !prev);
+                setShowChart((prev) => {
+                  const next = !prev;
+                  if (next) setShowVisualCards(false);
+                  return next;
+                });
               }}
               className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border transition cursor-pointer ${
                 showChart
@@ -519,33 +535,98 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
               <span>All Kanji</span>
             </button>
 
-            <select
-              aria-label="Workbook Day Filter"
-              value={selectedDay}
-              onChange={(e) => {
-                audio.playClick();
-                const v = e.target.value;
-                setSelectedDay(v === 'ALL' ? 'ALL' : Number(v));
-              }}
-              className={`px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border outline-none cursor-pointer ${
-                selectedDay !== 'ALL'
-                  ? 'bg-[#FF5E3A] text-white border-[#FF5E3A]'
-                  : pillInactive
-              }`}
-            >
-              <option value="ALL">All Days (Workbook)</option>
-              {KANJI_WORKBOOK_DAYS.map((d) => (
-                <option key={d.day} value={d.day}>
-                  Day {d.day} ({d.range})
-                </option>
-              ))}
-            </select>
+            <div className="relative" ref={dayDropdownRef}>
+              <button
+                type="button"
+                aria-label="Workbook Day Filter"
+                onClick={() => {
+                  audio.playClick();
+                  setDayDropdownOpen((o) => !o);
+                }}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold border transition cursor-pointer ${
+                  selectedDay !== 'ALL' || dayDropdownOpen
+                    ? 'bg-[#FF5E3A] text-white border-[#FF5E3A]'
+                    : pillInactive
+                }`}
+              >
+                <span>
+                  {selectedDay === 'ALL'
+                    ? 'All Days (Workbook)'
+                    : `Day ${selectedDay}`}
+                </span>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform ${
+                    dayDropdownOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
+
+              {dayDropdownOpen && (
+                <div
+                  className={`absolute left-0 sm:left-auto sm:right-0 top-full mt-2 z-40 w-[290px] sm:w-[340px] rounded-2xl border p-2.5 shadow-2xl ${
+                    theme === 'dark'
+                      ? 'bg-[#17171C] border-slate-700 shadow-black/60'
+                      : 'bg-white border-slate-200 shadow-slate-900/15'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => {
+                      audio.playClick();
+                      setSelectedDay('ALL');
+                      setDayDropdownOpen(false);
+                    }}
+                    className={`w-full mb-2 px-3 py-1.5 rounded-xl border text-xs font-bold text-left transition cursor-pointer ${
+                      selectedDay === 'ALL'
+                        ? 'bg-[#FF5E3A] text-white border-[#FF5E3A]'
+                        : theme === 'dark'
+                        ? 'bg-[#0E0E12] border-slate-800 text-white hover:border-[#FF5E3A]'
+                        : 'bg-[#FAF7F5] border-slate-200 text-[#1A1A1F] hover:border-[#FF5E3A]'
+                    }`}
+                  >
+                    All Days (Workbook)
+                  </button>
+                  <div className="grid grid-cols-3 gap-1.5 max-h-60 overflow-y-auto pr-0.5">
+                    {KANJI_WORKBOOK_DAYS.map((d) => {
+                      const isSel = selectedDay === d.day;
+                      return (
+                        <button
+                          key={d.day}
+                          type="button"
+                          onClick={() => {
+                            audio.playClick();
+                            setSelectedDay(d.day);
+                            setDayDropdownOpen(false);
+                          }}
+                          className={`py-1.5 px-2 rounded-xl border text-center transition cursor-pointer ${
+                            isSel
+                              ? 'bg-[#FF5E3A] text-white border-[#FF5E3A] shadow-sm shadow-orange-500/30'
+                              : theme === 'dark'
+                              ? 'bg-[#0E0E12] border-slate-800 text-white hover:border-[#FF5E3A] hover:text-[#FF5E3A]'
+                              : 'bg-[#FAF7F5] border-slate-200 text-[#1A1A1F] hover:border-[#FF5E3A] hover:text-[#FF5E3A]'
+                          }`}
+                        >
+                          <div className="text-xs font-bold leading-none">
+                            Day {d.day}
+                          </div>
+                          <div className="text-[9px] font-mono leading-none mt-1 opacity-75">
+                            {d.range}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Kanji Chart Grid OR Quiz Card */}
-      {showChart ? (
+      {/* Visual Cards, Kanji Chart Grid, OR Quiz Card */}
+      {showVisualCards ? (
+        <KanjiStudySheetView items={sourcePool} theme={theme} />
+      ) : showChart ? (
         <KanjiChartGrid
           items={sourcePool}
           levelLabel={selectedDay !== 'ALL' ? `Workbook Day ${selectedDay}` : `JLPT ${level}`}

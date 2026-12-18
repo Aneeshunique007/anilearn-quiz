@@ -4,7 +4,6 @@ import {
   RotateCcw,
   Sparkles,
   Volume2,
-  VolumeX,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { HIRAGANA_DATA, KATAKANA_DATA, KanaChar } from '../data/kanaData';
@@ -17,6 +16,7 @@ import { SentenceSpeakPractice } from './SentenceSpeakPractice';
 import { TypeAnswerBox } from './TypeAnswerBox';
 import { CardRepeatActions } from './CardRepeatActions';
 import { KanaAllLettersGrid } from './KanaAllLettersGrid';
+import { KanaStudySheetView } from './KanaStudySheetView';
 import { KanjiMemoryAnimation } from './KanjiMemoryAnimation';
 
 interface KanaQuizViewProps {
@@ -26,7 +26,7 @@ interface KanaQuizViewProps {
   onAddXp: (xp: number) => void;
 }
 
-type CategoryFilter = 'all-letters' | 'basic' | 'dakuten' | 'yoon';
+type CategoryFilter = 'study-cards' | 'all-letters' | 'basic' | 'dakuten' | 'yoon';
 type QuizDirection = 'kana-to-romaji' | 'romaji-to-kana' | 'mixed';
 
 interface CategorizedKana extends KanaChar {
@@ -57,14 +57,14 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
   const skipNextGenerateRef = React.useRef<boolean>(Boolean(savedSession));
 
   const [category, setCategory] = useState<CategoryFilter>(
-    savedSession?.filter === 'all-letters' ||
+    savedSession?.filter === 'study-cards' ||
+      savedSession?.filter === 'all-letters' ||
       savedSession?.filter === 'dakuten' ||
       savedSession?.filter === 'yoon'
       ? savedSession.filter
       : 'basic'
   );
   const direction: QuizDirection = 'kana-to-romaji';
-  const [autoPlayAudio, setAutoPlayAudio] = useState<boolean>(false);
 
   const [questions, setQuestions] = useState<QuestionItem[]>(savedSession?.questions || []);
   const [initialTotal, setInitialTotal] = useState<number>(savedSession?.initialTotal || 0);
@@ -97,7 +97,7 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
   }, [script]);
 
   const sourcePool = useMemo<CategorizedKana[]>(() => {
-    if (category === 'all-letters') {
+    if (category === 'all-letters' || category === 'study-cards') {
       return [...categorizedPool.basic, ...categorizedPool.dakuten, ...categorizedPool.yoon];
     }
     if (category === 'dakuten') return categorizedPool.dakuten;
@@ -207,13 +207,6 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
   const masteredCount = masteredKeys.length;
   const progressPercent = initialTotal > 0 ? Math.round((masteredCount / initialTotal) * 100) : 0;
 
-  // Auto-play audio when a new question loads
-  useEffect(() => {
-    if (autoPlayAudio && currentQuestion && !quizFinished && !isAnswered) {
-      audio.speak(currentQuestion.char);
-    }
-  }, [autoPlayAudio, currentQuestion, quizFinished, isAnswered]);
-
   const scheduleRepeat = useCallback(
     (q: QuestionItem, queue: QuestionItem[], fromIndex: number) => {
       const remaining = queue.length - (fromIndex + 1);
@@ -313,7 +306,7 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
   // Keyboard shortcuts
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (category === 'all-letters' || detailModalOpen || quizFinished || !currentQuestion) return;
+      if (category === 'all-letters' || category === 'study-cards' || detailModalOpen || quizFinished || !currentQuestion) return;
       const tag = (document.activeElement?.tagName || '').toUpperCase();
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
       if (!isAnswered && (e.key === 'Enter' || e.key === ' ')) {
@@ -396,24 +389,6 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
               type="button"
               onClick={() => {
                 audio.playClick();
-                setAutoPlayAudio((prev) => !prev);
-              }}
-              className={`inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                autoPlayAudio
-                  ? 'bg-[#FF5E3A]/15 text-[#FF5E3A] border-[#FF5E3A]/40'
-                  : pillInactive
-              }`}
-              title="Automatically pronounce each character"
-            >
-              {autoPlayAudio ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
-              <span className="sm:hidden">Auto</span>
-              <span className="hidden sm:inline">Auto Audio</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                audio.playClick();
                 setTypedResult(null);
                 profileStore.unmarkItemsLearned(
                   profileId,
@@ -437,7 +412,13 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
         >
           {/* Category Filters */}
           <div className="flex flex-wrap items-center gap-1.5">
-            {(['all-letters', 'basic', 'dakuten', 'yoon'] as CategoryFilter[]).map((cat) => (
+            {([
+              'study-cards',
+              'all-letters',
+              'basic',
+              'dakuten',
+              'yoon',
+            ] as CategoryFilter[]).map((cat) => (
               <button
                 key={cat}
                 type="button"
@@ -451,7 +432,9 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
                     : pillInactive
                 }`}
               >
-                {cat === 'all-letters'
+                {cat === 'study-cards'
+                  ? `Visual Cards (${categorizedPool.basic.length})`
+                  : cat === 'all-letters'
                   ? `All Letters (${categorizedPool.basic.length + categorizedPool.dakuten.length + categorizedPool.yoon.length})`
                   : cat === 'basic'
                   ? `Basic (${categorizedPool.basic.length})`
@@ -464,8 +447,14 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
         </div>
       </div>
 
-      {/* All Letters Ordered Grid OR Single Quiz Card */}
-      {category === 'all-letters' ? (
+      {/* Visual Study Cards, All Letters Ordered Grid, OR Single Quiz Card */}
+      {category === 'study-cards' ? (
+        <KanaStudySheetView
+          script={script}
+          basicItems={categorizedPool.basic}
+          theme={theme}
+        />
+      ) : category === 'all-letters' ? (
         <KanaAllLettersGrid
           basicItems={categorizedPool.basic}
           dakutenItems={categorizedPool.dakuten}

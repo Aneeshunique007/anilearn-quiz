@@ -2,13 +2,33 @@ import React, { useEffect, useState } from 'react';
 import { RotateCcw, Sparkles } from 'lucide-react';
 import { N5_KANJI_TIPS } from '../data/n5KanjiTips';
 import { KanjiAnimSpec } from '../data/kanjiMemoryTypes';
-import { KANJI_ANIMATIONS_1_TO_4 } from '../data/kanjiMemoryAnimations1to4';
-import { KANJI_ANIMATIONS_5_TO_8 } from '../data/kanjiMemoryAnimations5to8';
-import { KANJI_ANIMATIONS_9_TO_12 } from '../data/kanjiMemoryAnimations9to12';
-import { KANJI_ANIMATIONS_13_TO_16 } from '../data/kanjiMemoryAnimations13to16';
-import { KANJI_ANIMATIONS_17_TO_20 } from '../data/kanjiMemoryAnimations17to20';
-import { KANJI_ANIMATIONS_21_TO_24 } from '../data/kanjiMemoryAnimations21to24';
-import { KANJI_ANIMATIONS_25_TO_27 } from '../data/kanjiMemoryAnimations25to27';
+import { KANJI_ANIMATIONS_DAY_01 } from '../data/kanji/day01';
+import { KANJI_ANIMATIONS_DAY_02 } from '../data/kanji/day02';
+import { KANJI_ANIMATIONS_DAY_03 } from '../data/kanji/day03';
+import { KANJI_ANIMATIONS_DAY_04 } from '../data/kanji/day04';
+import { KANJI_ANIMATIONS_DAY_05 } from '../data/kanji/day05';
+import { KANJI_ANIMATIONS_DAY_06 } from '../data/kanji/day06';
+import { KANJI_ANIMATIONS_DAY_07 } from '../data/kanji/day07';
+import { KANJI_ANIMATIONS_DAY_08 } from '../data/kanji/day08';
+import { KANJI_ANIMATIONS_DAY_09 } from '../data/kanji/day09';
+import { KANJI_ANIMATIONS_DAY_10 } from '../data/kanji/day10';
+import { KANJI_ANIMATIONS_DAY_11 } from '../data/kanji/day11';
+import { KANJI_ANIMATIONS_DAY_12 } from '../data/kanji/day12';
+import { KANJI_ANIMATIONS_DAY_13 } from '../data/kanji/day13';
+import { KANJI_ANIMATIONS_DAY_14 } from '../data/kanji/day14';
+import { KANJI_ANIMATIONS_DAY_15 } from '../data/kanji/day15';
+import { KANJI_ANIMATIONS_DAY_16 } from '../data/kanji/day16';
+import { KANJI_ANIMATIONS_DAY_17 } from '../data/kanji/day17';
+import { KANJI_ANIMATIONS_DAY_18 } from '../data/kanji/day18';
+import { KANJI_ANIMATIONS_DAY_19 } from '../data/kanji/day19';
+import { KANJI_ANIMATIONS_DAY_20 } from '../data/kanji/day20';
+import { KANJI_ANIMATIONS_DAY_21 } from '../data/kanji/day21';
+import { KANJI_ANIMATIONS_DAY_22 } from '../data/kanji/day22';
+import { KANJI_ANIMATIONS_DAY_23 } from '../data/kanji/day23';
+import { KANJI_ANIMATIONS_DAY_24 } from '../data/kanji/day24';
+import { KANJI_ANIMATIONS_DAY_25 } from '../data/kanji/day25';
+import { KANJI_ANIMATIONS_DAY_26 } from '../data/kanji/day26';
+import { KANJI_ANIMATIONS_DAY_27 } from '../data/kanji/day27';
 import { HIRAGANA_ANIMATIONS, HIRAGANA_MEMORY_TIPS } from '../data/hiraganaMemoryAnimations';
 import { KATAKANA_ANIMATIONS, KATAKANA_MEMORY_TIPS } from '../data/katakanaMemoryAnimations';
 
@@ -18,19 +38,43 @@ interface KanjiMemoryAnimationProps {
 }
 
 const ALL_KANJI_ANIMATIONS: Record<string, KanjiAnimSpec> = {
-  ...KANJI_ANIMATIONS_1_TO_4,
-  ...KANJI_ANIMATIONS_5_TO_8,
-  ...KANJI_ANIMATIONS_9_TO_12,
-  ...KANJI_ANIMATIONS_13_TO_16,
-  ...KANJI_ANIMATIONS_17_TO_20,
-  ...KANJI_ANIMATIONS_21_TO_24,
-  ...KANJI_ANIMATIONS_25_TO_27,
+  ...KANJI_ANIMATIONS_DAY_01,
+  ...KANJI_ANIMATIONS_DAY_02,
+  ...KANJI_ANIMATIONS_DAY_03,
+  ...KANJI_ANIMATIONS_DAY_04,
+  ...KANJI_ANIMATIONS_DAY_05,
+  ...KANJI_ANIMATIONS_DAY_06,
+  ...KANJI_ANIMATIONS_DAY_07,
+  ...KANJI_ANIMATIONS_DAY_08,
+  ...KANJI_ANIMATIONS_DAY_09,
+  ...KANJI_ANIMATIONS_DAY_10,
+  ...KANJI_ANIMATIONS_DAY_11,
+  ...KANJI_ANIMATIONS_DAY_12,
+  ...KANJI_ANIMATIONS_DAY_13,
+  ...KANJI_ANIMATIONS_DAY_14,
+  ...KANJI_ANIMATIONS_DAY_15,
+  ...KANJI_ANIMATIONS_DAY_16,
+  ...KANJI_ANIMATIONS_DAY_17,
+  ...KANJI_ANIMATIONS_DAY_18,
+  ...KANJI_ANIMATIONS_DAY_19,
+  ...KANJI_ANIMATIONS_DAY_20,
+  ...KANJI_ANIMATIONS_DAY_21,
+  ...KANJI_ANIMATIONS_DAY_22,
+  ...KANJI_ANIMATIONS_DAY_23,
+  ...KANJI_ANIMATIONS_DAY_24,
+  ...KANJI_ANIMATIONS_DAY_25,
+  ...KANJI_ANIMATIONS_DAY_26,
+  ...KANJI_ANIMATIONS_DAY_27,
   ...HIRAGANA_ANIMATIONS,
   ...KATAKANA_ANIMATIONS,
 };
 
 export function hasKanjiMemoryAnimation(char: string): boolean {
   return Boolean(ALL_KANJI_ANIMATIONS[char]);
+}
+
+export function getKanjiMemorySpec(char: string): KanjiAnimSpec | undefined {
+  return ALL_KANJI_ANIMATIONS[char];
 }
 
 /**
@@ -131,14 +175,15 @@ export const KanjiMemoryAnimation: React.FC<KanjiMemoryAnimationProps> = ({ char
             <path
               key={idx}
               d={s.d}
+              pathLength={100}
               fill="none"
               stroke={strokeColor}
               strokeWidth="7.5"
               strokeLinecap="round"
               strokeLinejoin="round"
               style={{
-                strokeDasharray: s.len,
-                strokeDashoffset: s.len,
+                strokeDasharray: '102 102',
+                strokeDashoffset: 102,
                 animation: `kma-draw 0.58s cubic-bezier(0.25, 1, 0.5, 1) forwards ${0.85 + idx * 0.38}s`,
               }}
             />

@@ -4,7 +4,7 @@ import confetti from 'canvas-confetti';
 import { KanjiDetailsData } from '../types';
 import { learnedStore } from '../utils/learnedStore';
 import audio from '../utils/audio';
-import { getKanjiPronunciation } from '../utils/romaji';
+import { formatKanjiReading, getKanjiPronunciation } from '../utils/romaji';
 import { N5_KANJI_TIPS } from '../data/n5KanjiTips';
 import { KanjiMemoryAnimation, hasKanjiMemoryAnimation } from './KanjiMemoryAnimation';
 
@@ -119,7 +119,12 @@ export const KanjiDetailModal: React.FC<KanjiDetailModalProps> = ({
             {/* Audio & Quick Quiz Actions */}
             <div className="flex sm:flex-col items-center gap-2.5 w-full sm:w-auto">
               <button
-                onClick={() => audio.speak(getKanjiPronunciation(kanjiData))}
+                onClick={() =>
+                  audio.speak(
+                    formatKanjiReading(getKanjiPronunciation(kanjiData)).hiragana ||
+                      kanjiData.char
+                  )
+                }
                 className="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-[#FF5E3A] text-white hover:bg-[#E84E29] transition cursor-pointer flex items-center justify-center gap-2 text-xs font-bold shadow-md shadow-orange-500/20"
               >
                 <Volume2 className="w-4 h-4" />

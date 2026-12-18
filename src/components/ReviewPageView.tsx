@@ -13,6 +13,7 @@ import { ALL_JLPT_WORDS_DATABASE } from '../data/wordsDatabase';
 import { ALL_NIKKI_WORDS } from '../data/nikkiWordsData';
 import { profileStore } from '../utils/profileStore';
 import audio from '../utils/audio';
+import { formatKanjiReading, getKanjiPronunciation } from '../utils/romaji';
 
 type CategoryKey = 'hiragana' | 'katakana' | 'kanji' | 'words' | 'nikki';
 
@@ -87,7 +88,7 @@ export const ReviewPageView: React.FC<ReviewPageViewProps> = ({
         key: k.char,
         prompt: k.char,
         answer: k.meaning,
-        speakText: k.kunyomi?.[0] || k.onyomi?.[0] || k.char,
+        speakText: formatKanjiReading(getKanjiPronunciation(k)).hiragana || k.char,
         badge: k.jlpt,
         subtext: [...(k.onyomi || []), ...(k.kunyomi || [])].join('・') || undefined,
       });

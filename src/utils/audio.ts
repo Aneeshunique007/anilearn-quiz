@@ -6,6 +6,7 @@ class AudioManager {
   private synth: SpeechSynthesis | null = typeof window !== 'undefined' ? window.speechSynthesis : null;
   private japaneseVoice: SpeechSynthesisVoice | null = null;
   private ttsCache: Map<string, string> = new Map();
+  private pendingFetches: Map<string, Promise<string | null>> = new Map();
   private currentAudio: HTMLAudioElement | null = null;
   private speakSeq: number = 0;
 
@@ -59,6 +60,54 @@ class AudioManager {
     this.isMuted = muted;
   }
 
+  private cleanSpeechText(text: string): string {
+    const stripped = text
+      .replace(/[\(（][^()（）]*[a-zA-Z][^()（）]*[\)）]/g, '')
+      .trim();
+    return stripped || text;
+  }
+
+  private fetchNeuralTts(cleanText: string, rate: number): Promise<string | null> {
+    if (typeof window === 'undefined' || !window.location.protocol.startsWith('http')) {
+      return Promise.resolve(null);
+    }
+    const cacheKey = `${cleanText}|${rate.toFixed(2)}`;
+    const cached = this.ttsCache.get(cacheKey);
+    if (cached) return Promise.resolve(cached);
+
+    const existing = this.pendingFetches.get(cacheKey);
+    if (existing) return existing;
+
+    const url = `/api/tts?text=${encodeURIComponent(cleanText)}&rate=${encodeURIComponent(rate.toFixed(2))}`;
+    const promise = fetch(url)
+      .then(async (res) => {
+        if (!res.ok) throw new Error(`TTS HTTP ${res.status}`);
+        const blob = await res.blob();
+        const objectUrl = URL.createObjectURL(blob);
+        this.ttsCache.set(cacheKey, objectUrl);
+        return objectUrl;
+      })
+      .catch(() => null)
+      .finally(() => {
+        this.pendingFetches.delete(cacheKey);
+      });
+
+    this.pendingFetches.set(cacheKey, promise);
+    return promise;
+  }
+
+  /** Preload Neural TTS audio in the background so clicks play instantaneously. */
+  public prefetch(texts: string[], rate: number = 0.85): void {
+    if (this.isMuted || typeof window === 'undefined' || !window.location.protocol.startsWith('http')) {
+      return;
+    }
+    texts.forEach((raw) => {
+      if (!raw) return;
+      const cleanText = this.cleanSpeechText(raw);
+      void this.fetchNeuralTts(cleanText, rate);
+    });
+  }
+
   // Japanese Speech Synthesis (Neural TTS via /api/tts + Web Speech fallback)
   public speak(text: string, rate: number = 0.88, pitch: number = 1.0): void {
     if (this.isMuted || !text) return;
@@ -66,15 +115,7 @@ class AudioManager {
     const seq = ++this.speakSeq;
     this.stopCurrentSpeech();
 
-    // Strip parenthetical romaji / English translations like "(yuugata)" or "（koohii）"
-    let cleanText = text
-      .replace(/[\(（][^()（）]*[a-zA-Z][^()（）]*[\)）]/g, '')
-      .trim();
-
-    if (!cleanText) {
-      cleanText = text;
-    }
-
+    const cleanText = this.cleanSpeechText(text);
     const cacheKey = `${cleanText}|${rate.toFixed(2)}`;
     const cachedUrl = this.ttsCache.get(cacheKey);
     if (cachedUrl) {
@@ -82,22 +123,23 @@ class AudioManager {
       return;
     }
 
-    // Use Neural Japanese TTS endpoint when running on http(s)
     if (typeof window !== 'undefined' && window.location.protocol.startsWith('http')) {
-      const url = `/api/tts?text=${encodeURIComponent(cleanText)}&rate=${encodeURIComponent(rate.toFixed(2))}`;
-      fetch(url)
-        .then(async (res) => {
-          if (!res.ok) throw new Error(`TTS HTTP ${res.status}`);
-          const blob = await res.blob();
-          const objectUrl = URL.createObjectURL(blob);
-          this.ttsCache.set(cacheKey, objectUrl);
-          if (seq !== this.speakSeq || this.isMuted) return;
+      let fellBack = false;
+      const fallbackTimer = window.setTimeout(() => {
+        if (seq !== this.speakSeq || this.isMuted) return;
+        fellBack = true;
+        this.speakWithBrowserSynth(cleanText, rate, pitch);
+      }, 800);
+
+      this.fetchNeuralTts(cleanText, rate).then((objectUrl) => {
+        window.clearTimeout(fallbackTimer);
+        if (fellBack || seq !== this.speakSeq || this.isMuted) return;
+        if (objectUrl) {
           this.playAudioUrl(objectUrl, cleanText, rate, pitch, seq);
-        })
-        .catch(() => {
-          if (seq !== this.speakSeq || this.isMuted) return;
+        } else {
           this.speakWithBrowserSynth(cleanText, rate, pitch);
-        });
+        }
+      });
       return;
     }
 

@@ -5,6 +5,8 @@ export const KANJI_ANIMATIONS_DAY_03: Record<string, KanjiAnimSpec> = {
   話: {
     label: 'Mouth & speech bubbles talking',
     bgGlow: 'rgba(255, 94, 58, 0.14)',
+    image: '/images/kanji/day-03/hanashi.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -44,6 +46,8 @@ export const KANJI_ANIMATIONS_DAY_03: Record<string, KanjiAnimSpec> = {
   山: {
     label: 'Three mountain peaks',
     bgGlow: 'rgba(16, 185, 129, 0.15)',
+    image: '/images/kanji/day-03/yama.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -74,6 +78,8 @@ export const KANJI_ANIMATIONS_DAY_03: Record<string, KanjiAnimSpec> = {
   高: {
     label: 'Tall Japanese pagoda tower',
     bgGlow: 'rgba(239, 68, 68, 0.14)',
+    image: '/images/kanji/day-03/taka.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -110,6 +116,8 @@ export const KANJI_ANIMATIONS_DAY_03: Record<string, KanjiAnimSpec> = {
   今: {
     label: 'Clock hands pointing to Now',
     bgGlow: 'rgba(59, 130, 246, 0.14)',
+    image: '/images/kanji/day-03/ima.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -141,6 +149,8 @@ export const KANJI_ANIMATIONS_DAY_03: Record<string, KanjiAnimSpec> = {
   書: {
     label: 'Pencil writing on notebook lines',
     bgGlow: 'rgba(99, 102, 241, 0.14)',
+    image: '/images/kanji/day-03/sho.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -181,6 +191,8 @@ export const KANJI_ANIMATIONS_DAY_03: Record<string, KanjiAnimSpec> = {
   五: {
     label: 'Five colorful bamboo sticks',
     bgGlow: 'rgba(255, 94, 58, 0.14)',
+    image: '/images/kanji/day-03/go.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -207,6 +219,8 @@ export const KANJI_ANIMATIONS_DAY_03: Record<string, KanjiAnimSpec> = {
   名: {
     label: 'Calling a name at dusk',
     bgGlow: 'rgba(99, 102, 241, 0.15)',
+    image: '/images/kanji/day-03/na.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -233,6 +247,8 @@ export const KANJI_ANIMATIONS_DAY_03: Record<string, KanjiAnimSpec> = {
   金: {
     label: 'Shining gold nuggets under a roof',
     bgGlow: 'rgba(245, 158, 11, 0.18)',
+    image: '/images/kanji/day-03/kin.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -265,6 +281,8 @@ export const KANJI_ANIMATIONS_DAY_03: Record<string, KanjiAnimSpec> = {
   男: {
     label: 'Strong man working in rice field',
     bgGlow: 'rgba(16, 185, 129, 0.15)',
+    image: '/images/kanji/day-03/otoko.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -294,6 +312,8 @@ export const KANJI_ANIMATIONS_DAY_03: Record<string, KanjiAnimSpec> = {
   外: {
     label: 'Stepping outside under the moon',
     bgGlow: 'rgba(99, 102, 241, 0.14)',
+    image: '/images/kanji/day-03/soto.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -322,6 +342,8 @@ export const KANJI_ANIMATIONS_DAY_03: Record<string, KanjiAnimSpec> = {
   四: {
     label: 'Four panes of a window',
     bgGlow: 'rgba(59, 130, 246, 0.14)',
+    image: '/images/kanji/day-03/yon.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -351,6 +373,8 @@ export const KANJI_ANIMATIONS_DAY_03: Record<string, KanjiAnimSpec> = {
   先: {
     label: 'Leading ahead with a flag',
     bgGlow: 'rgba(255, 94, 58, 0.14)',
+    image: '/images/kanji/day-03/saki.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -380,6 +404,8 @@ export const KANJI_ANIMATIONS_DAY_03: Record<string, KanjiAnimSpec> = {
   川: {
     label: 'Flowing river currents',
     bgGlow: 'rgba(59, 130, 246, 0.16)',
+    image: '/images/kanji/day-03/kawa.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -407,6 +433,8 @@ export const KANJI_ANIMATIONS_DAY_03: Record<string, KanjiAnimSpec> = {
   東: {
     label: 'Sun rising behind a tree = East',
     bgGlow: 'rgba(245, 158, 11, 0.16)',
+    image: '/images/kanji/day-03/higashi.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -437,6 +465,8 @@ export const KANJI_ANIMATIONS_DAY_03: Record<string, KanjiAnimSpec> = {
   聞: {
     label: 'Ear listening at the gate',
     bgGlow: 'rgba(139, 92, 246, 0.14)',
+    image: '/images/kanji/day-03/kiku.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -473,6 +503,8 @@ export const KANJI_ANIMATIONS_DAY_03: Record<string, KanjiAnimSpec> = {
   語: {
     label: 'Speech bubbles & mouth = Language',
     bgGlow: 'rgba(59, 130, 246, 0.14)',
+    image: '/images/kanji/day-03/language.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>

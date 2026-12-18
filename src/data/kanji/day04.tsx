@@ -5,6 +5,8 @@ export const KANJI_ANIMATIONS_DAY_04: Record<string, KanjiAnimSpec> = {
   九: {
     label: 'Curved hook shape of 9',
     bgGlow: 'rgba(255, 94, 58, 0.14)',
+    image: '/images/kanji/day-04/kyu.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -27,6 +29,8 @@ export const KANJI_ANIMATIONS_DAY_04: Record<string, KanjiAnimSpec> = {
   食: {
     label: 'Roof over warm homemade food',
     bgGlow: 'rgba(245, 158, 11, 0.16)',
+    image: '/images/kanji/day-04/taberu.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -62,6 +66,8 @@ export const KANJI_ANIMATIONS_DAY_04: Record<string, KanjiAnimSpec> = {
   八: {
     label: 'Open parted curtains (8)',
     bgGlow: 'rgba(59, 130, 246, 0.14)',
+    image: '/images/kanji/day-04/hachi.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -83,6 +89,8 @@ export const KANJI_ANIMATIONS_DAY_04: Record<string, KanjiAnimSpec> = {
   水: {
     label: 'Flowing water & splashes',
     bgGlow: 'rgba(56, 189, 248, 0.18)',
+    image: '/images/kanji/day-04/mizu.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -110,6 +118,8 @@ export const KANJI_ANIMATIONS_DAY_04: Record<string, KanjiAnimSpec> = {
   天: {
     label: 'Sky above a big person',
     bgGlow: 'rgba(56, 189, 248, 0.16)',
+    image: '/images/kanji/day-04/ten.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -138,6 +148,8 @@ export const KANJI_ANIMATIONS_DAY_04: Record<string, KanjiAnimSpec> = {
   木: {
     label: 'Tree with trunk & branches',
     bgGlow: 'rgba(34, 197, 94, 0.16)',
+    image: '/images/kanji/day-04/ki.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -165,6 +177,8 @@ export const KANJI_ANIMATIONS_DAY_04: Record<string, KanjiAnimSpec> = {
   六: {
     label: 'Top hat & spreading cape (6)',
     bgGlow: 'rgba(255, 94, 58, 0.14)',
+    image: '/images/kanji/day-04/roku.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -191,6 +205,8 @@ export const KANJI_ANIMATIONS_DAY_04: Record<string, KanjiAnimSpec> = {
   万: {
     label: '10,000 Yen gold bar & note',
     bgGlow: 'rgba(245, 158, 11, 0.15)',
+    image: '/images/kanji/day-04/man.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -215,6 +231,8 @@ export const KANJI_ANIMATIONS_DAY_04: Record<string, KanjiAnimSpec> = {
   白: {
     label: 'Bright white light on the sun',
     bgGlow: 'rgba(148, 163, 184, 0.18)',
+    image: '/images/kanji/day-04/shiro.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -241,6 +259,8 @@ export const KANJI_ANIMATIONS_DAY_04: Record<string, KanjiAnimSpec> = {
   七: {
     label: 'Golden hook (Inverted 7)',
     bgGlow: 'rgba(255, 94, 58, 0.14)',
+    image: '/images/kanji/day-04/nana.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -263,6 +283,8 @@ export const KANJI_ANIMATIONS_DAY_04: Record<string, KanjiAnimSpec> = {
   円: {
     label: 'Round ¥100 Yen coin',
     bgGlow: 'rgba(245, 158, 11, 0.16)',
+    image: '/images/kanji/day-04/en.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -288,6 +310,8 @@ export const KANJI_ANIMATIONS_DAY_04: Record<string, KanjiAnimSpec> = {
   電: {
     label: 'Rain cloud with lightning',
     bgGlow: 'rgba(245, 158, 11, 0.18)',
+    image: '/images/kanji/day-04/den.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -323,6 +347,8 @@ export const KANJI_ANIMATIONS_DAY_04: Record<string, KanjiAnimSpec> = {
   父: {
     label: 'Happy dad raising his arms',
     bgGlow: 'rgba(59, 130, 246, 0.14)',
+    image: '/images/kanji/day-04/chichi.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -349,6 +375,8 @@ export const KANJI_ANIMATIONS_DAY_04: Record<string, KanjiAnimSpec> = {
   北: {
     label: 'Compass pointing NORTH',
     bgGlow: 'rgba(59, 130, 246, 0.15)',
+    image: '/images/kanji/day-04/kita.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -377,6 +405,8 @@ export const KANJI_ANIMATIONS_DAY_04: Record<string, KanjiAnimSpec> = {
   車: {
     label: 'Car seen from above',
     bgGlow: 'rgba(255, 94, 58, 0.14)',
+    image: '/images/kanji/day-04/kuruma.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>
@@ -415,6 +445,8 @@ export const KANJI_ANIMATIONS_DAY_04: Record<string, KanjiAnimSpec> = {
   母: {
     label: 'Caring mother holding heart',
     bgGlow: 'rgba(236, 72, 153, 0.15)',
+    image: '/images/kanji/day-04/haha.webp',
+    hideStrokes: true,
     picture: (
       <g>
         <defs>

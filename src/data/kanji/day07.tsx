@@ -4,6 +4,8 @@ export const KANJI_ANIMATIONS_DAY_07: Record<string, KanjiAnimSpec> = {
   // Day 7 (102-122)
   知: {
     label: 'Arrow fast + Mouth = Know',
+    image: '/images/kanji/day-07/shiru.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(59, 130, 246, 0.14)',
     picture: (
       <g>
@@ -32,6 +34,8 @@ export const KANJI_ANIMATIONS_DAY_07: Record<string, KanjiAnimSpec> = {
   },
   理: {
     label: 'Polishing a jewel = Reason / Logic',
+    image: '/images/kanji/day-07/ri.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(16, 185, 129, 0.14)',
     picture: (
       <g>
@@ -63,6 +67,8 @@ export const KANJI_ANIMATIONS_DAY_07: Record<string, KanjiAnimSpec> = {
   },
   同: {
     label: 'Same box, same mouth inside',
+    image: '/images/kanji/day-07/onaji.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(99, 102, 241, 0.14)',
     picture: (
       <g>
@@ -80,6 +86,8 @@ export const KANJI_ANIMATIONS_DAY_07: Record<string, KanjiAnimSpec> = {
   },
   心: {
     label: 'Beating heart & 3 heart drops',
+    image: '/images/kanji/day-07/kokoro.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(236, 72, 153, 0.16)',
     picture: (
       <g>
@@ -104,6 +112,8 @@ export const KANJI_ANIMATIONS_DAY_07: Record<string, KanjiAnimSpec> = {
   },
   発: {
     label: 'Rocket launching — Departure!',
+    image: '/images/kanji/day-07/hatsu.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(255, 94, 58, 0.16)',
     picture: (
       <g>
@@ -135,6 +145,8 @@ export const KANJI_ANIMATIONS_DAY_07: Record<string, KanjiAnimSpec> = {
   },
   作: {
     label: 'Person crafting & making things',
+    image: '/images/kanji/day-07/tsukuru.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(245, 158, 11, 0.14)',
     picture: (
       <g>
@@ -158,6 +170,8 @@ export const KANJI_ANIMATIONS_DAY_07: Record<string, KanjiAnimSpec> = {
   },
   新: {
     label: 'Cutting fresh wood = New',
+    image: '/images/kanji/day-07/atarashii.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(16, 185, 129, 0.15)',
     picture: (
       <g>
@@ -187,6 +201,8 @@ export const KANJI_ANIMATIONS_DAY_07: Record<string, KanjiAnimSpec> = {
   },
   世: {
     label: 'World / Generation',
+    image: '/images/kanji/day-07/yo.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(59, 130, 246, 0.16)',
     picture: (
       <g>
@@ -213,6 +229,8 @@ export const KANJI_ANIMATIONS_DAY_07: Record<string, KanjiAnimSpec> = {
   },
   度: {
     label: 'Measuring degrees / times',
+    image: '/images/kanji/day-07/do.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(245, 158, 11, 0.14)',
     picture: (
       <g>
@@ -236,6 +254,8 @@ export const KANJI_ANIMATIONS_DAY_07: Record<string, KanjiAnimSpec> = {
   },
   明: {
     label: 'Sun (日) + Moon (月) = Bright!',
+    image: '/images/kanji/day-07/mei.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(250, 204, 21, 0.2)',
     picture: (
       <g>
@@ -262,6 +282,8 @@ export const KANJI_ANIMATIONS_DAY_07: Record<string, KanjiAnimSpec> = {
   },
   力: {
     label: 'Flexing strong muscle = Power',
+    image: '/images/kanji/day-07/chikara.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(239, 68, 68, 0.16)',
     picture: (
       <g>
@@ -277,6 +299,8 @@ export const KANJI_ANIMATIONS_DAY_07: Record<string, KanjiAnimSpec> = {
   },
   意: {
     label: 'Sound (音) from the Heart (心) = Meaning',
+    image: '/images/kanji/day-07/i.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(236, 72, 153, 0.14)',
     picture: (
       <g>
@@ -308,6 +332,8 @@ export const KANJI_ANIMATIONS_DAY_07: Record<string, KanjiAnimSpec> = {
   },
   用: {
     label: 'A useful tool/box frame',
+    image: '/images/kanji/day-07/yoo.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(16, 185, 129, 0.14)',
     picture: (
       <g>
@@ -327,6 +353,8 @@ export const KANJI_ANIMATIONS_DAY_07: Record<string, KanjiAnimSpec> = {
   },
   主: {
     label: 'Bright candle flame & stand = Master',
+    image: '/images/kanji/day-07/shu.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(245, 158, 11, 0.16)',
     picture: (
       <g>
@@ -346,6 +374,8 @@ export const KANJI_ANIMATIONS_DAY_07: Record<string, KanjiAnimSpec> = {
   },
   通: {
     label: 'Moving along the road = Pass through',
+    image: '/images/kanji/day-07/tooru.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(59, 130, 246, 0.15)',
     picture: (
       <g>
@@ -369,6 +399,8 @@ export const KANJI_ANIMATIONS_DAY_07: Record<string, KanjiAnimSpec> = {
   },
   文: {
     label: 'Crossed brush strokes = Writing',
+    image: '/images/kanji/day-07/bun.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(99, 102, 241, 0.14)',
     picture: (
       <g>
@@ -386,6 +418,8 @@ export const KANJI_ANIMATIONS_DAY_07: Record<string, KanjiAnimSpec> = {
   },
   屋: {
     label: 'Inside a roofed room',
+    image: '/images/kanji/day-07/ya.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(245, 158, 11, 0.14)',
     picture: (
       <g>
@@ -407,6 +441,8 @@ export const KANJI_ANIMATIONS_DAY_07: Record<string, KanjiAnimSpec> = {
   },
   業: {
     label: 'Work desk / Music stand = Business',
+    image: '/images/kanji/day-07/gyo.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(16, 185, 129, 0.14)',
     picture: (
       <g>
@@ -435,6 +471,8 @@ export const KANJI_ANIMATIONS_DAY_07: Record<string, KanjiAnimSpec> = {
   },
   持: {
     label: 'Hand (扌) holding a parcel = Hold',
+    image: '/images/kanji/day-07/motsu.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(255, 94, 58, 0.14)',
     picture: (
       <g>
@@ -458,6 +496,8 @@ export const KANJI_ANIMATIONS_DAY_07: Record<string, KanjiAnimSpec> = {
   },
   道: {
     label: 'Head looking down the Road',
+    image: '/images/kanji/day-07/michi.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(59, 130, 246, 0.15)',
     picture: (
       <g>
@@ -482,6 +522,8 @@ export const KANJI_ANIMATIONS_DAY_07: Record<string, KanjiAnimSpec> = {
   },
   身: {
     label: 'Person standing tall = Body / Height',
+    image: '/images/kanji/day-07/mi.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(16, 185, 129, 0.14)',
     picture: (
       <g>

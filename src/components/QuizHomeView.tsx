@@ -81,7 +81,7 @@ export const QuizHomeView: React.FC<QuizHomeViewProps> = ({
       id: 'kanji',
       title: 'Kanji Cards',
       jp: '漢',
-      subtitle: 'JLPT N5–N3 & Workbook Days 1–27',
+      subtitle: 'JLPT N5–N3 & Workbook Days 1–29',
       learned: learnedSummary.kanji,
       total: ALL_JLPT_KANJI_DATABASE.length,
       icon: BookA,

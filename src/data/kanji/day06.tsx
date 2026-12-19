@@ -4,6 +4,8 @@ export const KANJI_ANIMATIONS_DAY_06: Record<string, KanjiAnimSpec> = {
   // Day 6 (081-101)
   言: {
     label: 'Sound waves coming from a mouth',
+    image: '/images/kanji/day-06/iu.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(59, 130, 246, 0.14)',
     picture: (
       <g>
@@ -31,6 +33,8 @@ export const KANJI_ANIMATIONS_DAY_06: Record<string, KanjiAnimSpec> = {
   },
   手: {
     label: 'Hand with fingers spread',
+    image: '/images/kanji/day-06/te.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(255, 94, 58, 0.14)',
     picture: (
       <g>
@@ -55,6 +59,8 @@ export const KANJI_ANIMATIONS_DAY_06: Record<string, KanjiAnimSpec> = {
   },
   自: {
     label: 'Pointing to your own nose/face',
+    image: '/images/kanji/day-06/ji.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(59, 130, 246, 0.14)',
     picture: (
       <g>
@@ -83,6 +89,8 @@ export const KANJI_ANIMATIONS_DAY_06: Record<string, KanjiAnimSpec> = {
   },
   者: {
     label: 'Person / specialist wearing a cap',
+    image: '/images/kanji/day-06/sha.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(16, 185, 129, 0.14)',
     picture: (
       <g>
@@ -112,6 +120,8 @@ export const KANJI_ANIMATIONS_DAY_06: Record<string, KanjiAnimSpec> = {
   },
   事: {
     label: 'Clipboard & tool to work',
+    image: '/images/kanji/day-06/koto.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(245, 158, 11, 0.14)',
     picture: (
       <g>
@@ -138,6 +148,8 @@ export const KANJI_ANIMATIONS_DAY_06: Record<string, KanjiAnimSpec> = {
   },
   思: {
     label: 'Brain (田) over Heart (心) = Think',
+    image: '/images/kanji/day-06/omou.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(236, 72, 153, 0.15)',
     picture: (
       <g>
@@ -194,6 +206,8 @@ export const KANJI_ANIMATIONS_DAY_06: Record<string, KanjiAnimSpec> = {
   },
   家: {
     label: 'Cozy house with a roof',
+    image: '/images/kanji/day-06/ie.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(245, 158, 11, 0.15)',
     picture: (
       <g>
@@ -226,6 +240,8 @@ export const KANJI_ANIMATIONS_DAY_06: Record<string, KanjiAnimSpec> = {
   },
   的: {
     label: 'White bullseye target',
+    image: '/images/kanji/day-06/teki.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(239, 68, 68, 0.15)',
     picture: (
       <g>
@@ -250,6 +266,8 @@ export const KANJI_ANIMATIONS_DAY_06: Record<string, KanjiAnimSpec> = {
   },
   方: {
     label: 'Signpost pointing the direction',
+    image: '/images/kanji/day-06/ho.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(59, 130, 246, 0.14)',
     picture: (
       <g>
@@ -273,6 +291,8 @@ export const KANJI_ANIMATIONS_DAY_06: Record<string, KanjiAnimSpec> = {
   },
   地: {
     label: 'Earth & winding land on a map',
+    image: '/images/kanji/day-06/chi.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(16, 185, 129, 0.15)',
     picture: (
       <g>
@@ -293,6 +313,8 @@ export const KANJI_ANIMATIONS_DAY_06: Record<string, KanjiAnimSpec> = {
   },
   目: {
     label: 'Eye turned upright',
+    image: '/images/kanji/day-06/me.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(59, 130, 246, 0.16)',
     picture: (
       <g>
@@ -319,6 +341,8 @@ export const KANJI_ANIMATIONS_DAY_06: Record<string, KanjiAnimSpec> = {
   },
   場: {
     label: 'Sunny open ground = a Place',
+    image: '/images/kanji/day-06/ba.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(245, 158, 11, 0.15)',
     picture: (
       <g>
@@ -342,6 +366,8 @@ export const KANJI_ANIMATIONS_DAY_06: Record<string, KanjiAnimSpec> = {
   },
   代: {
     label: 'Passing the baton to the next era',
+    image: '/images/kanji/day-06/dai.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(99, 102, 241, 0.14)',
     picture: (
       <g>
@@ -362,6 +388,8 @@ export const KANJI_ANIMATIONS_DAY_06: Record<string, KanjiAnimSpec> = {
   },
   私: {
     label: 'Hugging grain close = I / Me',
+    image: '/images/kanji/day-06/watashi.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(245, 158, 11, 0.15)',
     picture: (
       <g>
@@ -384,6 +412,8 @@ export const KANJI_ANIMATIONS_DAY_06: Record<string, KanjiAnimSpec> = {
   },
   立: {
     label: 'Person standing tall on ground',
+    image: '/images/kanji/day-06/tatsu.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(16, 185, 129, 0.14)',
     picture: (
       <g>
@@ -405,6 +435,8 @@ export const KANJI_ANIMATIONS_DAY_06: Record<string, KanjiAnimSpec> = {
   },
   物: {
     label: 'An item / thing you can hold',
+    image: '/images/kanji/day-06/mono.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(255, 94, 58, 0.14)',
     picture: (
       <g>
@@ -427,6 +459,8 @@ export const KANJI_ANIMATIONS_DAY_06: Record<string, KanjiAnimSpec> = {
   },
   田: {
     label: 'Rice field divided into 4 plots',
+    image: '/images/kanji/day-06/ta.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(34, 197, 94, 0.18)',
     picture: (
       <g>
@@ -452,6 +486,8 @@ export const KANJI_ANIMATIONS_DAY_06: Record<string, KanjiAnimSpec> = {
   },
   体: {
     label: 'Person (亻) + Trunk (本) = Body',
+    image: '/images/kanji/day-06/karada.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(59, 130, 246, 0.15)',
     picture: (
       <g>
@@ -474,6 +510,8 @@ export const KANJI_ANIMATIONS_DAY_06: Record<string, KanjiAnimSpec> = {
   },
   動: {
     label: 'Power (力) moving something heavy',
+    image: '/images/kanji/day-06/ugoku.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(255, 94, 58, 0.15)',
     picture: (
       <g>
@@ -504,6 +542,8 @@ export const KANJI_ANIMATIONS_DAY_06: Record<string, KanjiAnimSpec> = {
   },
   社: {
     label: 'Shrine / Company on the land',
+    image: '/images/kanji/day-06/shrine.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(245, 158, 11, 0.15)',
     picture: (
       <g>

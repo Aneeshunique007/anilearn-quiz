@@ -70,7 +70,7 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
     const raw = initialFilterParts[1];
     if (!raw || raw === 'ALL') return 'ALL';
     const num = Number(raw);
-    return Number.isFinite(num) && num >= 1 && num <= 27 ? num : 'ALL';
+    return Number.isFinite(num) && num >= 1 && num <= KANJI_WORKBOOK_DAYS.length ? num : 'ALL';
   });
   const direction: QuizDirection = 'kanji-to-meaning';
   const [showReadings, setShowReadings] = useState<boolean>(false);
@@ -96,6 +96,7 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
   const [showChart, setShowChart] = useState<boolean>(false);
   const [showVisualCards, setShowVisualCards] = useState<boolean>(false);
   const [dayDropdownOpen, setDayDropdownOpen] = useState<boolean>(false);
+  const [dayLevelFilter, setDayLevelFilter] = useState<'ALL' | LevelFilter>('ALL');
   const dayDropdownRef = useRef<HTMLDivElement | null>(null);
   const [studyHeaderSlot, setStudyHeaderSlot] = useState<HTMLDivElement | null>(null);
 
@@ -558,6 +559,45 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
                       : 'bg-white border-slate-200 shadow-slate-900/15'
                   }`}
                 >
+                  {/* JLPT Level Filter Tabs inside Day Dropdown */}
+                  <div className="grid grid-cols-4 gap-1 mb-2">
+                    {(['ALL', 'N5', 'N4', 'N3'] as const).map((lvl) => {
+                      const active = dayLevelFilter === lvl;
+                      return (
+                        <button
+                          key={lvl}
+                          type="button"
+                          onClick={() => {
+                            audio.playClick();
+                            setDayLevelFilter(lvl);
+                            if (lvl !== 'ALL') {
+                              setLevel(lvl);
+                              if (
+                                selectedDay !== 'ALL' &&
+                                !KANJI_WORKBOOK_DAYS.some(
+                                  (d) =>
+                                    d.day === selectedDay &&
+                                    d.kanji[0]?.level === lvl
+                                )
+                              ) {
+                                setSelectedDay('ALL');
+                              }
+                            }
+                          }}
+                          className={`py-1 rounded-lg text-[11px] font-bold border transition cursor-pointer ${
+                            active
+                              ? 'bg-[#FF5E3A] text-white border-[#FF5E3A]'
+                              : theme === 'dark'
+                              ? 'bg-[#0E0E12] border-slate-800 text-slate-300 hover:border-[#FF5E3A]'
+                              : 'bg-[#FAF7F5] border-slate-200 text-slate-700 hover:border-[#FF5E3A]'
+                          }`}
+                        >
+                          {lvl === 'ALL' ? 'All' : lvl}
+                        </button>
+                      );
+                    })}
+                  </div>
+
                   <button
                     type="button"
                     onClick={() => {
@@ -565,7 +605,7 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
                       setSelectedDay('ALL');
                       setDayDropdownOpen(false);
                     }}
-                    className={`w-full mb-2 px-3 py-1.5 rounded-xl border text-xs font-bold text-left transition cursor-pointer ${
+                    className={`w-full mb-2 px-3 py-1.5 rounded-xl border text-xs font-bold text-left transition cursor-pointer flex items-center justify-between ${
                       selectedDay === 'ALL'
                         ? 'bg-[#FF5E3A] text-white border-[#FF5E3A]'
                         : theme === 'dark'
@@ -573,17 +613,32 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
                         : 'bg-[#FAF7F5] border-slate-200 text-[#1A1A1F] hover:border-[#FF5E3A]'
                     }`}
                   >
-                    All Days (Workbook)
+                    <span>
+                      {dayLevelFilter === 'ALL'
+                        ? 'All Days (Workbook)'
+                        : `All ${dayLevelFilter} Kanji`}
+                    </span>
+                    <span className="text-[10px] font-mono opacity-80">
+                      {dayLevelFilter === 'ALL'
+                        ? `${byLevel[level].length} (${level})`
+                        : `${byLevel[dayLevelFilter].length}`}
+                    </span>
                   </button>
                   <div className="grid grid-cols-3 gap-1.5 max-h-60 overflow-y-auto pr-0.5">
-                    {KANJI_WORKBOOK_DAYS.map((d) => {
+                    {KANJI_WORKBOOK_DAYS.filter(
+                      (d) =>
+                        dayLevelFilter === 'ALL' ||
+                        d.kanji[0]?.level === dayLevelFilter
+                    ).map((d) => {
                       const isSel = selectedDay === d.day;
+                      const dayLvl = d.kanji[0]?.level;
                       return (
                         <button
                           key={d.day}
                           type="button"
                           onClick={() => {
                             audio.playClick();
+                            if (dayLvl) setLevel(dayLvl);
                             setSelectedDay(d.day);
                             setDayDropdownOpen(false);
                           }}
@@ -599,7 +654,7 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
                             Day {d.day}
                           </div>
                           <div className="text-[9px] font-mono leading-none mt-1 opacity-75">
-                            {d.range}
+                            {dayLvl} · {d.range}
                           </div>
                         </button>
                       );

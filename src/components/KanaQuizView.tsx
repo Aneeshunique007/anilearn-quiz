@@ -57,14 +57,7 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
   );
   const skipNextGenerateRef = React.useRef<boolean>(Boolean(savedSession));
 
-  const [category, setCategory] = useState<CategoryFilter>(
-    savedSession?.filter === 'study-cards' ||
-      savedSession?.filter === 'all-letters' ||
-      savedSession?.filter === 'dakuten' ||
-      savedSession?.filter === 'yoon'
-      ? savedSession.filter
-      : 'basic'
-  );
+  const [category, setCategory] = useState<CategoryFilter>('study-cards');
   const direction: QuizDirection = 'kana-to-romaji';
 
   const [questions, setQuestions] = useState<QuestionItem[]>(savedSession?.questions || []);
@@ -410,7 +403,7 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
 
         {/* Filter Rows */}
         <div
-          className="mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-1.5"
+          className="relative mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-1.5"
         >
           <FilterDropdown<CategoryFilter>
             value={category}

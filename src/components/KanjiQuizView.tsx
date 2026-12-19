@@ -94,7 +94,7 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
   const [detailModalOpen, setDetailModalOpen] = useState<boolean>(false);
   const [activeKanjiDetail, setActiveKanjiDetail] = useState<KanjiDetailsData | null>(null);
   const [showChart, setShowChart] = useState<boolean>(false);
-  const [showVisualCards, setShowVisualCards] = useState<boolean>(false);
+  const [showVisualCards, setShowVisualCards] = useState<boolean>(true);
   const [dayDropdownOpen, setDayDropdownOpen] = useState<boolean>(false);
   const [dayLevelFilter, setDayLevelFilter] = useState<'ALL' | LevelFilter>('ALL');
   const dayDropdownRef = useRef<HTMLDivElement | null>(null);
@@ -472,7 +472,7 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
         </div>
 
         <div
-          className="mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-1.5"
+          className="relative mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-1.5"
         >
           {/* JLPT Level, View Mode & Workbook Day Dropdowns */}
           <div className="flex items-center gap-1.5 min-w-0">
@@ -525,7 +525,7 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
               ]}
             />
 
-            <div className="relative" ref={dayDropdownRef}>
+            <div className="sm:relative" ref={dayDropdownRef}>
               <button
                 type="button"
                 aria-label="Workbook Day Filter"
@@ -553,7 +553,7 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
 
               {dayDropdownOpen && (
                 <div
-                  className={`absolute left-0 sm:left-auto sm:right-0 top-full mt-2 z-40 w-[290px] sm:w-[340px] rounded-2xl border p-2.5 shadow-2xl ${
+                  className={`absolute left-0 right-0 sm:left-auto sm:right-0 top-full mt-2 z-40 sm:w-[340px] rounded-2xl border p-2.5 shadow-2xl ${
                     theme === 'dark'
                       ? 'bg-[#17171C] border-slate-700 shadow-black/60'
                       : 'bg-white border-slate-200 shadow-slate-900/15'

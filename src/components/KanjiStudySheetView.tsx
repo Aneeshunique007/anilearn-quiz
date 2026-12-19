@@ -128,7 +128,7 @@ export const KanjiStudySheetView: React.FC<KanjiStudySheetViewProps> = ({
 
   const selectorControls = (
     <>
-      <div className="relative flex items-center gap-1.5" ref={dropdownRef}>
+      <div className="sm:relative flex items-center gap-1.5" ref={dropdownRef}>
         <button
           type="button"
           onClick={() => {
@@ -166,7 +166,7 @@ export const KanjiStudySheetView: React.FC<KanjiStudySheetViewProps> = ({
         {/* Compact Themed Grid Popover */}
         {dropdownOpen && (
           <div
-            className={`absolute right-0 sm:left-0 sm:right-auto top-full mt-2 z-40 w-[280px] sm:w-[360px] rounded-2xl border p-2.5 shadow-2xl ${
+            className={`absolute left-0 right-0 sm:left-auto sm:right-0 top-full mt-2 z-40 sm:w-[360px] rounded-2xl border p-2.5 shadow-2xl ${
               isDark
                 ? 'bg-[#17171C] border-slate-700 shadow-black/60'
                 : 'bg-white border-slate-200 shadow-slate-900/15'

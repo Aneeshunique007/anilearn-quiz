@@ -134,31 +134,6 @@ export const KANJI_ANIMATIONS_DAY_10: Record<string, KanjiAnimSpec> = {
       { d: 'M24 36 L24 76 C24 84, 82 84, 86 70', len: 108 },
     ],
   },
-  '帰': {
-    label: 'Sweeping with a Broom When Returning Home',
-    bgGlow: 'rgba(16, 185, 129, 0.14)',
-    picture: (
-      <g>
-        <ellipse cx="50" cy="87" rx="34" ry="3.5" fill="#0f172a" fillOpacity="0.14" />
-        <rect x="17" y="24" width="6" height="42" rx="3" fill="#16a34a" />
-        <path d="M34 14 L34 52 C34 68, 28 78, 18 85" stroke="#15803d" strokeWidth="5.5" strokeLinecap="round" fill="none" />
-        <rect x="46" y="19" width="36" height="24" rx="5" fill="#bae6fd" stroke="#0284c7" strokeWidth="2" />
-        <rect x="46" y="52" width="36" height="32" rx="5" fill="#dbeafe" stroke="#0369a1" strokeWidth="2" />
-      </g>
-    ),
-    strokes: [
-      { d: 'M20 26 L20 66', len: 40 },
-      { d: 'M34 14 L34 52 C34 68, 28 78, 18 86', len: 78 },
-      { d: 'M48 20 L80 20 L80 42', len: 54 },
-      { d: 'M48 31 L80 31', len: 32 },
-      { d: 'M44 42 L82 42', len: 38 },
-      { d: 'M44 50 L42 60', len: 10 },
-      { d: 'M44 50 L86 50 L84 60', len: 52 },
-      { d: 'M48 62 L48 82', len: 20 },
-      { d: 'M48 62 L80 62 L80 80 C80 84, 74 84, 70 80', len: 62 },
-      { d: 'M64 50 L64 88', len: 38 },
-    ],
-  },
   '歩': {
     label: 'Two Footsteps Walking One After Another (Walk)',
     bgGlow: 'rgba(16, 185, 129, 0.14)',
@@ -224,28 +199,6 @@ export const KANJI_ANIMATIONS_DAY_10: Record<string, KanjiAnimSpec> = {
       { d: 'M68 58 L84 84', len: 30 },
     ],
   },
-  '店': {
-    label: 'Shop Counter Under a Roof (Shop)',
-    bgGlow: 'rgba(249, 115, 22, 0.14)',
-    picture: (
-      <g>
-        <ellipse cx="50" cy="86" rx="34" ry="3.5" fill="#0f172a" fillOpacity="0.14" />
-        <path d="M52 12 L52 24 M22 24 L84 24 M22 24 C22 56, 18 72, 12 85" stroke="#c2410c" strokeWidth="6" strokeLinecap="round" fill="none" />
-        <path d="M54 30 L54 56 M54 42 L80 42" stroke="#f97316" strokeWidth="5.5" strokeLinecap="round" />
-        <rect x="33" y="55" width="44" height="29" rx="6" fill="#fed7aa" stroke="#ea580c" strokeWidth="2.2" />
-      </g>
-    ),
-    strokes: [
-      { d: 'M52 12 L52 24', len: 12 },
-      { d: 'M22 24 L84 24', len: 62 },
-      { d: 'M22 24 C22 56, 18 72, 12 86', len: 66 },
-      { d: 'M54 30 L54 56', len: 26 },
-      { d: 'M54 42 L80 42', len: 26 },
-      { d: 'M34 56 L34 84', len: 28 },
-      { d: 'M34 56 L76 56 L76 84', len: 70 },
-      { d: 'M34 84 L76 84', len: 42 },
-    ],
-  },
   '町': {
     label: 'Rice Field Next to a Street Nail (Town)',
     bgGlow: 'rgba(16, 185, 129, 0.14)',
@@ -308,47 +261,6 @@ export const KANJI_ANIMATIONS_DAY_10: Record<string, KanjiAnimSpec> = {
       { d: 'M18 48 L82 48 L78 60', len: 76 },
       { d: 'M40 58 C38 72, 30 82, 16 88', len: 42 },
       { d: 'M60 58 L60 78 C60 86, 84 86, 86 72', len: 56 },
-    ],
-  },
-  '待': {
-    label: 'Footsteps Waiting Outside the Temple (Wait)',
-    bgGlow: 'rgba(16, 185, 129, 0.14)',
-    picture: (
-      <g>
-        <ellipse cx="50" cy="87" rx="34" ry="3.5" fill="#0f172a" fillOpacity="0.14" />
-        <path d="M32 16 L16 34 M34 34 L14 56 M24 46 L24 85" stroke="#16a34a" strokeWidth="5.5" strokeLinecap="round" />
-        <path d="M46 28 L82 28 M64 14 L64 42 M42 42 L86 42 M42 58 L86 58 M72 42 L72 84 C72 87, 66 87, 62 83" stroke="#059669" strokeWidth="5.5" strokeLinecap="round" fill="none" />
-      </g>
-    ),
-    strokes: [
-      { d: 'M32 16 L16 34', len: 24 },
-      { d: 'M34 34 L14 56', len: 30 },
-      { d: 'M24 46 L24 86', len: 40 },
-      { d: 'M48 28 L82 28', len: 34 },
-      { d: 'M64 14 L64 42', len: 28 },
-      { d: 'M42 42 L86 42', len: 44 },
-      { d: 'M42 58 L86 58', len: 44 },
-      { d: 'M72 42 L72 84 C72 88, 66 88, 62 84', len: 56 },
-      { d: 'M48 66 L58 76', len: 14 },
-    ],
-  },
-  '古': {
-    label: 'Ten Generations Told by Mouth (Old)',
-    bgGlow: 'rgba(245, 158, 11, 0.14)',
-    picture: (
-      <g>
-        <ellipse cx="50" cy="86" rx="28" ry="3.5" fill="#0f172a" fillOpacity="0.14" />
-        <rect x="16" y="27" width="68" height="7" rx="3.5" fill="#92400e" />
-        <rect x="46.5" y="12" width="7" height="42" rx="3.5" fill="#78350f" />
-        <rect x="27" y="53" width="46" height="32" rx="7" fill="#fde68a" stroke="#b45309" strokeWidth="2.2" />
-      </g>
-    ),
-    strokes: [
-      { d: 'M16 30 L84 30', len: 68 },
-      { d: 'M50 12 L50 54', len: 42 },
-      { d: 'M28 54 L28 84', len: 30 },
-      { d: 'M28 54 L72 54 L72 84', len: 74 },
-      { d: 'M28 84 L72 84', len: 44 },
     ],
   },
   '始': {

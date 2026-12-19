@@ -213,35 +213,6 @@ export const KANJI_ANIMATIONS_DAY_13: Record<string, KanjiAnimSpec> = {
       { d: 'M36 44 L56 58', len: 24 },
     ],
   },
-  '魚': {
-    label: 'Swimming Fish With Scales and Tail (Fish)',
-    bgGlow: '#ecfeff',
-    picture: (
-      <g>
-        <path d="M44 12 L26 30 M40 20 L66 20 L54 34" stroke="#0284c7" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-        <rect x="24" y="34" width="52" height="34" rx="8" fill="#bae6fd" stroke="#0369a1" strokeWidth="3.5" />
-        <line x1="50" y1="34" x2="50" y2="68" stroke="#0369a1" strokeWidth="3" />
-        <line x1="24" y1="51" x2="76" y2="51" stroke="#0369a1" strokeWidth="3" />
-        <circle cx="20" cy="80" r="4" fill="#38bdf8" />
-        <circle cx="40" cy="80" r="4" fill="#0ea5e9" />
-        <circle cx="60" cy="80" r="4" fill="#0ea5e9" />
-        <circle cx="80" cy="80" r="4" fill="#38bdf8" />
-      </g>
-    ),
-    strokes: [
-      { d: 'M44 12 C38 20, 30 26, 22 32', len: 29 },
-      { d: 'M40 20 L64 20 L52 34', len: 42 },
-      { d: 'M24 34 L24 68', len: 34 },
-      { d: 'M24 34 L76 34 L76 68', len: 86 },
-      { d: 'M50 34 L50 68', len: 34 },
-      { d: 'M24 51 L76 51', len: 52 },
-      { d: 'M24 68 L76 68', len: 52 },
-      { d: 'M20 76 L14 86', len: 12 },
-      { d: 'M40 76 L40 86', len: 10 },
-      { d: 'M60 76 L62 86', len: 10 },
-      { d: 'M76 76 L84 86', len: 13 },
-    ],
-  },
   '借': {
     label: 'Person Borrowing From Old Times (Borrow)',
     bgGlow: '#f0f9ff',
@@ -289,32 +260,6 @@ export const KANJI_ANIMATIONS_DAY_13: Record<string, KanjiAnimSpec> = {
       { d: 'M54 22 C54 54, 48 72, 38 86', len: 66 },
       { d: 'M54 44 L80 44 C74 64, 64 78, 48 86', len: 76 },
       { d: 'M58 52 C66 68, 76 78, 88 86', len: 46 },
-    ],
-  },
-  '駅': {
-    label: 'Train Station Where Horses Used to Stop (Station)',
-    bgGlow: '#f1f5f9',
-    picture: (
-      <g>
-        <path d="M16 18 L40 18 M16 18 L16 58 L42 58 C42 74, 38 84, 32 84 M28 18 L28 58" stroke="#475569" strokeWidth="3.5" strokeLinecap="round" fill="none" />
-        <path d="M52 22 L82 22 L82 48 L52 48 M52 22 C52 54, 48 72, 38 86 M64 48 C70 66, 78 78, 88 86" stroke="#0284c7" strokeWidth="4.5" strokeLinecap="round" fill="none" />
-      </g>
-    ),
-    strokes: [
-      { d: 'M16 18 L40 18', len: 24 },
-      { d: 'M16 18 L16 58', len: 40 },
-      { d: 'M28 18 L28 58', len: 40 },
-      { d: 'M16 31 L38 31', len: 22 },
-      { d: 'M16 44 L38 44', len: 22 },
-      { d: 'M16 58 L42 58 C42 74, 38 84, 32 82', len: 52 },
-      { d: 'M12 68 L10 78', len: 10 },
-      { d: 'M20 68 L20 78', len: 10 },
-      { d: 'M28 66 L30 74', len: 8 },
-      { d: 'M36 64 L38 72', len: 8 },
-      { d: 'M52 22 L82 22 L82 48', len: 56 },
-      { d: 'M52 48 L82 48', len: 30 },
-      { d: 'M52 22 C52 54, 48 72, 38 86', len: 66 },
-      { d: 'M64 48 C70 66, 78 78, 88 86', len: 45 },
     ],
   },
   '昼': {

@@ -26,34 +26,6 @@ export const KANJI_ANIMATIONS_DAY_11: Record<string, KanjiAnimSpec> = {
       { d: 'M64 56 C70 70, 78 80, 88 86', len: 38 },
     ],
   },
-  '買': {
-    label: 'Shopping Net Over Shell Money (Buy)',
-    bgGlow: 'rgba(249, 115, 22, 0.14)',
-    picture: (
-      <g>
-        <ellipse cx="50" cy="87" rx="30" ry="3.5" fill="#0f172a" fillOpacity="0.14" />
-        <rect x="19" y="13" width="62" height="20" rx="5" fill="#fed7aa" stroke="#ea580c" strokeWidth="2" />
-        <line x1="40" y1="13" x2="40" y2="33" stroke="#c2410c" strokeWidth="2.5" />
-        <line x1="60" y1="13" x2="60" y2="33" stroke="#c2410c" strokeWidth="2.5" />
-        <rect x="27" y="37" width="46" height="35" rx="6" fill="#fde68a" stroke="#d97706" strokeWidth="2" />
-        <path d="M40 76 L24 87 M60 76 L76 87" stroke="#b45309" strokeWidth="5.5" strokeLinecap="round" />
-      </g>
-    ),
-    strokes: [
-      { d: 'M20 14 L20 32', len: 18 },
-      { d: 'M20 14 L80 14 L80 32', len: 78 },
-      { d: 'M40 14 L40 32', len: 18 },
-      { d: 'M60 14 L60 32', len: 18 },
-      { d: 'M20 32 L80 32', len: 60 },
-      { d: 'M28 40 L28 72', len: 32 },
-      { d: 'M28 40 L72 40 L72 72', len: 76 },
-      { d: 'M28 50 L72 50', len: 44 },
-      { d: 'M28 61 L72 61', len: 44 },
-      { d: 'M28 72 L72 72', len: 44 },
-      { d: 'M40 76 L24 88', len: 20 },
-      { d: 'M60 76 L76 88', len: 20 },
-    ],
-  },
   '病': {
     label: 'Resting in a Sickbed Under a Roof (Illness)',
     bgGlow: 'rgba(220, 38, 38, 0.14)',
@@ -357,56 +329,6 @@ export const KANJI_ANIMATIONS_DAY_11: Record<string, KanjiAnimSpec> = {
       { d: 'M18 84 L82 84', len: 64 },
     ],
   },
-  '黒': {
-    label: 'Soot From Four Fire Sparks (Black)',
-    bgGlow: 'rgba(100, 116, 139, 0.16)',
-    picture: (
-      <g>
-        <ellipse cx="50" cy="87" rx="32" ry="3.5" fill="#0f172a" fillOpacity="0.14" />
-        <rect x="23" y="15" width="54" height="30" rx="6" fill="#94a3b8" stroke="#1e293b" strokeWidth="2" />
-        <rect x="47" y="16" width="6" height="54" rx="3" fill="#1e293b" />
-        <path d="M24 56 L76 56 M16 70 L84 70" stroke="#334155" strokeWidth="5" strokeLinecap="round" />
-        <circle cx="24" cy="82" r="4.5" fill="#ef4444" />
-        <circle cx="42" cy="82" r="4.5" fill="#f97316" />
-        <circle cx="58" cy="82" r="4.5" fill="#f97316" />
-        <circle cx="76" cy="82" r="4.5" fill="#ef4444" />
-      </g>
-    ),
-    strokes: [
-      { d: 'M24 16 L24 44', len: 28 },
-      { d: 'M24 16 L76 16 L76 44', len: 80 },
-      { d: 'M24 30 L76 30', len: 52 },
-      { d: 'M24 44 L76 44', len: 52 },
-      { d: 'M50 16 L50 70', len: 54 },
-      { d: 'M24 56 L76 56', len: 52 },
-      { d: 'M16 70 L84 70', len: 68 },
-      { d: 'M24 76 L18 86', len: 12 },
-      { d: 'M42 76 L42 86', len: 10 },
-      { d: 'M58 76 L60 86', len: 10 },
-      { d: 'M74 76 L82 86', len: 13 },
-    ],
-  },
-  '花': {
-    label: 'Blooming Flower Plant With Grass (Flower)',
-    bgGlow: 'rgba(236, 72, 153, 0.15)',
-    picture: (
-      <g>
-        <ellipse cx="50" cy="87" rx="34" ry="3.5" fill="#0f172a" fillOpacity="0.14" />
-        <path d="M14 26 L86 26 M34 12 L34 36 M66 12 L66 36" stroke="#16a34a" strokeWidth="5.5" strokeLinecap="round" />
-        <path d="M36 40 C28 54, 18 64, 12 70 M28 54 L28 85" stroke="#ec4899" strokeWidth="5.5" strokeLinecap="round" fill="none" />
-        <path d="M82 48 L56 64 M56 40 L56 78 C56 85, 84 85, 86 72" stroke="#f43f5e" strokeWidth="5.5" strokeLinecap="round" fill="none" />
-      </g>
-    ),
-    strokes: [
-      { d: 'M14 26 L86 26', len: 72 },
-      { d: 'M34 12 L34 36', len: 24 },
-      { d: 'M66 12 L66 36', len: 24 },
-      { d: 'M36 40 C28 54, 18 64, 12 70', len: 42 },
-      { d: 'M28 54 L28 86', len: 32 },
-      { d: 'M82 48 L56 64', len: 30 },
-      { d: 'M56 40 L56 78 C56 86, 84 86, 86 72', len: 78 },
-    ],
-  },
   '英': {
     label: 'Bright Hero Flower Standing Tall (English)',
     bgGlow: 'rgba(59, 130, 246, 0.14)',
@@ -447,29 +369,6 @@ export const KANJI_ANIMATIONS_DAY_11: Record<string, KanjiAnimSpec> = {
       { d: 'M50 60 L74 60', len: 24 },
       { d: 'M30 56 C26 68, 20 78, 12 86', len: 36 },
       { d: 'M26 68 C46 78, 66 84, 88 86', len: 68 },
-    ],
-  },
-  '青': {
-    label: 'Green Sprout Above Clear Blue Water (Blue)',
-    bgGlow: 'rgba(59, 130, 246, 0.15)',
-    picture: (
-      <g>
-        <ellipse cx="50" cy="87" rx="28" ry="3.5" fill="#0f172a" fillOpacity="0.14" />
-        <path d="M22 22 L78 22 M26 34 L74 34 M14 46 L86 46 M50 12 L50 46" stroke="#16a34a" strokeWidth="5" strokeLinecap="round" />
-        <rect x="29" y="53" width="42" height="33" rx="6" fill="#93c5fd" stroke="#0284c7" strokeWidth="2.2" />
-        <line x1="31" y1="65" x2="69" y2="65" stroke="#0369a1" strokeWidth="2.5" />
-        <line x1="31" y1="76" x2="69" y2="76" stroke="#0369a1" strokeWidth="2.5" />
-      </g>
-    ),
-    strokes: [
-      { d: 'M22 22 L78 22', len: 56 },
-      { d: 'M26 34 L74 34', len: 48 },
-      { d: 'M50 12 L50 46', len: 34 },
-      { d: 'M14 46 L86 46', len: 72 },
-      { d: 'M30 54 L30 86', len: 32 },
-      { d: 'M30 54 L70 54 L70 84 C70 88, 64 88, 60 84', len: 80 },
-      { d: 'M30 66 L70 66', len: 40 },
-      { d: 'M30 76 L70 76', len: 40 },
     ],
   },
 };

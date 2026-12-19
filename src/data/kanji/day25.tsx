@@ -44,28 +44,6 @@ export const KANJI_ANIMATIONS_DAY_25: Record<string, KanjiAnimSpec> = {
       { d: 'M20 82 L80 82', len: 60 },
     ],
   },
-  '耳': {
-    label: 'Listening Ear Shaped Like a Frame (Ear)',
-    bgGlow: '#fef3c7',
-    picture: (
-      <g>
-        <line x1="16" y1="22" x2="84" y2="22" stroke="#d97706" strokeWidth="5" strokeLinecap="round" />
-        <line x1="30" y1="22" x2="30" y2="74" stroke="#b45309" strokeWidth="4.5" strokeLinecap="round" />
-        <line x1="70" y1="22" x2="70" y2="88" stroke="#b45309" strokeWidth="5" strokeLinecap="round" />
-        <line x1="30" y1="40" x2="70" y2="40" stroke="#d97706" strokeWidth="4" />
-        <line x1="30" y1="56" x2="70" y2="56" stroke="#d97706" strokeWidth="4" />
-        <line x1="16" y1="78" x2="84" y2="66" stroke="#92400e" strokeWidth="5" strokeLinecap="round" />
-      </g>
-    ),
-    strokes: [
-      { d: 'M16 22 L84 22', len: 68 },
-      { d: 'M30 22 L30 74', len: 52 },
-      { d: 'M70 22 L70 88', len: 66 },
-      { d: 'M30 40 L70 40', len: 40 },
-      { d: 'M30 56 L70 56', len: 40 },
-      { d: 'M16 78 L84 66', len: 69 },
-    ],
-  },
   '完': {
     label: 'Finished Roof Completely Built (Complete)',
     bgGlow: '#ecfdf5',

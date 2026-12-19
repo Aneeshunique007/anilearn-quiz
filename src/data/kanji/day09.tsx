@@ -64,27 +64,6 @@ export const KANJI_ANIMATIONS_DAY_09: Record<string, KanjiAnimSpec> = {
       { d: 'M58 30 L58 76 C58 84, 84 84, 86 70', len: 82 },
     ],
   },
-  '安': {
-    label: 'Safe Home Under a Roof (Safe / Cheap)',
-    bgGlow: 'rgba(245, 158, 11, 0.15)',
-    picture: (
-      <g>
-        <ellipse cx="50" cy="87" rx="32" ry="3.5" fill="#0f172a" fillOpacity="0.14" />
-        <path d="M16 36 L50 14 L84 36 Z" fill="#f59e0b" stroke="#b45309" strokeWidth="1.5" strokeLinejoin="round" />
-        <rect x="24" y="36" width="52" height="48" rx="6" fill="#fef3c7" stroke="#d97706" strokeWidth="1.8" />
-        <circle cx="50" cy="54" r="9" fill="#fdba74" stroke="#9a3412" strokeWidth="1.3" />
-        <path d="M36 78 C36 68, 64 68, 64 78" fill="#fb923c" stroke="#c2410c" strokeWidth="1.3" />
-      </g>
-    ),
-    strokes: [
-      { d: 'M50 12 L50 24', len: 12 },
-      { d: 'M18 24 L18 38', len: 14 },
-      { d: 'M18 24 L82 24 L78 38', len: 78 },
-      { d: 'M48 32 C42 52, 34 64, 26 70 C44 74, 62 80, 76 88', len: 92 },
-      { d: 'M68 46 C62 68, 44 82, 22 88', len: 66 },
-      { d: 'M14 54 L86 54', len: 72 },
-    ],
-  },
   '親': {
     label: 'Parent Standing Watching Child (Parent)',
     bgGlow: 'rgba(16, 185, 129, 0.14)',
@@ -269,26 +248,6 @@ export const KANJI_ANIMATIONS_DAY_09: Record<string, KanjiAnimSpec> = {
       { d: 'M50 60 L50 86 C50 88, 44 88, 40 84', len: 36 },
       { d: 'M30 68 L16 82', len: 20 },
       { d: 'M70 68 L84 82', len: 20 },
-    ],
-  },
-  '足': {
-    label: 'Kneecap and Foot Stepping Forward',
-    bgGlow: 'rgba(245, 158, 11, 0.15)',
-    picture: (
-      <g>
-        <ellipse cx="50" cy="87" rx="34" ry="3.5" fill="#0f172a" fillOpacity="0.14" />
-        <rect x="29" y="16" width="42" height="23" rx="7" fill="#fde68a" stroke="#d97706" strokeWidth="2" />
-        <path d="M50 39 L50 76 M50 56 L76 56 M30 50 C26 68, 20 78, 12 85 M26 66 C44 76, 66 84, 88 85" stroke="#b45309" strokeWidth="6" strokeLinecap="round" fill="none" />
-      </g>
-    ),
-    strokes: [
-      { d: 'M30 18 L30 38', len: 20 },
-      { d: 'M30 18 L70 18 L70 38', len: 60 },
-      { d: 'M30 38 L70 38', len: 40 },
-      { d: 'M50 38 L50 76', len: 38 },
-      { d: 'M50 56 L76 56', len: 26 },
-      { d: 'M30 50 C26 68, 20 78, 14 86', len: 38 },
-      { d: 'M26 64 C44 76, 66 84, 88 86', len: 68 },
     ],
   },
   '品': {
@@ -479,28 +438,6 @@ export const KANJI_ANIMATIONS_DAY_09: Record<string, KanjiAnimSpec> = {
       { d: 'M58 42 L78 42 C70 64, 56 78, 38 86', len: 74 },
       { d: 'M54 52 L66 60', len: 14 },
       { d: 'M50 56 C62 70, 74 80, 88 86', len: 48 },
-    ],
-  },
-  '空': {
-    label: 'Open Space Below the Sky Cave (Sky)',
-    bgGlow: 'rgba(14, 165, 233, 0.15)',
-    picture: (
-      <g>
-        <ellipse cx="50" cy="86" rx="34" ry="3.5" fill="#0f172a" fillOpacity="0.14" />
-        <path d="M18 36 L18 24 L82 24 L82 36" stroke="#0ea5e9" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-        <path d="M38 30 L22 50 M62 30 L78 48" stroke="#38bdf8" strokeWidth="5.5" strokeLinecap="round" />
-        <path d="M26 58 L74 58 M50 58 L50 84 M16 84 L84 84" stroke="#0369a1" strokeWidth="6" strokeLinecap="round" />
-      </g>
-    ),
-    strokes: [
-      { d: 'M50 12 L50 24', len: 12 },
-      { d: 'M18 24 L18 38', len: 14 },
-      { d: 'M18 24 L82 24 L78 38', len: 78 },
-      { d: 'M38 30 C32 40, 24 48, 16 52', len: 30 },
-      { d: 'M62 30 L62 44 C62 48, 76 48, 80 44', len: 36 },
-      { d: 'M26 58 L74 58', len: 48 },
-      { d: 'M50 58 L50 84', len: 26 },
-      { d: 'M16 84 L84 84', len: 68 },
     ],
   },
   '有': {

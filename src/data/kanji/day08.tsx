@@ -21,56 +21,6 @@ export const KANJI_ANIMATIONS_DAY_08: Record<string, KanjiAnimSpec> = {
       { d: 'M56 46 C68 54, 78 62, 86 70', len: 42 },
     ],
   },
-  '口': {
-    label: 'Wide Open Mouth',
-    bgGlow: 'rgba(244, 63, 94, 0.14)',
-    picture: (
-      <g>
-        <defs>
-          <radialGradient id="kma-d8-kuchi-in" cx="50%" cy="35%" r="65%">
-            <stop offset="0%" stopColor="#fb7185" />
-            <stop offset="100%" stopColor="#9f1239" />
-          </radialGradient>
-        </defs>
-        <ellipse cx="50" cy="84" rx="28" ry="3.5" fill="#0f172a" fillOpacity="0.14" />
-        <rect x="19" y="21" width="62" height="56" rx="15" fill="url(#kma-d8-kuchi-in)" stroke="#881337" strokeWidth="2.5" />
-        <rect x="29" y="28" width="42" height="9" rx="3" fill="#ffffff" />
-        <ellipse cx="50" cy="64" rx="16" ry="8" fill="#fda4af" />
-      </g>
-    ),
-    strokes: [
-      { d: 'M24 26 L28 76', len: 52 },
-      { d: 'M24 26 L76 26 L72 72', len: 98 },
-      { d: 'M28 72 L72 72', len: 44 },
-    ],
-  },
-  '多': {
-    label: 'Two Crescent Moons Stacked (Many)',
-    bgGlow: 'rgba(59, 130, 246, 0.15)',
-    picture: (
-      <g>
-        <defs>
-          <radialGradient id="kma-d8-ooi-sky" cx="45%" cy="40%" r="65%">
-            <stop offset="0%" stopColor="#312e81" />
-            <stop offset="100%" stopColor="#0f172a" />
-          </radialGradient>
-        </defs>
-        <circle cx="50" cy="50" r="36" fill="url(#kma-d8-ooi-sky)" stroke="#4338ca" strokeWidth="1.8" />
-        <path d="M55 15 C41 25, 35 35, 29 43 C45 43, 59 35, 67 25 C57 27, 49 23, 55 15 Z" fill="#fde047" />
-        <path d="M59 49 C45 59, 37 69, 29 81 C47 81, 63 73, 73 61 C61 63, 53 57, 59 49 Z" fill="#f59e0b" />
-        <circle cx="28" cy="24" r="2.2" fill="#fef08a" />
-        <circle cx="76" cy="40" r="2.2" fill="#ffffff" />
-      </g>
-    ),
-    strokes: [
-      { d: 'M50 12 C42 24, 32 32, 22 38', len: 38 },
-      { d: 'M46 20 L68 20 C60 34, 44 44, 26 50', len: 68 },
-      { d: 'M36 28 L52 38', len: 20 },
-      { d: 'M54 46 C46 58, 34 68, 22 74', len: 40 },
-      { d: 'M50 54 L74 54 C64 70, 44 82, 24 88', len: 74 },
-      { d: 'M38 64 L54 74', len: 20 },
-    ],
-  },
   '野': {
     label: 'Green Rice Field Out in the Open (Field)',
     bgGlow: 'rgba(16, 185, 129, 0.15)',
@@ -363,25 +313,6 @@ export const KANJI_ANIMATIONS_DAY_08: Record<string, KanjiAnimSpec> = {
       { d: 'M40 72 L40 84', len: 12 },
       { d: 'M58 72 L60 84', len: 12 },
       { d: 'M74 72 L82 84', len: 14 },
-    ],
-  },
-  '少': {
-    label: 'Tiny Sprout Cut Short (Few / Little)',
-    bgGlow: 'rgba(16, 185, 129, 0.14)',
-    picture: (
-      <g>
-        <ellipse cx="50" cy="86" rx="28" ry="3.5" fill="#0f172a" fillOpacity="0.14" />
-        <rect x="46" y="14" width="8" height="42" rx="4" fill="#16a34a" stroke="#14532d" strokeWidth="1.2" />
-        <ellipse cx="26" cy="38" rx="11" ry="6" transform="rotate(-35 26 38)" fill="#4ade80" stroke="#14532d" strokeWidth="1.2" />
-        <ellipse cx="74" cy="38" rx="11" ry="6" transform="rotate(35 74 38)" fill="#4ade80" stroke="#14532d" strokeWidth="1.2" />
-        <path d="M74 46 C58 66, 38 78, 18 85" stroke="#15803d" strokeWidth="6.5" strokeLinecap="round" fill="none" />
-      </g>
-    ),
-    strokes: [
-      { d: 'M50 14 L50 56 C50 60, 44 60, 40 56', len: 50 },
-      { d: 'M30 28 C26 38, 20 46, 14 52', len: 28 },
-      { d: 'M68 28 C76 36, 82 44, 88 50', len: 28 },
-      { d: 'M74 44 C58 66, 38 78, 18 86', len: 70 },
     ],
   },
   '海': {

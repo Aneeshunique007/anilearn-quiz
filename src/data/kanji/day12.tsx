@@ -104,27 +104,6 @@ export const KANJI_ANIMATIONS_DAY_12: Record<string, KanjiAnimSpec> = {
       { d: 'M36 82 L88 82', len: 52 },
     ],
   },
-  '赤': {
-    label: 'Glowing Red Earth Fire Below (Red)',
-    bgGlow: 'rgba(220, 38, 38, 0.15)',
-    picture: (
-      <g>
-        <ellipse cx="50" cy="87" rx="34" ry="3.5" fill="#0f172a" fillOpacity="0.14" />
-        <path d="M22 24 L78 24 M50 12 L50 44 M14 44 L86 44" stroke="#dc2626" strokeWidth="6" strokeLinecap="round" />
-        <path d="M40 44 C38 66, 32 78, 22 85 M58 44 L58 83 C58 87, 52 87, 48 83" stroke="#b91c1c" strokeWidth="5.5" strokeLinecap="round" fill="none" />
-        <path d="M24 58 L16 74 M74 58 L84 74" stroke="#f97316" strokeWidth="5" strokeLinecap="round" />
-      </g>
-    ),
-    strokes: [
-      { d: 'M22 24 L78 24', len: 56 },
-      { d: 'M50 12 L50 44', len: 32 },
-      { d: 'M14 44 L86 44', len: 72 },
-      { d: 'M40 44 C38 66, 32 78, 22 86', len: 48 },
-      { d: 'M58 44 L58 84 C58 88, 52 88, 48 84', len: 50 },
-      { d: 'M24 58 L16 74', len: 18 },
-      { d: 'M74 58 L84 74', len: 19 },
-    ],
-  },
   '春': {
     label: 'Warm Sun Helping Spring Shoots Bloom (Spring)',
     bgGlow: 'rgba(236, 72, 153, 0.14)',
@@ -295,33 +274,6 @@ export const KANJI_ANIMATIONS_DAY_12: Record<string, KanjiAnimSpec> = {
       { d: 'M44 50 L88 50', len: 44 },
       { d: 'M56 24 C56 56, 52 74, 42 86', len: 64 },
       { d: 'M74 24 L74 86', len: 62 },
-    ],
-  },
-  '飲': {
-    label: 'Leaning Forward to Drink From a Cup (Drink)',
-    bgGlow: 'rgba(14, 165, 233, 0.14)',
-    picture: (
-      <g>
-        <ellipse cx="50" cy="87" rx="34" ry="3.5" fill="#0f172a" fillOpacity="0.14" />
-        <path d="M30 14 L12 36 M30 14 L46 28 M30 24 L30 34" stroke="#ea580c" strokeWidth="4.5" strokeLinecap="round" />
-        <rect x="19" y="35" width="22" height="22" rx="4" fill="#fed7aa" stroke="#d97706" strokeWidth="1.8" />
-        <path d="M20 56 L20 82 L40 72" stroke="#d97706" strokeWidth="4.5" strokeLinecap="round" fill="none" />
-        <path d="M62 16 L50 42 M56 32 L84 32 L76 46 M68 42 C64 62, 56 76, 44 85 M68 56 C74 68, 82 78, 90 85" stroke="#0284c7" strokeWidth="5.5" strokeLinecap="round" fill="none" />
-      </g>
-    ),
-    strokes: [
-      { d: 'M30 14 C24 24, 18 32, 12 38', len: 30 },
-      { d: 'M30 16 L46 28', len: 20 },
-      { d: 'M30 24 L30 34', len: 10 },
-      { d: 'M20 34 L40 34 L40 56', len: 42 },
-      { d: 'M20 45 L40 45', len: 20 },
-      { d: 'M20 56 L40 56', len: 20 },
-      { d: 'M20 34 L20 82 L40 72', len: 70 },
-      { d: 'M36 66 L44 78', len: 14 },
-      { d: 'M64 14 C60 28, 56 38, 50 44', len: 32 },
-      { d: 'M58 32 L84 32 L76 46', len: 42 },
-      { d: 'M68 42 C64 62, 56 76, 44 86', len: 50 },
-      { d: 'M68 56 C74 68, 82 78, 90 86', len: 37 },
     ],
   },
   '肉': {

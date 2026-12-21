@@ -1,4 +1,4 @@
-const CACHE_NAME = 'anilearn-quiz-v3';
+const CACHE_NAME = 'anilearn-quiz-v4';
 const STATIC_ASSETS = [
   '/',
   '/index.html',

@@ -1,6 +1,18 @@
 import { getKanjiDetails } from '../data/kanjiWords';
 import { getKanaDetails } from '../data/kanaWords';
+import { ALL_JLPT_WORDS_DATABASE } from '../data/wordsDatabase';
 import { KANJI_SIMPLE_SENTENCES } from '../data/kanjiSimpleSentences';
+import { KANJI_EXTRA_SENTENCES_N5 } from '../data/kanjiExtraSentencesN5';
+import { KANJI_EXTRA_SENTENCES_N4 } from '../data/kanjiExtraSentencesN4';
+import { KANJI_EXTRA_SENTENCES_N3A } from '../data/kanjiExtraSentencesN3a';
+import { KANJI_EXTRA_SENTENCES_N3B } from '../data/kanjiExtraSentencesN3b';
+
+const KANJI_EXTRA_SIMPLE_SENTENCES = {
+  ...KANJI_EXTRA_SENTENCES_N5,
+  ...KANJI_EXTRA_SENTENCES_N4,
+  ...KANJI_EXTRA_SENTENCES_N3A,
+  ...KANJI_EXTRA_SENTENCES_N3B,
+};
 import { WORD_SIMPLE_SENTENCES } from '../data/wordSimpleSentences';
 import { HIRAGANA_EXTRA_SENTENCES, KATAKANA_EXTRA_SENTENCES } from '../data/kanaExtraSentences';
 import { formatKanjiReading, getKanjiPronunciation } from './romaji';
@@ -652,7 +664,8 @@ export function getSimpleKanjiSentence(
 }
 
 /**
- * Returns 3 distinct simple sentences where ONLY `kanjiChar` appears in kanji.
+ * Returns up to 3 distinct real example sentences for `kanjiChar`
+ * (using curated sentences, kanji details, and matching JLPT word sentences).
  */
 export function getSimpleKanjiSentences(
   kanjiChar: string,
@@ -661,29 +674,43 @@ export function getSimpleKanjiSentences(
 ): SimpleSentence[] {
   const results: SimpleSentence[] = [];
   const seen = new Set<string>();
+  const seenEn = new Set<string>();
+  const isGenericTemplate = (ja: string) =>
+    ja.includes('の使い方を練習しています') ||
+    ja.includes('よく使われます') ||
+    ja.includes('よく使われる') ||
+    ja.includes('ノート に') ||
+    ja.includes('ノートに') ||
+    ja.includes('を べんきょう しました');
+
   const addUnique = (s: SimpleSentence) => {
+    if (!s.ja || isGenericTemplate(s.ja)) return;
     const key = s.ja.replace(/\s+/g, '');
-    if (!seen.has(key)) {
+    const enKey = s.en.trim().toLowerCase();
+    if (!seen.has(key) && (!enKey || !seenEn.has(enKey))) {
       seen.add(key);
+      if (enKey) seenEn.add(enKey);
       results.push(s);
     }
   };
 
   addUnique(getSimpleKanjiSentence(kanjiChar, meaning, jlpt));
 
+  const extraCurated = KANJI_EXTRA_SIMPLE_SENTENCES[kanjiChar];
+  if (extraCurated) {
+    for (const s of extraCurated) {
+      if (results.length >= 3) break;
+      addUnique(s);
+    }
+  }
+
   const details = getKanjiDetails(kanjiChar, meaning, jlpt);
   const sentences = details?.sentences || [];
 
+  // Pass 1: Prefer sentences where only `kanjiChar` appears in kanji
   for (const s of sentences) {
     if (results.length >= 3) break;
-    if (!s.sentence || !s.furigana) continue;
-    if (
-      s.sentence.includes('の使い方を練習しています') ||
-      s.sentence.includes('よく使われます') ||
-      s.sentence.includes('よく使われる')
-    ) {
-      continue;
-    }
+    if (!s.sentence || !s.furigana || isGenericTemplate(s.sentence)) continue;
     if (s.sentence.replace(/\s+/g, '').length > 40) continue;
 
     if (s.sentence.includes(kanjiChar) && getOtherKanjiCount(s.sentence, kanjiChar) === 0) {
@@ -692,97 +719,41 @@ export function getSimpleKanjiSentences(
         romaji: s.romaji || kanaToRomaji(s.furigana),
         en: s.english || '',
       });
-    } else if (s.targetWord?.includes(kanjiChar) && getOtherKanjiCount(s.targetWord, kanjiChar) === 0) {
-      const targetWord = s.targetWord.trim();
-      const candidateReadings = [
-        getKanjiPronunciation({
-          char: kanjiChar,
-          onyomi: details?.onyomi || [],
-          kunyomi: details?.kunyomi || [],
-        }),
-        ...(details?.kunyomi || []),
-        ...(details?.onyomi || []),
-      ]
-        .map((r) => formatKanjiReading(r).hiragana.replace(/[-.\s]/g, ''))
-        .filter((r) => Boolean(r) && !/[a-zA-Z]/.test(r));
-
-      for (const hiraReading of candidateReadings) {
-        if (s.furigana.includes(hiraReading)) {
-          const simplified = s.furigana.replace(hiraReading, targetWord);
-          if (simplified.includes(kanjiChar) && getOtherKanjiCount(simplified, kanjiChar) === 0) {
-            addUnique({
-              ja: simplified,
-              romaji: s.romaji || kanaToRomaji(s.furigana),
-              en: s.english || '',
-            });
-            break;
-          }
-        }
-      }
     }
   }
 
-  // Fill remaining slots up to 3 with varied, always-grammatical patterns
-  const cleanMeaning = meaning.split(',')[0].split('/')[0].trim().toLowerCase();
-  const primary = getKanjiPronunciation({
-    char: kanjiChar,
-    onyomi: details?.onyomi || [],
-    kunyomi: details?.kunyomi || [],
-  });
-  const formatted = formatKanjiReading(primary);
-  const roma = formatted.romaji.replace(/[-.\s]/g, '');
-  const shortLabel = cleanMeaning || kanjiChar;
-  const rawTarget = sentences[0]?.targetWord?.trim() || '';
-  const isVerb =
-    cleanMeaning.startsWith('to ') &&
-    /[うくぐすつぬぶむる]$/.test(rawTarget || kanjiChar);
-  const isIAdj =
-    !isVerb &&
-    rawTarget.endsWith('い') &&
-    rawTarget.length > kanjiChar.length &&
-    getOtherKanjiCount(rawTarget, kanjiChar) === 0;
-
-  // Use rawTarget for verb/i-adj when it only contains kanjiChar; otherwise use kanjiChar so romaji matches cleanly
-  const word =
-    (isVerb || isIAdj) &&
-    rawTarget &&
-    rawTarget.includes(kanjiChar) &&
-    getOtherKanjiCount(rawTarget, kanjiChar) === 0
-      ? rawTarget
-      : kanjiChar;
-
-  const okurigana = word.startsWith(kanjiChar) && word.length > kanjiChar.length ? word.slice(kanjiChar.length) : '';
-  const matchingReading = [...(details?.kunyomi || []), ...(details?.onyomi || [])].find((r) => {
-    const f = formatKanjiReading(r).hiragana.replace(/[-.\s]/g, '');
-    return okurigana ? f.endsWith(okurigana) : Boolean(f);
-  });
-  const wordRoma =
-    matchingReading
-      ? formatKanjiReading(matchingReading).romaji.replace(/[-.\s]/g, '')
-      : roma || kanjiChar;
-  const bareVerb = shortLabel.replace(/^to\s+/, '');
-
-  const extras: SimpleSentence[] = isVerb
-    ? [
-        { ja: `よく ${word}。`, romaji: `Yoku ${wordRoma}.`, en: `I often ${bareVerb}.` },
-        { ja: `まいにち ${word}。`, romaji: `Mainichi ${wordRoma}.`, en: `I ${bareVerb} every day.` },
-        { ja: `あした ${word}。`, romaji: `Ashita ${wordRoma}.`, en: `I will ${bareVerb} tomorrow.` },
-      ]
-    : isIAdj
-    ? [
-        { ja: `これ は とても ${word} です。`, romaji: `Kore wa totemo ${wordRoma} desu.`, en: `This is very ${shortLabel}.` },
-        { ja: `きょう は ${word} です ね。`, romaji: `Kyou wa ${wordRoma} desu ne.`, en: `It is ${shortLabel} today, isn't it.` },
-        { ja: `すごく ${word} です。`, romaji: `Sugoku ${wordRoma} desu.`, en: `It is super ${shortLabel}.` },
-      ]
-    : [
-        { ja: `ノート に 「${word}」 を かきました。`, romaji: `Nooto ni "${wordRoma}" o kakimashita.`, en: `I wrote "${word}" (${shortLabel}) in my notebook.` },
-        { ja: `きょう 「${word}」 を べんきょう しました。`, romaji: `Kyou "${wordRoma}" o benkyou shimashita.`, en: `Today I studied "${word}" (${shortLabel}).` },
-        { ja: `「${word}」 は 「${wordRoma}」 と よみます。`, romaji: `"${word}" wa "${wordRoma}" to yomimasu.`, en: `"${word}" (${shortLabel}) is read "${wordRoma}".` },
-      ];
-
-  for (const ex of extras) {
+  // Pass 2: Pull remaining real sentences from `details.sentences`
+  for (const s of sentences) {
     if (results.length >= 3) break;
-    addUnique(ex);
+    if (!s.sentence || isGenericTemplate(s.sentence)) continue;
+    if (s.sentence.replace(/\s+/g, '').length > 40) continue;
+    addUnique({
+      ja: s.sentence,
+      romaji: s.romaji || (s.furigana ? kanaToRomaji(s.furigana) : ''),
+      en: s.english || '',
+    });
+  }
+
+  // Pass 3: Pull real sentences from JLPT words containing `kanjiChar`
+  if (results.length < 3) {
+    for (const w of ALL_JLPT_WORDS_DATABASE) {
+      if (results.length >= 3) break;
+      if (
+        w.word.includes(kanjiChar) ||
+        w.kanjiBreakdown?.some((b) => b.char === kanjiChar)
+      ) {
+        for (const s of w.sentences || []) {
+          if (results.length >= 3) break;
+          if (!s.sentence || isGenericTemplate(s.sentence)) continue;
+          if (s.sentence.replace(/\s+/g, '').length > 40) continue;
+          addUnique({
+            ja: s.sentence,
+            romaji: s.romaji || (s.furigana ? kanaToRomaji(s.furigana) : ''),
+            en: s.english || '',
+          });
+        }
+      }
+    }
   }
 
   return results.slice(0, 3);

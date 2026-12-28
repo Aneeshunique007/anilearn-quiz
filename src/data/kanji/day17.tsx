@@ -251,6 +251,8 @@ export const KANJI_ANIMATIONS_DAY_17: Record<string, KanjiAnimSpec> = {
   },
   '好': {
     label: 'Mother Loving Her Child Warmly (Like / Good)',
+    image: '/images/kanji/extra/suki.webp',
+    hideStrokes: true,
     bgGlow: '#fdf2f8',
     picture: (
       <g>

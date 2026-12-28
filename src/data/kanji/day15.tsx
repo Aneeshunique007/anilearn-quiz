@@ -27,6 +27,8 @@ export const KANJI_ANIMATIONS_DAY_15: Record<string, KanjiAnimSpec> = {
   },
   '信': {
     label: 'Person Keeping Their Spoken Word (Believe / Trust)',
+    image: '/images/kanji/extra/shin.webp',
+    hideStrokes: true,
     bgGlow: '#ecfdf5',
     picture: (
       <g>

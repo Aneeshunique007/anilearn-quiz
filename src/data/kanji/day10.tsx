@@ -4,6 +4,8 @@ export const KANJI_ANIMATIONS_DAY_10: Record<string, KanjiAnimSpec> = {
   // --- DAY 10 (166–186) ---
   '起': {
     label: 'Person Running Up From Bed (Get Up / Wake Up)',
+    image: '/images/kanji/extra/okiru.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(245, 158, 11, 0.15)',
     picture: (
       <g>
@@ -136,6 +138,8 @@ export const KANJI_ANIMATIONS_DAY_10: Record<string, KanjiAnimSpec> = {
   },
   '歩': {
     label: 'Two Footsteps Walking One After Another (Walk)',
+    image: '/images/kanji/extra/aruku.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(16, 185, 129, 0.14)',
     picture: (
       <g>

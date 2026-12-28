@@ -70,6 +70,8 @@ export const KANJI_ANIMATIONS_DAY_20: Record<string, KanjiAnimSpec> = {
   },
   '予': {
     label: 'Booking Ahead in Advance (Beforehand / Reserve)',
+    image: '/images/kanji/extra/beforehand.webp',
+    hideStrokes: true,
     bgGlow: '#f0fdf4',
     picture: (
       <g>
@@ -384,6 +386,8 @@ export const KANJI_ANIMATIONS_DAY_20: Record<string, KanjiAnimSpec> = {
   },
   '号': {
     label: 'Loud Shout Calling Out a Number (Number / Signal)',
+    image: '/images/kanji/extra/go.webp',
+    hideStrokes: true,
     bgGlow: '#eff6ff',
     picture: (
       <g>

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import {
   Check,
   RotateCcw,
+  Shuffle,
   Sparkles,
   Volume2,
   Eye,
@@ -369,6 +370,30 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
             >
               {showFurigana ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
               <span className="hidden sm:inline">{showFurigana ? 'Hide Hint' : 'Show Hint'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                audio.playClick();
+                setTypedResult(null);
+                setIsAnswered(false);
+                setQuestions((prev) => {
+                  if (prev.length <= currentIndex + 1) return prev;
+                  const head = prev.slice(0, currentIndex);
+                  const tail = [...prev.slice(currentIndex)];
+                  for (let i = tail.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [tail[i], tail[j]] = [tail[j], tail[i]];
+                  }
+                  return [...head, ...tail];
+                });
+              }}
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#FF5E3A]/10 text-[#FF5E3A] hover:bg-[#FF5E3A] hover:text-white transition cursor-pointer"
+              title="Shuffle Cards"
+            >
+              <Shuffle className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Shuffle</span>
             </button>
 
             <button

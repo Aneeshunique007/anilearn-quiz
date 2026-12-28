@@ -4,6 +4,8 @@ export const KANJI_ANIMATIONS_DAY_19: Record<string, KanjiAnimSpec> = {
   // --- DAY 19 (383–408) ---
   '乗': {
     label: 'Climbing Up Onto a Tree Branch to Ride (Ride / Board)',
+    image: '/images/kanji/extra/noru.webp',
+    hideStrokes: true,
     bgGlow: '#ecfdf5',
     picture: (
       <g>

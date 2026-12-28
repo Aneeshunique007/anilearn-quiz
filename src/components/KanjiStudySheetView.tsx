@@ -44,6 +44,7 @@ interface KanjiStudySheetViewProps {
   items: KanjiPoolItem[];
   theme: 'dark' | 'light';
   selectorSlot?: HTMLDivElement | null;
+  orderResetKey?: number;
 }
 
 /**
@@ -54,6 +55,7 @@ export const KanjiStudySheetView: React.FC<KanjiStudySheetViewProps> = ({
   items,
   theme,
   selectorSlot,
+  orderResetKey = 0,
 }) => {
   const [selectedChar, setSelectedChar] = useState<string>(
     items[0]?.char || '一'
@@ -61,6 +63,14 @@ export const KanjiStudySheetView: React.FC<KanjiStudySheetViewProps> = ({
   const [animKey, setAnimKey] = useState<number>(0);
   const [dropdownOpen, setDropdownOpen] = useState<boolean>(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (items.length > 0) {
+      setSelectedChar(items[0].char);
+      setAnimKey((k) => k + 1);
+      setDropdownOpen(false);
+    }
+  }, [orderResetKey]);
 
   useEffect(() => {
     if (items.length > 0 && !items.some((i) => i.char === selectedChar)) {

@@ -3,6 +3,7 @@ import {
   Check,
   ChevronDown,
   RotateCcw,
+  Shuffle,
   Sparkles,
   Volume2,
   Eye,
@@ -99,6 +100,12 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
   const [dayLevelFilter, setDayLevelFilter] = useState<'ALL' | LevelFilter>('ALL');
   const dayDropdownRef = useRef<HTMLDivElement | null>(null);
   const [studyHeaderSlot, setStudyHeaderSlot] = useState<HTMLDivElement | null>(null);
+  const [shuffledVisualItems, setShuffledVisualItems] = useState<MasterKanjiItem[] | null>(null);
+  const [visualResetKey, setVisualResetKey] = useState<number>(0);
+
+  useEffect(() => {
+    setShuffledVisualItems(null);
+  }, [level, selectedDay]);
 
   useEffect(() => {
     const onClickOutside = (e: MouseEvent) => {
@@ -454,6 +461,44 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
               type="button"
               onClick={() => {
                 audio.playClick();
+                if (showVisualCards) {
+                  const arr = [...sourcePool];
+                  for (let i = arr.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [arr[i], arr[j]] = [arr[j], arr[i]];
+                  }
+                  setShuffledVisualItems(arr);
+                  setVisualResetKey((k) => k + 1);
+                } else {
+                  setTypedResult(null);
+                  setIsAnswered(false);
+                  setQuestions((prev) => {
+                    if (prev.length <= currentIndex + 1) return prev;
+                    const head = prev.slice(0, currentIndex);
+                    const tail = [...prev.slice(currentIndex)];
+                    for (let i = tail.length - 1; i > 0; i--) {
+                      const j = Math.floor(Math.random() * (i + 1));
+                      [tail[i], tail[j]] = [tail[j], tail[i]];
+                    }
+                    return [...head, ...tail];
+                  });
+                }
+              }}
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#FF5E3A]/10 text-[#FF5E3A] hover:bg-[#FF5E3A] hover:text-white transition cursor-pointer"
+              title="Shuffle Cards"
+            >
+              <Shuffle className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Shuffle</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                audio.playClick();
+                if (showVisualCards) {
+                  setShuffledVisualItems(null);
+                  setVisualResetKey((k) => k + 1);
+                }
                 setTypedResult(null);
                 profileStore.unmarkItemsLearned(
                   profileId,
@@ -676,9 +721,10 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
       {/* Visual Cards, Kanji Chart Grid, OR Quiz Card */}
       {showVisualCards ? (
         <KanjiStudySheetView
-          items={sourcePool}
+          items={shuffledVisualItems || sourcePool}
           theme={theme}
           selectorSlot={studyHeaderSlot}
+          orderResetKey={visualResetKey}
         />
       ) : showChart ? (
         <KanjiChartGrid

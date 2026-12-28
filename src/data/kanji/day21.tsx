@@ -293,6 +293,8 @@ export const KANJI_ANIMATIONS_DAY_21: Record<string, KanjiAnimSpec> = {
   },
   '渡': {
     label: 'Crossing Over the Water Safely (Cross)',
+    image: '/images/kanji/extra/wataru.webp',
+    hideStrokes: true,
     bgGlow: '#ecfeff',
     picture: (
       <g>
@@ -502,6 +504,8 @@ export const KANJI_ANIMATIONS_DAY_21: Record<string, KanjiAnimSpec> = {
   },
   '遠': {
     label: 'Long Winding Road Stretching Far Away (Far)',
+    image: '/images/kanji/extra/toi.webp',
+    hideStrokes: true,
     bgGlow: '#eff6ff',
     picture: (
       <g>

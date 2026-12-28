@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import {
   Check,
   RotateCcw,
+  Shuffle,
   Sparkles,
   Volume2,
 } from 'lucide-react';
@@ -79,6 +80,12 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
   const [detailModalOpen, setDetailModalOpen] = useState<boolean>(false);
   const [activeKanaDetail, setActiveKanaDetail] = useState<KanaDetailsData | null>(null);
   const [studyHeaderSlot, setStudyHeaderSlot] = useState<HTMLDivElement | null>(null);
+  const [shuffledBasic, setShuffledBasic] = useState<KanaChar[] | null>(null);
+  const [visualResetKey, setVisualResetKey] = useState<number>(0);
+
+  useEffect(() => {
+    setShuffledBasic(null);
+  }, [script]);
 
   const scriptTitle = script === 'hiragana' ? 'Hiragana' : 'Katakana';
 
@@ -384,6 +391,43 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
               type="button"
               onClick={() => {
                 audio.playClick();
+                if (category === 'study-cards') {
+                  const arr = [...categorizedPool.basic];
+                  for (let i = arr.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [arr[i], arr[j]] = [arr[j], arr[i]];
+                  }
+                  setShuffledBasic(arr);
+                  setVisualResetKey((k) => k + 1);
+                } else {
+                  setTypedResult(null);
+                  setIsAnswered(false);
+                  setQuestions((prev) => {
+                    if (prev.length <= currentIndex + 1) return prev;
+                    const head = prev.slice(0, currentIndex);
+                    const tail = [...prev.slice(currentIndex)];
+                    for (let i = tail.length - 1; i > 0; i--) {
+                      const j = Math.floor(Math.random() * (i + 1));
+                      [tail[i], tail[j]] = [tail[j], tail[i]];
+                    }
+                    return [...head, ...tail];
+                  });
+                }
+              }}
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#FF5E3A]/10 text-[#FF5E3A] hover:bg-[#FF5E3A] hover:text-white transition cursor-pointer"
+              title="Shuffle Cards"
+            >
+              <Shuffle className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Shuffle</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                audio.playClick();
+                if (category === 'study-cards') {
+                  setShuffledBasic(null);
+                  setVisualResetKey((k) => k + 1);
+                }
                 setTypedResult(null);
                 profileStore.unmarkItemsLearned(
                   profileId,
@@ -451,9 +495,10 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
       {category === 'study-cards' ? (
         <KanaStudySheetView
           script={script}
-          basicItems={categorizedPool.basic}
+          basicItems={shuffledBasic || categorizedPool.basic}
           theme={theme}
           selectorSlot={studyHeaderSlot}
+          orderResetKey={visualResetKey}
         />
       ) : category === 'all-letters' ? (
         <KanaAllLettersGrid

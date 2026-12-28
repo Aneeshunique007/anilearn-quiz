@@ -83,6 +83,8 @@ export const KANJI_ANIMATIONS_DAY_13: Record<string, KanjiAnimSpec> = {
   },
   '試': {
     label: 'Words Tested Against an Exam Standard (Try / Exam)',
+    image: '/images/kanji/extra/tamesu.webp',
+    hideStrokes: true,
     bgGlow: '#eff6ff',
     picture: (
       <g>
@@ -215,6 +217,8 @@ export const KANJI_ANIMATIONS_DAY_13: Record<string, KanjiAnimSpec> = {
   },
   '借': {
     label: 'Person Borrowing From Old Times (Borrow)',
+    image: '/images/kanji/extra/kariru.webp',
+    hideStrokes: true,
     bgGlow: '#f0f9ff',
     picture: (
       <g>
@@ -430,6 +434,8 @@ export const KANJI_ANIMATIONS_DAY_13: Record<string, KanjiAnimSpec> = {
   },
   '貸': {
     label: 'Lending Coins Instead of Keeping Them (Lend)',
+    image: '/images/kanji/extra/kasu.webp',
+    hideStrokes: true,
     bgGlow: '#fef9c3',
     picture: (
       <g>

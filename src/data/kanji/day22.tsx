@@ -304,6 +304,8 @@ export const KANJI_ANIMATIONS_DAY_22: Record<string, KanjiAnimSpec> = {
   },
   '降': {
     label: 'Stepping Down From a Hill (Descend / Fall)',
+    image: '/images/kanji/extra/oriru.webp',
+    hideStrokes: true,
     bgGlow: '#eff6ff',
     picture: (
       <g>

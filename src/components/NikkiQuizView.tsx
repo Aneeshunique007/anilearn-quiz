@@ -5,6 +5,7 @@ import {
   Mic,
   MicOff,
   RotateCcw,
+  Shuffle,
   Sparkles,
   Volume2,
   Eye,
@@ -23,6 +24,7 @@ import { speechRecognizer, compareJapaneseSpeech } from '../utils/speechRecognit
 import { TypeAnswerBox } from './TypeAnswerBox';
 import { CardRepeatActions } from './CardRepeatActions';
 import { FilterDropdown } from './FilterDropdown';
+import { NikkiStudySheetView } from './NikkiStudySheetView';
 
 interface NikkiQuizViewProps {
   theme: 'dark' | 'light';
@@ -89,6 +91,14 @@ export const NikkiQuizView: React.FC<NikkiQuizViewProps> = ({
   const [isListening, setIsListening] = useState<boolean>(false);
   const [spokenText, setSpokenText] = useState<string>('');
   const [speechFeedback, setSpeechFeedback] = useState<{ ok: boolean; msg: string } | null>(null);
+  const [showVisualCards, setShowVisualCards] = useState<boolean>(true);
+  const [studyHeaderSlot, setStudyHeaderSlot] = useState<HTMLDivElement | null>(null);
+  const [shuffledVisualItems, setShuffledVisualItems] = useState<NikkiWordItem[] | null>(null);
+  const [visualResetKey, setVisualResetKey] = useState<number>(0);
+
+  useEffect(() => {
+    setShuffledVisualItems(null);
+  }, [dayFilter]);
 
   const sourcePool = useMemo<NikkiWordItem[]>(() => {
     return ALL_NIKKI_WORDS.filter((w) => w.day === dayFilter);
@@ -477,6 +487,45 @@ export const NikkiQuizView: React.FC<NikkiQuizViewProps> = ({
               type="button"
               onClick={() => {
                 audio.playClick();
+                if (showVisualCards) {
+                  const arr = [...sourcePool];
+                  for (let i = arr.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [arr[i], arr[j]] = [arr[j], arr[i]];
+                  }
+                  setShuffledVisualItems(arr);
+                  setVisualResetKey((k) => k + 1);
+                } else {
+                  setTypedResult(null);
+                  setIsAnswered(false);
+                  resetSentenceGate();
+                  setQuestions((prev) => {
+                    if (prev.length <= currentIndex + 1) return prev;
+                    const head = prev.slice(0, currentIndex);
+                    const tail = [...prev.slice(currentIndex)];
+                    for (let i = tail.length - 1; i > 0; i--) {
+                      const j = Math.floor(Math.random() * (i + 1));
+                      [tail[i], tail[j]] = [tail[j], tail[i]];
+                    }
+                    return [...head, ...tail];
+                  });
+                }
+              }}
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#FF5E3A]/10 text-[#FF5E3A] hover:bg-[#FF5E3A] hover:text-white transition cursor-pointer"
+              title="Shuffle Cards"
+            >
+              <Shuffle className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Shuffle</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                audio.playClick();
+                if (showVisualCards) {
+                  setShuffledVisualItems(null);
+                  setVisualResetKey((k) => k + 1);
+                }
                 setTypedResult(null);
                 resetSentenceGate();
                 profileStore.unmarkItemsLearned(
@@ -495,26 +544,52 @@ export const NikkiQuizView: React.FC<NikkiQuizViewProps> = ({
           </div>
         </div>
 
-        {/* Always-visible Day Selector */}
-        <div className="mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2">
-          <FilterDropdown<DayFilter>
-            value={dayFilter}
-            onChange={setDayFilter}
-            theme={theme}
-            ariaLabel="Nikki Day Filter"
-            prefixLabel="Day"
-            options={NIKKI_DAYS.map((d) => ({
-              value: d.day as DayFilter,
-              label: `Day ${d.day} (${d.classNumber})`,
-              sublabel: d.title,
-            }))}
-          />
+        {/* Always-visible Mode & Day Selector */}
+        <div className="relative mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-1.5">
+          <div className="flex items-center gap-1.5 min-w-0">
+            <FilterDropdown<'visual' | 'quiz'>
+              value={showVisualCards ? 'visual' : 'quiz'}
+              onChange={(val) => setShowVisualCards(val === 'visual')}
+              theme={theme}
+              ariaLabel="Nikki View Mode"
+              prefixLabel="View"
+              options={[
+                { value: 'visual', label: `Visual Cards (${sourcePool.length})` },
+                { value: 'quiz', label: 'Quiz Cards' },
+              ]}
+            />
+            <FilterDropdown<DayFilter>
+              value={dayFilter}
+              onChange={setDayFilter}
+              theme={theme}
+              ariaLabel="Nikki Day Filter"
+              prefixLabel="Day"
+              options={NIKKI_DAYS.map((d) => ({
+                value: d.day as DayFilter,
+                label: `Day ${d.day}`,
+                sublabel: d.title,
+              }))}
+            />
+          </div>
+          {showVisualCards && (
+            <div
+              ref={setStudyHeaderSlot}
+              className="flex items-center gap-1.5"
+            />
+          )}
         </div>
 
       </div>
 
-      {/* Quiz Card */}
-      {quizFinished ? (
+      {/* Visual Cards OR Quiz Card */}
+      {showVisualCards ? (
+        <NikkiStudySheetView
+          items={shuffledVisualItems || sourcePool}
+          theme={theme}
+          selectorSlot={studyHeaderSlot}
+          orderResetKey={visualResetKey}
+        />
+      ) : quizFinished ? (
         <div className={`rounded-3xl border p-8 sm:p-10 text-center space-y-6 ${surfaceClass}`}>
           <div className="w-16 h-16 rounded-2xl bg-[#FF5E3A]/15 text-[#FF5E3A] flex items-center justify-center mx-auto">
             <Check className="w-8 h-8" />

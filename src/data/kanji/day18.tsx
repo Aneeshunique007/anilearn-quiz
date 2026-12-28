@@ -147,6 +147,8 @@ export const KANJI_ANIMATIONS_DAY_18: Record<string, KanjiAnimSpec> = {
   },
   '約': {
     label: 'Thread Tied Around a Promise (Promise / About)',
+    image: '/images/kanji/extra/yaku.webp',
+    hideStrokes: true,
     bgGlow: '#f3e8ff',
     picture: (
       <g>

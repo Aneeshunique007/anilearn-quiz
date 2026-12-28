@@ -162,6 +162,8 @@ export const KANJI_ANIMATIONS_DAY_12: Record<string, KanjiAnimSpec> = {
   },
   '旅': {
     label: 'Travelers Walking Under a Flag (Travel)',
+    image: '/images/kanji/extra/tabi.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(14, 165, 233, 0.14)',
     picture: (
       <g>
@@ -297,6 +299,8 @@ export const KANJI_ANIMATIONS_DAY_12: Record<string, KanjiAnimSpec> = {
   },
   '服': {
     label: 'Tailored Jacket Sleeve and Collar (Clothes)',
+    image: '/images/kanji/extra/fuku.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(147, 51, 234, 0.14)',
     picture: (
       <g>
@@ -391,6 +395,8 @@ export const KANJI_ANIMATIONS_DAY_12: Record<string, KanjiAnimSpec> = {
   },
   '洋': {
     label: 'Wide Ocean Waves (Ocean / Western)',
+    image: '/images/kanji/extra/you.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(59, 130, 246, 0.14)',
     picture: (
       <g>
@@ -432,6 +438,8 @@ export const KANJI_ANIMATIONS_DAY_12: Record<string, KanjiAnimSpec> = {
   },
   '秋': {
     label: 'Golden Grain Harvested by Autumn Fire (Autumn)',
+    image: '/images/kanji/extra/aki.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(249, 115, 22, 0.15)',
     picture: (
       <g>

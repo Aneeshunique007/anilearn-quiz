@@ -311,6 +311,8 @@ export const KANJI_ANIMATIONS_DAY_11: Record<string, KanjiAnimSpec> = {
   },
   '図': {
     label: 'Map Framed Inside a Border (Map / Diagram)',
+    image: '/images/kanji/extra/zu.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(16, 185, 129, 0.14)',
     picture: (
       <g>

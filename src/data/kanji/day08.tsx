@@ -72,6 +72,8 @@ export const KANJI_ANIMATIONS_DAY_08: Record<string, KanjiAnimSpec> = {
   },
   '開': {
     label: 'Two Hands Lifting the Gate Bar to Open',
+    image: '/images/kanji/extra/akeru.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(6, 182, 212, 0.14)',
     picture: (
       <g>
@@ -129,6 +131,8 @@ export const KANJI_ANIMATIONS_DAY_08: Record<string, KanjiAnimSpec> = {
   },
   '近': {
     label: 'Axe Just Down the Road (Near)',
+    image: '/images/kanji/extra/chikai.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(245, 158, 11, 0.14)',
     picture: (
       <g>

@@ -27,6 +27,7 @@ interface KanaStudySheetViewProps {
   basicItems: KanaChar[];
   theme: 'dark' | 'light';
   selectorSlot?: HTMLDivElement | null;
+  orderResetKey?: number;
 }
 
 /**
@@ -39,6 +40,7 @@ export const KanaStudySheetView: React.FC<KanaStudySheetViewProps> = ({
   basicItems,
   theme,
   selectorSlot,
+  orderResetKey = 0,
 }) => {
   const sheetsMap =
     script === 'katakana' ? KATAKANA_STUDY_SHEETS : KANA_STUDY_SHEETS;
@@ -54,10 +56,10 @@ export const KanaStudySheetView: React.FC<KanaStudySheetViewProps> = ({
   const dropdownRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    setSelectedChar(defaultChar);
+    setSelectedChar(basicItems[0]?.char || defaultChar);
     setAnimKey((k) => k + 1);
     setDropdownOpen(false);
-  }, [defaultChar]);
+  }, [defaultChar, orderResetKey]);
 
   useEffect(() => {
     const onClickOutside = (e: MouseEvent) => {

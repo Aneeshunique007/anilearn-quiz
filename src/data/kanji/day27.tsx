@@ -294,6 +294,8 @@ export const KANJI_ANIMATIONS_DAY_27: Record<string, KanjiAnimSpec> = {
   },
   '寒': {
     label: 'Shivering Inside a Chilly House in Winter (Cold Weather)',
+    image: '/images/kanji/extra/samui.webp',
+    hideStrokes: true,
     bgGlow: '#e0f2fe',
     picture: (
       <g>
@@ -578,6 +580,8 @@ export const KANJI_ANIMATIONS_DAY_27: Record<string, KanjiAnimSpec> = {
   },
   '靴': {
     label: 'Leather Shoes Transforming on Your Feet (Shoes)',
+    image: '/images/kanji/extra/kutsu.webp',
+    hideStrokes: true,
     bgGlow: '#fef3c7',
     picture: (
       <g>
@@ -628,5 +632,69 @@ export const KANJI_ANIMATIONS_DAY_27: Record<string, KanjiAnimSpec> = {
       { d: 'M38 72 L88 72', len: 50 },
       { d: 'M64 56 L64 88', len: 32 },
     ],
+  },
+  暖: {
+    label: 'Warm (atatakai)',
+    bgGlow: 'rgba(255, 94, 58, 0.14)',
+    image: '/images/kanji/extra/atatakai.webp',
+    hideStrokes: true,
+    picture: <g />,
+    strokes: [],
+  },
+  帽: {
+    label: 'Hat / Cap (bou)',
+    bgGlow: 'rgba(255, 94, 58, 0.14)',
+    image: '/images/kanji/extra/bo.webp',
+    hideStrokes: true,
+    picture: <g />,
+    strokes: [],
+  },
+  橋: {
+    label: 'Bridge (hashi)',
+    bgGlow: 'rgba(255, 94, 58, 0.14)',
+    image: '/images/kanji/extra/hashi.webp',
+    hideStrokes: true,
+    picture: <g />,
+    strokes: [],
+  },
+  傘: {
+    label: 'Umbrella (kasa)',
+    bgGlow: 'rgba(255, 94, 58, 0.14)',
+    image: '/images/kanji/extra/kasa.webp',
+    hideStrokes: true,
+    picture: <g />,
+    strokes: [],
+  },
+  曇: {
+    label: 'Cloudy (kumori)',
+    bgGlow: 'rgba(255, 94, 58, 0.14)',
+    image: '/images/kanji/extra/kumori.webp',
+    hideStrokes: true,
+    picture: <g />,
+    strokes: [],
+  },
+  短: {
+    label: 'Short (mijikai)',
+    bgGlow: 'rgba(255, 94, 58, 0.14)',
+    image: '/images/kanji/extra/mijikai.webp',
+    hideStrokes: true,
+    picture: <g />,
+    strokes: [],
+  },
+  荷: {
+    label: 'Luggage (ni)',
+    bgGlow: 'rgba(255, 94, 58, 0.14)',
+    image: '/images/kanji/extra/ni.webp',
+    hideStrokes: true,
+    picture: <g />,
+    strokes: [],
+  },
+  泊: {
+    label: 'Stay overnight (tomaru)',
+    bgGlow: 'rgba(255, 94, 58, 0.14)',
+    image: '/images/kanji/extra/tomaru.webp',
+    hideStrokes: true,
+    picture: <g />,
+    strokes: [],
   },
 };

@@ -275,6 +275,8 @@ export const KANJI_ANIMATIONS_DAY_09: Record<string, KanjiAnimSpec> = {
   },
   '着': {
     label: 'Wool Coat You Put On (Wear / Arrive)',
+    image: '/images/kanji/extra/kiru.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(22, 163, 74, 0.14)',
     picture: (
       <g>
@@ -391,6 +393,8 @@ export const KANJI_ANIMATIONS_DAY_09: Record<string, KanjiAnimSpec> = {
   },
   '風': {
     label: 'Wind Blowing Inside a Sail Frame (Wind)',
+    image: '/images/kanji/extra/kaze.webp',
+    hideStrokes: true,
     bgGlow: 'rgba(14, 165, 233, 0.15)',
     picture: (
       <g>

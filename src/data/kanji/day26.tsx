@@ -572,6 +572,8 @@ export const KANJI_ANIMATIONS_DAY_26: Record<string, KanjiAnimSpec> = {
   },
   '洗': {
     label: 'Washing Clean With Fresh Water First (Wash)',
+    image: '/images/kanji/extra/arau.webp',
+    hideStrokes: true,
     bgGlow: '#ecfeff',
     picture: (
       <g>

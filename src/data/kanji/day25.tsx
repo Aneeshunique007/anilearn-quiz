@@ -26,6 +26,8 @@ export const KANJI_ANIMATIONS_DAY_25: Record<string, KanjiAnimSpec> = {
   },
   '曲': {
     label: 'Musical Notes Bending Around a Curve (Bend / Melody)',
+    image: '/images/kanji/extra/magaru.webp',
+    hideStrokes: true,
     bgGlow: '#f3e8ff',
     picture: (
       <g>
@@ -320,6 +322,8 @@ export const KANJI_ANIMATIONS_DAY_25: Record<string, KanjiAnimSpec> = {
   },
   '雪': {
     label: 'Fluffy White Snow Falling From Rain Clouds (Snow)',
+    image: '/images/kanji/extra/yuki.webp',
+    hideStrokes: true,
     bgGlow: '#e0f2fe',
     picture: (
       <g>
@@ -456,6 +460,8 @@ export const KANJI_ANIMATIONS_DAY_25: Record<string, KanjiAnimSpec> = {
   },
   '晴': {
     label: 'Bright Sun Clearing Up Into a Blue Sky (Clear Weather)',
+    image: '/images/kanji/extra/hare.webp',
+    hideStrokes: true,
     bgGlow: '#fef9c3',
     picture: (
       <g>

@@ -106,14 +106,16 @@ export const KanjiMemoryAnimation: React.FC<KanjiMemoryAnimationProps> = ({ char
           <Sparkles className="w-3.5 h-3.5" />
           Visual Memory Animation · {spec.label}
         </span>
-        <button
-          type="button"
-          onClick={() => setPlayKey((k) => k + 1)}
-          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FF5E3A]/10 text-[#FF5E3A] hover:bg-[#FF5E3A] hover:text-white transition cursor-pointer"
-        >
-          <RotateCcw className="w-3 h-3" />
-          Replay
-        </button>
+        {!spec.hideStrokes && (
+          <button
+            type="button"
+            onClick={() => setPlayKey((k) => k + 1)}
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FF5E3A]/10 text-[#FF5E3A] hover:bg-[#FF5E3A] hover:text-white transition cursor-pointer"
+          >
+            <RotateCcw className="w-3 h-3" />
+            Replay
+          </button>
+        )}
       </div>
 
       <div className="flex justify-center">

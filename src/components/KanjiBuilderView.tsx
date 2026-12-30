@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Check, ChevronRight, RotateCcw, Volume2 } from 'lucide-react';
 import { WordItem } from '../types';
-import { N5_KANJI_TIPS } from '../data/n5KanjiTips';
 import { formatKanjiReading } from '../utils/romaji';
+import { WordKanjiChips } from './WordKanjiChips';
 import audio from '../utils/audio';
 
 interface KanjiBuilderViewProps {
@@ -160,7 +160,6 @@ export const KanjiBuilderView: React.FC<KanjiBuilderViewProps> = ({
   const [phase, setPhase] = useState<'memorize' | 'select'>('memorize');
   const [filledSlots, setFilledSlots] = useState<string[]>([]);
   const [wrongChar, setWrongChar] = useState<string | null>(null);
-  const [activeChip, setActiveChip] = useState<string | null>(null);
   const [solved, setSolved] = useState(false);
 
   useEffect(() => {
@@ -168,7 +167,6 @@ export const KanjiBuilderView: React.FC<KanjiBuilderViewProps> = ({
     setPhase('memorize');
     setFilledSlots([]);
     setWrongChar(null);
-    setActiveChip(null);
     setSolved(false);
   }, [orderResetKey, playableWords]);
 
@@ -247,7 +245,6 @@ export const KanjiBuilderView: React.FC<KanjiBuilderViewProps> = ({
     setPhase('memorize');
     setFilledSlots([]);
     setWrongChar(null);
-    setActiveChip(null);
     setSolved(false);
   };
 
@@ -291,42 +288,16 @@ export const KanjiBuilderView: React.FC<KanjiBuilderViewProps> = ({
           </div>
 
           {/* Kanji Breakdown Chips */}
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            {kanjiSlots.map((k, idx) => (
-              <button
-                key={`${k.char}-${idx}`}
-                type="button"
-                onClick={() => {
-                  audio.playClick();
-                  setActiveChip((prev) => (prev === k.char ? null : k.char));
-                }}
-                className={`px-3 py-1 rounded-xl font-jp text-sm font-black border transition cursor-pointer ${
-                  activeChip === k.char
-                    ? 'bg-[#FF5E3A] text-white border-[#FF5E3A]'
-                    : isDark
-                    ? 'bg-[#0E0E12] border-slate-700 text-slate-200 hover:border-[#FF5E3A]'
-                    : 'bg-[#FAF7F5] border-slate-200 text-slate-800 hover:border-[#FF5E3A]'
-                }`}
-              >
-                {k.char}
-              </button>
-            ))}
-          </div>
-
-          {activeChip && (
-            <div
-              className={`max-w-md rounded-2xl border px-3.5 py-2 text-xs font-semibold ${
-                isDark
-                  ? 'bg-amber-500/10 border-amber-500/20 text-amber-200'
-                  : 'bg-amber-50 border-amber-200 text-amber-800'
-              }`}
-            >
-              <span className="font-jp font-black mr-1.5">{activeChip}:</span>
-              {N5_KANJI_TIPS[activeChip] ||
-                kanjiSlots.find((s) => s.char === activeChip)?.meaning ||
-                current.meaning}
-            </div>
-          )}
+          <WordKanjiChips
+            word={current.word}
+            theme={theme}
+            meaningFallback={current.meaning}
+            kanjiMeanings={Object.fromEntries(
+              kanjiSlots
+                .filter((s) => s.meaning)
+                .map((s) => [s.char, s.meaning!])
+            )}
+          />
 
           {/* Play Audio & OK */}
           <div className="w-full max-w-sm flex flex-col items-center gap-3 pt-1">

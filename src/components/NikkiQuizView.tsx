@@ -25,6 +25,7 @@ import { TypeAnswerBox } from './TypeAnswerBox';
 import { CardRepeatActions } from './CardRepeatActions';
 import { FilterDropdown } from './FilterDropdown';
 import { NikkiStudySheetView } from './NikkiStudySheetView';
+import { WordKanjiChips } from './WordKanjiChips';
 
 interface NikkiQuizViewProps {
   theme: 'dark' | 'light';
@@ -744,6 +745,12 @@ export const NikkiQuizView: React.FC<NikkiQuizViewProps> = ({
                 <Volume2 className="w-3.5 h-3.5" />
                 Listen
               </button>
+
+              <WordKanjiChips
+                word={currentQuestion.word}
+                theme={theme}
+                meaningFallback={currentQuestion.meaning}
+              />
             </div>
           </div>
 

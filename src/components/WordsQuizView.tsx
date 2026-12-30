@@ -19,6 +19,7 @@ import { TypeAnswerBox } from './TypeAnswerBox';
 import { CardRepeatActions } from './CardRepeatActions';
 import { FilterDropdown } from './FilterDropdown';
 import { KanjiBuilderView } from './KanjiBuilderView';
+import { WordKanjiChips } from './WordKanjiChips';
 
 interface WordsQuizViewProps {
   theme: 'dark' | 'light';
@@ -641,6 +642,12 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
                 <Volume2 className="w-3.5 h-3.5" />
                 Listen
               </button>
+
+              <WordKanjiChips
+                word={currentQuestion.word}
+                theme={theme}
+                meaningFallback={currentQuestion.meaning}
+              />
             </div>
           </div>
 

@@ -79,18 +79,37 @@ class AudioManager {
     if (existing) return existing;
 
     const url = `/api/tts?text=${encodeURIComponent(cleanText)}&rate=${encodeURIComponent(rate.toFixed(2))}`;
-    const promise = fetch(url)
-      .then(async (res) => {
+    const promise = (async () => {
+      try {
+        if (typeof caches !== 'undefined') {
+          const cache = await caches.open('anilearn-tts-v1');
+          const cachedResp = await cache.match(url);
+          if (cachedResp) {
+            const blob = await cachedResp.blob();
+            const objectUrl = URL.createObjectURL(blob);
+            this.ttsCache.set(cacheKey, objectUrl);
+            return objectUrl;
+          }
+          const res = await fetch(url);
+          if (!res.ok) throw new Error(`TTS HTTP ${res.status}`);
+          cache.put(url, res.clone()).catch(() => {});
+          const blob = await res.blob();
+          const objectUrl = URL.createObjectURL(blob);
+          this.ttsCache.set(cacheKey, objectUrl);
+          return objectUrl;
+        }
+        const res = await fetch(url);
         if (!res.ok) throw new Error(`TTS HTTP ${res.status}`);
         const blob = await res.blob();
         const objectUrl = URL.createObjectURL(blob);
         this.ttsCache.set(cacheKey, objectUrl);
         return objectUrl;
-      })
-      .catch(() => null)
-      .finally(() => {
+      } catch {
+        return null;
+      } finally {
         this.pendingFetches.delete(cacheKey);
-      });
+      }
+    })();
 
     this.pendingFetches.set(cacheKey, promise);
     return promise;
@@ -124,16 +143,8 @@ class AudioManager {
     }
 
     if (typeof window !== 'undefined' && window.location.protocol.startsWith('http')) {
-      let fellBack = false;
-      const fallbackTimer = window.setTimeout(() => {
-        if (seq !== this.speakSeq || this.isMuted) return;
-        fellBack = true;
-        this.speakWithBrowserSynth(cleanText, rate, pitch);
-      }, 800);
-
       this.fetchNeuralTts(cleanText, rate).then((objectUrl) => {
-        window.clearTimeout(fallbackTimer);
-        if (fellBack || seq !== this.speakSeq || this.isMuted) return;
+        if (seq !== this.speakSeq || this.isMuted) return;
         if (objectUrl) {
           this.playAudioUrl(objectUrl, cleanText, rate, pitch, seq);
         } else {

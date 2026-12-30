@@ -18,6 +18,7 @@ import { SentenceSpeakPractice } from './SentenceSpeakPractice';
 import { TypeAnswerBox } from './TypeAnswerBox';
 import { CardRepeatActions } from './CardRepeatActions';
 import { FilterDropdown } from './FilterDropdown';
+import { KanjiBuilderView } from './KanjiBuilderView';
 
 interface WordsQuizViewProps {
   theme: 'dark' | 'light';
@@ -59,6 +60,13 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
   );
   const direction: QuizDirection = 'word-to-meaning';
   const [showFurigana, setShowFurigana] = useState<boolean>(true);
+  const [viewMode, setViewMode] = useState<'quiz' | 'builder'>('quiz');
+  const [shuffledBuilderWords, setShuffledBuilderWords] = useState<WordItem[] | null>(null);
+  const [builderResetKey, setBuilderResetKey] = useState<number>(0);
+
+  useEffect(() => {
+    setShuffledBuilderWords(null);
+  }, [level]);
 
   const [questions, setQuestions] = useState<WordQuestionItem[]>(savedSession?.questions || []);
   const [initialTotal, setInitialTotal] = useState<number>(savedSession?.initialTotal || 0);
@@ -376,18 +384,28 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
               type="button"
               onClick={() => {
                 audio.playClick();
-                setTypedResult(null);
-                setIsAnswered(false);
-                setQuestions((prev) => {
-                  if (prev.length <= currentIndex + 1) return prev;
-                  const head = prev.slice(0, currentIndex);
-                  const tail = [...prev.slice(currentIndex)];
-                  for (let i = tail.length - 1; i > 0; i--) {
+                if (viewMode === 'builder') {
+                  const arr = [...sourcePool];
+                  for (let i = arr.length - 1; i > 0; i--) {
                     const j = Math.floor(Math.random() * (i + 1));
-                    [tail[i], tail[j]] = [tail[j], tail[i]];
+                    [arr[i], arr[j]] = [arr[j], arr[i]];
                   }
-                  return [...head, ...tail];
-                });
+                  setShuffledBuilderWords(arr);
+                  setBuilderResetKey((k) => k + 1);
+                } else {
+                  setTypedResult(null);
+                  setIsAnswered(false);
+                  setQuestions((prev) => {
+                    if (prev.length <= currentIndex + 1) return prev;
+                    const head = prev.slice(0, currentIndex);
+                    const tail = [...prev.slice(currentIndex)];
+                    for (let i = tail.length - 1; i > 0; i--) {
+                      const j = Math.floor(Math.random() * (i + 1));
+                      [tail[i], tail[j]] = [tail[j], tail[i]];
+                    }
+                    return [...head, ...tail];
+                  });
+                }
               }}
               className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#FF5E3A]/10 text-[#FF5E3A] hover:bg-[#FF5E3A] hover:text-white transition cursor-pointer"
               title="Shuffle Cards"
@@ -400,6 +418,10 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
               type="button"
               onClick={() => {
                 audio.playClick();
+                if (viewMode === 'builder') {
+                  setShuffledBuilderWords(null);
+                  setBuilderResetKey((k) => k + 1);
+                }
                 setTypedResult(null);
                 profileStore.unmarkItemsLearned(
                   profileId,
@@ -420,23 +442,44 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
         <div
           className="mt-2.5 pt-2.5 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2"
         >
-          <FilterDropdown<LevelFilter>
-            value={level}
-            onChange={setLevel}
-            theme={theme}
-            ariaLabel="Words JLPT Level Filter"
-            prefixLabel="Level"
-            options={[
-              { value: 'N5', label: `JLPT N5 (${byLevel.N5.length})` },
-              { value: 'N4', label: `JLPT N4 (${byLevel.N4.length})` },
-              { value: 'N3', label: `JLPT N3 (${byLevel.N3.length})` },
-            ]}
-          />
+          <div className="flex items-center gap-1.5 min-w-0">
+            <FilterDropdown<'quiz' | 'builder'>
+              value={viewMode}
+              onChange={setViewMode}
+              theme={theme}
+              ariaLabel="Words View Mode"
+              prefixLabel="View"
+              options={[
+                { value: 'quiz', label: 'Quiz Cards' },
+                { value: 'builder', label: 'Kanji Builder' },
+              ]}
+            />
+            <FilterDropdown<LevelFilter>
+              value={level}
+              onChange={setLevel}
+              theme={theme}
+              ariaLabel="Words JLPT Level Filter"
+              prefixLabel="Level"
+              options={[
+                { value: 'N5', label: `JLPT N5 (${byLevel.N5.length})` },
+                { value: 'N4', label: `JLPT N4 (${byLevel.N4.length})` },
+                { value: 'N3', label: `JLPT N3 (${byLevel.N3.length})` },
+              ]}
+            />
+          </div>
         </div>
       </div>
 
-      {/* Quiz Card */}
-      {quizFinished ? (
+      {/* Kanji Builder OR Quiz Card */}
+      {viewMode === 'builder' ? (
+        <KanjiBuilderView
+          words={shuffledBuilderWords || sourcePool}
+          theme={theme}
+          orderResetKey={builderResetKey}
+          onWordMastered={(word) => profileStore.markItemLearned(profileId, 'words', word)}
+          onAddXp={onAddXp}
+        />
+      ) : quizFinished ? (
         <div className={`rounded-3xl border p-8 sm:p-10 text-center space-y-6 ${surfaceClass}`}>
           <div className="w-16 h-16 rounded-2xl bg-[#FF5E3A]/15 text-[#FF5E3A] flex items-center justify-center mx-auto">
             <Check className="w-8 h-8" />

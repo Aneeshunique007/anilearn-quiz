@@ -723,6 +723,8 @@ export const KanjiQuizView: React.FC<KanjiQuizViewProps> = ({
         <KanjiStudySheetView
           items={shuffledVisualItems || sourcePool}
           theme={theme}
+          profileId={profileId}
+          scopeKey={`${level}-${selectedDay}`}
           selectorSlot={studyHeaderSlot}
           orderResetKey={visualResetKey}
         />

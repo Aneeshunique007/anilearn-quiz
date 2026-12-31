@@ -43,6 +43,8 @@ export interface KanjiPoolItem {
 interface KanjiStudySheetViewProps {
   items: KanjiPoolItem[];
   theme: 'dark' | 'light';
+  profileId: string;
+  scopeKey: string;
   selectorSlot?: HTMLDivElement | null;
   orderResetKey?: number;
 }
@@ -54,30 +56,61 @@ interface KanjiStudySheetViewProps {
 export const KanjiStudySheetView: React.FC<KanjiStudySheetViewProps> = ({
   items,
   theme,
+  profileId,
+  scopeKey,
   selectorSlot,
   orderResetKey = 0,
 }) => {
-  const [selectedChar, setSelectedChar] = useState<string>(
-    items[0]?.char || '一'
-  );
+  const storageKey = `anilearn_visual_${profileId}_kanji_${scopeKey}`;
+  const [selectedChar, setSelectedChar] = useState<string>(() => {
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved && items.some((i) => i.char === saved)) return saved;
+    } catch {
+      // ignore
+    }
+    return items[0]?.char || '一';
+  });
   const [animKey, setAnimKey] = useState<number>(0);
   const [dropdownOpen, setDropdownOpen] = useState<boolean>(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const prevResetKeyRef = useRef<number>(orderResetKey);
 
   useEffect(() => {
-    if (items.length > 0) {
-      setSelectedChar(items[0].char);
-      setAnimKey((k) => k + 1);
-      setDropdownOpen(false);
+    if (prevResetKeyRef.current !== orderResetKey) {
+      prevResetKeyRef.current = orderResetKey;
+      if (items.length > 0) {
+        setSelectedChar(items[0].char);
+        setAnimKey((k) => k + 1);
+        setDropdownOpen(false);
+      }
     }
-  }, [orderResetKey]);
+  }, [orderResetKey, items]);
 
   useEffect(() => {
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved && items.some((i) => i.char === saved)) {
+        setSelectedChar(saved);
+        return;
+      }
+    } catch {
+      // ignore
+    }
     if (items.length > 0 && !items.some((i) => i.char === selectedChar)) {
       setSelectedChar(items[0].char);
       setAnimKey((k) => k + 1);
     }
-  }, [items, selectedChar]);
+  }, [storageKey, items, selectedChar]);
+
+  useEffect(() => {
+    if (!selectedChar) return;
+    try {
+      localStorage.setItem(storageKey, selectedChar);
+    } catch {
+      // ignore
+    }
+  }, [storageKey, selectedChar]);
 
   useEffect(() => {
     const onClickOutside = (e: MouseEvent) => {

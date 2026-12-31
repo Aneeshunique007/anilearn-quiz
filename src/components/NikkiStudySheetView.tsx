@@ -15,6 +15,8 @@ import audio from '../utils/audio';
 interface NikkiStudySheetViewProps {
   items: NikkiWordItem[];
   theme: 'dark' | 'light';
+  profileId: string;
+  scopeKey: string;
   selectorSlot?: HTMLDivElement | null;
   orderResetKey?: number;
 }
@@ -26,33 +28,65 @@ interface NikkiStudySheetViewProps {
 export const NikkiStudySheetView: React.FC<NikkiStudySheetViewProps> = ({
   items,
   theme,
+  profileId,
+  scopeKey,
   selectorSlot,
   orderResetKey = 0,
 }) => {
-  const [selectedWord, setSelectedWord] = useState<string>(
-    items[0]?.word || ''
-  );
+  const storageKey = `anilearn_visual_${profileId}_nikki_${scopeKey}`;
+  const [selectedWord, setSelectedWord] = useState<string>(() => {
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved && items.some((i) => i.word === saved)) return saved;
+    } catch {
+      // ignore
+    }
+    return items[0]?.word || '';
+  });
   const [activeKanjiIdx, setActiveKanjiIdx] = useState<number>(0);
   const [animKey, setAnimKey] = useState<number>(0);
   const [dropdownOpen, setDropdownOpen] = useState<boolean>(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const prevResetKeyRef = useRef<number>(orderResetKey);
 
   useEffect(() => {
-    if (items.length > 0) {
-      setSelectedWord(items[0].word);
-      setActiveKanjiIdx(0);
-      setAnimKey((k) => k + 1);
-      setDropdownOpen(false);
+    if (prevResetKeyRef.current !== orderResetKey) {
+      prevResetKeyRef.current = orderResetKey;
+      if (items.length > 0) {
+        setSelectedWord(items[0].word);
+        setActiveKanjiIdx(0);
+        setAnimKey((k) => k + 1);
+        setDropdownOpen(false);
+      }
     }
-  }, [orderResetKey]);
+  }, [orderResetKey, items]);
 
   useEffect(() => {
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved && items.some((i) => i.word === saved)) {
+        setSelectedWord(saved);
+        setActiveKanjiIdx(0);
+        return;
+      }
+    } catch {
+      // ignore
+    }
     if (items.length > 0 && !items.some((i) => i.word === selectedWord)) {
       setSelectedWord(items[0].word);
       setActiveKanjiIdx(0);
       setAnimKey((k) => k + 1);
     }
-  }, [items, selectedWord]);
+  }, [storageKey, items, selectedWord]);
+
+  useEffect(() => {
+    if (!selectedWord) return;
+    try {
+      localStorage.setItem(storageKey, selectedWord);
+    } catch {
+      // ignore
+    }
+  }, [storageKey, selectedWord]);
 
   useEffect(() => {
     const onClickOutside = (e: MouseEvent) => {

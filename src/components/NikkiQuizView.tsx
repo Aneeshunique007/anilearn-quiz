@@ -587,6 +587,8 @@ export const NikkiQuizView: React.FC<NikkiQuizViewProps> = ({
         <NikkiStudySheetView
           items={shuffledVisualItems || sourcePool}
           theme={theme}
+          profileId={profileId}
+          scopeKey={`day-${dayFilter}`}
           selectorSlot={studyHeaderSlot}
           orderResetKey={visualResetKey}
         />

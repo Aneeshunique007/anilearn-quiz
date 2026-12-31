@@ -26,6 +26,7 @@ interface KanaStudySheetViewProps {
   script: 'hiragana' | 'katakana';
   basicItems: KanaChar[];
   theme: 'dark' | 'light';
+  profileId: string;
   selectorSlot?: HTMLDivElement | null;
   orderResetKey?: number;
 }
@@ -39,6 +40,7 @@ export const KanaStudySheetView: React.FC<KanaStudySheetViewProps> = ({
   script,
   basicItems,
   theme,
+  profileId,
   selectorSlot,
   orderResetKey = 0,
 }) => {
@@ -50,16 +52,48 @@ export const KanaStudySheetView: React.FC<KanaStudySheetViewProps> = ({
     script === 'katakana' ? KATAKANA_MEMORY_TIPS : HIRAGANA_MEMORY_TIPS;
   const defaultChar = script === 'katakana' ? 'ア' : 'あ';
 
-  const [selectedChar, setSelectedChar] = useState<string>(defaultChar);
+  const storageKey = `anilearn_visual_${profileId}_${script}`;
+  const [selectedChar, setSelectedChar] = useState<string>(() => {
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved && sheetsMap[saved]) return saved;
+    } catch {
+      // ignore
+    }
+    return defaultChar;
+  });
   const [animKey, setAnimKey] = useState<number>(0);
   const [dropdownOpen, setDropdownOpen] = useState<boolean>(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
+  const prevResetKeyRef = useRef<number>(orderResetKey);
 
   useEffect(() => {
-    setSelectedChar(basicItems[0]?.char || defaultChar);
+    try {
+      const saved = localStorage.getItem(storageKey);
+      setSelectedChar(saved && sheetsMap[saved] ? saved : defaultChar);
+    } catch {
+      setSelectedChar(defaultChar);
+    }
     setAnimKey((k) => k + 1);
     setDropdownOpen(false);
-  }, [defaultChar, orderResetKey]);
+  }, [defaultChar, storageKey, sheetsMap]);
+
+  useEffect(() => {
+    if (prevResetKeyRef.current !== orderResetKey) {
+      prevResetKeyRef.current = orderResetKey;
+      setSelectedChar(basicItems[0]?.char || defaultChar);
+      setAnimKey((k) => k + 1);
+      setDropdownOpen(false);
+    }
+  }, [orderResetKey, basicItems, defaultChar]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(storageKey, selectedChar);
+    } catch {
+      // ignore
+    }
+  }, [storageKey, selectedChar]);
 
   useEffect(() => {
     const onClickOutside = (e: MouseEvent) => {

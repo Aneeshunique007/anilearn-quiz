@@ -497,6 +497,7 @@ export const KanaQuizView: React.FC<KanaQuizViewProps> = ({
           script={script}
           basicItems={shuffledBasic || categorizedPool.basic}
           theme={theme}
+          profileId={profileId}
           selectorSlot={studyHeaderSlot}
           orderResetKey={visualResetKey}
         />

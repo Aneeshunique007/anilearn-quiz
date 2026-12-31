@@ -476,6 +476,8 @@ export const WordsQuizView: React.FC<WordsQuizViewProps> = ({
         <KanjiBuilderView
           words={shuffledBuilderWords || sourcePool}
           theme={theme}
+          profileId={profileId}
+          level={level}
           orderResetKey={builderResetKey}
           onWordMastered={(word) => profileStore.markItemLearned(profileId, 'words', word)}
           onAddXp={onAddXp}

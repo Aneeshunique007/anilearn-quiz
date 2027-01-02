@@ -87,21 +87,28 @@ export const KanjiStudySheetView: React.FC<KanjiStudySheetViewProps> = ({
     }
   }, [orderResetKey, items]);
 
+  const prevStorageKeyRef = useRef<string | null>(null);
+
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(storageKey);
-      if (saved && items.some((i) => i.char === saved)) {
-        setSelectedChar(saved);
-        return;
+    if (prevStorageKeyRef.current !== storageKey) {
+      prevStorageKeyRef.current = storageKey;
+      try {
+        const saved = localStorage.getItem(storageKey);
+        if (saved && items.some((i) => i.char === saved)) {
+          setSelectedChar(saved);
+          return;
+        }
+      } catch {
+        // ignore
       }
-    } catch {
-      // ignore
     }
-    if (items.length > 0 && !items.some((i) => i.char === selectedChar)) {
-      setSelectedChar(items[0].char);
-      setAnimKey((k) => k + 1);
-    }
-  }, [storageKey, items, selectedChar]);
+    setSelectedChar((prev) => {
+      if (items.length > 0 && !items.some((i) => i.char === prev)) {
+        return items[0].char;
+      }
+      return prev;
+    });
+  }, [storageKey, items]);
 
   useEffect(() => {
     if (!selectedChar) return;

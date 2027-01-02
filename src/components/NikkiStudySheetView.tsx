@@ -61,23 +61,30 @@ export const NikkiStudySheetView: React.FC<NikkiStudySheetViewProps> = ({
     }
   }, [orderResetKey, items]);
 
+  const prevStorageKeyRef = useRef<string | null>(null);
+
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(storageKey);
-      if (saved && items.some((i) => i.word === saved)) {
-        setSelectedWord(saved);
-        setActiveKanjiIdx(0);
-        return;
+    if (prevStorageKeyRef.current !== storageKey) {
+      prevStorageKeyRef.current = storageKey;
+      try {
+        const saved = localStorage.getItem(storageKey);
+        if (saved && items.some((i) => i.word === saved)) {
+          setSelectedWord(saved);
+          setActiveKanjiIdx(0);
+          return;
+        }
+      } catch {
+        // ignore
       }
-    } catch {
-      // ignore
     }
-    if (items.length > 0 && !items.some((i) => i.word === selectedWord)) {
-      setSelectedWord(items[0].word);
-      setActiveKanjiIdx(0);
-      setAnimKey((k) => k + 1);
-    }
-  }, [storageKey, items, selectedWord]);
+    setSelectedWord((prev) => {
+      if (items.length > 0 && !items.some((i) => i.word === prev)) {
+        setActiveKanjiIdx(0);
+        return items[0].word;
+      }
+      return prev;
+    });
+  }, [storageKey, items]);
 
   useEffect(() => {
     if (!selectedWord) return;
